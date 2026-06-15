@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Katale Glossary · Retail Ops · 20-Screen Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2E7D32;--greenL:#E8F5E9;--greenM:#4CAF50;--greenD:#1B5E20;
+  --teal:#00796B;--tealL:#E0F2F1;--tealD:#004D40;
+  --orange:#E65100;--orangeL:#FFF3E0;--orangeM:#FF9800;
+  --red:#C62828;--redL:#FFEBEE;
+  --gold:#F9A825;--goldL:#FFF8E1;
+  --blue:#1565C0;--blueL:#E3F2FD;
+  --bg:#F5F5F5;--white:#FFFFFF;
+  --t1:#212121;--t2:#616161;--t3:#BDBDBD;
+  --border:#E0E0E0;
+  --sidebar:#0F1923;--sidebar2:#1A2535;--sidebarAccent:#00E5FF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#070D16;height:100vh;display:flex;overflow:hidden;color:var(--t1)}
+button{font-family:inherit;cursor:pointer}
+/* ── LAYOUT ── */
+#sidebar{width:230px;background:var(--sidebar);border-right:1px solid #1E2D40;display:flex;flex-direction:column;flex-shrink:0;transition:width .22s;overflow:hidden}
+#sidebar.collapsed{width:0}
+#sidebar-header{padding:16px 15px 11px;border-bottom:1px solid #1E2D40;flex-shrink:0}
+#sidebar-header h1{font-size:13px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#sidebar-header p{font-size:9px;color:#4A6080;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+#sidebar-body{flex:1;overflow-y:auto;padding:8px 0;scrollbar-width:none}
+#sidebar-body::-webkit-scrollbar{display:none}
+.nav-group-label{font-size:8px;font-weight:700;color:#2E4460;text-transform:uppercase;letter-spacing:1.5px;padding:10px 15px 4px}
+.nav-btn{width:100%;text-align:left;padding:7px 15px;border:none;background:transparent;color:#607A96;font-size:11px;cursor:pointer;border-left:2px solid transparent;font-weight:400;white-space:nowrap;transition:all .15s;font-family:inherit}
+.nav-btn:hover{color:#aac;background:#1A2535}
+.nav-btn.active{background:var(--sidebar2);color:#fff;border-left-color:var(--sidebarAccent);font-weight:700}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#toolbar{height:46px;background:#0F1923;border-bottom:1px solid #1E2D40;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+#toolbar-toggle{border:none;background:#1A2535;color:#fff;border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+#toolbar-title{font-size:12px;color:#607A96;flex:1}
+#toolbar-title span{color:#fff;font-weight:700}
+.tb-btn{border:none;border-radius:7px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+#btn-prev{background:#1A2535;color:#fff}
+#btn-next{background:var(--teal);color:#fff}
+#canvas{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px;background:radial-gradient(ellipse at center,#131F2E 0%,#070D16 100%)}
+/* ── PHONE SHELL ── */
+#phone-shell{width:390px;background:#080C12;border-radius:54px;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px #2A3A4A,inset 0 0 0 1px #1A2535;position:relative;flex-shrink:0}
+#phone-screen{width:100%;height:780px;border-radius:44px;overflow:hidden;background:var(--bg);position:relative}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#080C12;border-radius:20px;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.notch-cam{width:10px;height:10px;border-radius:50%;background:#131F2E;border:1px solid #2A3A4A}
+.notch-bar{width:60px;height:6px;border-radius:3px;background:#131F2E;border:1px solid #1E2D40}
+.btn-r{position:absolute;right:-4px;top:120px;width:4px;height:60px;background:#1A2535;border-radius:0 4px 4px 0}
+.btn-l1{position:absolute;left:-4px;top:100px;width:4px;height:40px;background:#1A2535;border-radius:4px 0 0 4px}
+.btn-l2{position:absolute;left:-4px;top:158px;width:4px;height:50px;background:#1A2535;border-radius:4px 0 0 4px}
+.btn-l3{position:absolute;left:-4px;top:220px;width:4px;height:50px;background:#1A2535;border-radius:4px 0 0 4px}
+/* ── SCREEN SHELL ── */
+.screen{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* ── STATUS BAR ── */
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;background:var(--white)}
+.sb.dark{background:var(--green)}.sb.teal{background:var(--teal)}.sb.grad{background:transparent}
+.sb-t{font-size:13px;font-weight:700}
+.sb.dark .sb-t,.sb.teal .sb-t{color:#fff}
+.sb-bat{display:flex;gap:4px;align-items:flex-end}
+.sb-bar{width:3px;border-radius:1px}
+.sb-b{width:22px;height:12px;border:1.5px solid var(--t2);border-radius:3px;margin-left:4px;position:relative;overflow:hidden}
+.sb-b-fill{position:absolute;left:1px;top:1px;bottom:1px;width:75%;background:var(--greenM);border-radius:2px}
+/* ── TOP BAR ── */
+.tbar{height:52px;background:var(--white);display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--border);flex-shrink:0;gap:8px}
+.tbar-back{border:none;background:transparent;cursor:pointer;padding:4px;margin-left:-4px;font-size:20px;color:var(--t1);display:flex;align-items:center}
+.tbar-title{flex:1;font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-.3px}
+.tbar-sub{font-size:10px;color:var(--t2);font-weight:400}
+.notif-btn{border:none;background:transparent;cursor:pointer;position:relative;padding:4px;font-size:20px}
+.notif-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--white)}
+/* ── BOTTOM NAV ── */
+.bnav{position:absolute;bottom:0;left:0;right:0;height:62px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:center;z-index:20}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;cursor:pointer;padding:4px 0}
+.bnav-icon{font-size:20px;line-height:1}
+.bnav-lbl{font-size:9px;color:var(--t3)}
+.bnav-btn.active .bnav-lbl{color:var(--teal);font-weight:700}
+/* ── INPUTS ── */
+.field{margin-bottom:13px}
+.field-lbl{font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px}
+.fi{height:48px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:0 14px;display:flex;align-items:center;font-size:15px;color:var(--t3)}
+.fi.big{height:64px;font-size:22px;font-weight:700;color:var(--t1);border:2px solid var(--teal);border-radius:12px}
+.fi-mono{font-family:'DM Mono',monospace;font-size:14px;color:var(--t2)}
+/* ── BUTTONS ── */
+.btn{width:100%;height:50px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.2px}
+.btn.green{background:var(--green);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.outline{background:transparent;border:1.5px solid var(--teal);color:var(--teal);height:44px}
+.btn.ghost{background:transparent;border:none;color:var(--teal);font-size:13px;height:36px;width:auto;padding:0 12px}
+.btn.sm{height:36px;font-size:12px;width:auto;padding:0 14px}
+.btn.xs{height:30px;font-size:11px;width:auto;padding:0 11px;border-radius:8px}
+/* ── PROGRESS ── */
+.prog-track{display:flex;gap:4px;margin-bottom:12px}
+.prog-seg{flex:1;height:4px;border-radius:2px;background:var(--border)}
+.prog-seg.done{background:var(--teal)}
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:14px;border:1px solid var(--border)}
+.card-hdr{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+/* ── BADGES ── */
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:.3px}
+.badge.green{background:var(--greenL);color:var(--green)}
+.badge.orange{background:var(--orangeL);color:var(--orange)}
+.badge.red{background:var(--redL);color:var(--red)}
+.badge.teal{background:var(--tealL);color:var(--teal)}
+.badge.gold{background:var(--goldL);color:var(--gold)}
+.badge.blue{background:var(--blueL);color:var(--blue)}
+/* ── STOCK DOT ── */
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sdot.g{background:var(--greenM)}.sdot.o{background:var(--orangeM)}.sdot.r{background:var(--red)}
+/* ── ALERTS ── */
+.alert{border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
+.alert.red{background:var(--redL);border:1px solid rgba(198,40,40,.2)}
+.alert.orange{background:var(--orangeL);border:1px solid rgba(230,81,0,.18)}
+.alert.green{background:var(--greenL);border:1px solid rgba(46,125,50,.18)}
+.alert.teal{background:var(--tealL);border:1px solid rgba(0,121,107,.18)}
+.alert.gold{background:var(--goldL);border:1px solid rgba(249,168,37,.2)}
+.alert-ico{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.alert-sub{font-size:11px;color:var(--t2);line-height:1.4}
+/* ── TOGGLE ── */
+.toggle{width:42px;height:24px;border-radius:100px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--teal)}.toggle.off{background:var(--t3)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.toggle.on::after{left:21px}.toggle.off::after{left:3px}
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:6px 13px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t2);font-family:inherit;white-space:nowrap}
+.chip.on{background:var(--tealL);border-color:var(--teal);color:var(--teal);font-weight:700}
+/* ── TABS ── */
+.htabs{display:flex;overflow-x:auto;gap:7px;scrollbar-width:none}
+.htabs::-webkit-scrollbar{display:none}
+.htab{padding:6px 14px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);color:var(--t2);background:transparent;white-space:nowrap;flex-shrink:0;font-family:inherit}
+.htab.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.vtabs{display:flex;border-bottom:1px solid var(--border)}
+.vtab{flex:1;padding:11px 6px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;color:var(--t2);font-size:11px;font-weight:400;white-space:nowrap;font-family:inherit;position:relative;text-align:center}
+.vtab.on{border-bottom-color:var(--teal);color:var(--teal);font-weight:700}
+/* ── SEARCH BAR ── */
+.search{height:42px;background:var(--bg);border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:8px;font-size:13px;color:var(--t3)}
+/* ── STAT CARDS ── */
+.stat-row{display:flex;gap:8px}
+.stat{flex:1;background:var(--white);border-radius:12px;padding:10px;border-top:3px solid transparent}
+.stat-v{font-size:17px;font-weight:900;color:var(--t1);line-height:1}
+.stat-l{font-size:9px;color:var(--t2);margin-bottom:3px}
+.stat-s{font-size:9px;margin-top:3px}
+/* ── BAR CHART ── */
+.barchart{display:flex;align-items:flex-end;gap:3px;height:56px}
+.bc-col{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bc-bar{width:100%;border-radius:3px 3px 0 0;background:var(--teal);min-height:4px}
+.bc-bar.hi{background:var(--orange)}
+.bc-lbl{font-size:7px;color:var(--t3)}
+/* ── PROGRESS BAR LINEAR ── */
+.lineprog{height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin:6px 0}
+.lineprog-fill{height:100%;border-radius:100px}
+/* ── GAUGE ── */
+.gauge-wrap{display:flex;justify-content:center;align-items:center;padding:10px 0}
+.gauge{width:100px;height:55px;border-radius:55px 55px 0 0;background:conic-gradient(var(--teal) 0deg,var(--teal) 122deg,var(--border) 122deg 180deg);position:relative;overflow:hidden}
+.gauge::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:37px;background:var(--white);border-radius:37px 37px 0 0}
+/* ── SCANNER VIEW ── */
+.scanner-view{background:#111;border-radius:14px;height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.scanner-frame{width:120px;height:80px;position:relative}
+.scanner-corner{position:absolute;width:16px;height:16px;border-color:#00E5FF;border-style:solid}
+.sc-tl{top:0;left:0;border-width:2px 0 0 2px}
+.sc-tr{top:0;right:0;border-width:2px 2px 0 0}
+.sc-bl{bottom:0;left:0;border-width:0 0 2px 2px}
+.sc-br{bottom:0;right:0;border-width:0 2px 2px 0}
+.scanner-line{position:absolute;left:0;right:0;height:2px;background:rgba(0,229,255,.8);top:50%;box-shadow:0 0 8px rgba(0,229,255,.8)}
+/* ── OTP FIELD ── */
+.otp-wrap{display:flex;gap:8px;justify-content:center}
+.otp-box{width:52px;height:62px;border:2px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--t1);background:var(--white)}
+.otp-box.filled{border-color:var(--teal);background:var(--tealL);color:var(--teal)}
+/* ── NUMPAD ── */
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.np-key{height:52px;background:var(--white);border:1px solid var(--border);border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;color:var(--t1);font-family:inherit}
+.np-key.action{background:var(--teal);color:#fff;border-color:var(--teal)}
+.np-key.del{background:var(--bg);color:var(--t2);font-size:16px}
+/* ── TIMER ── */
+.timer{background:var(--orangeL);border-radius:9px;padding:5px 10px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--orange)}
+/* ── PACKING CHECK ── */
+.pack-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.pack-check{width:26px;height:26px;border-radius:7px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pack-check.done{background:var(--teal);border-color:var(--teal);color:#fff}
+/* ── RECEIPT PREVIEW ── */
+.receipt{background:#fff;border-radius:10px;padding:14px;border:1px dashed var(--border);font-family:'DM Mono',monospace;font-size:10px;color:var(--t1)}
+.receipt-title{text-align:center;font-weight:700;font-size:12px;margin-bottom:8px}
+.receipt-row{display:flex;justify-content:space-between;padding:2px 0}
+.receipt-divider{border-top:1px dashed var(--border);margin:6px 0}
+.receipt-total{display:flex;justify-content:space-between;font-weight:700;font-size:12px}
+/* ── CLOCK WIDGET ── */
+.clock-widget{background:linear-gradient(135deg,var(--teal),var(--tealD));border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.clock-circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+/* ── ROLE BADGE ── */
+.role-pill{padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700}
+.role-pill.manager{background:#4A148C;color:#fff}
+.role-pill.cashier{background:var(--teal);color:#fff}
+.role-pill.clerk{background:#1565C0;color:#fff}
+/* ── MISC UTILS ── */
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}
+.p14{padding:14px}
+.bold{font-weight:700}
+.faint{color:var(--t2)}
+.tiny{font-size:10px}
+.mono{font-family:'DM Mono',monospace}
+.green-txt{color:var(--green)}.teal-txt{color:var(--teal)}.orange-txt{color:var(--orange)}.red-txt{color:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────────────── -->
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>E-Katale Glossary</h1>
+    <p>Retail Ops · 20 Screens</p>
+  </div>
+  <div id="sidebar-body"></div>
+</div>
+
+<!-- ─── MAIN ─────────────────────────────────────────────────────── -->
+<div id="main">
+  <div id="toolbar">
+    <button id="toolbar-toggle" onclick="toggleSidebar()">☰</button>
+    <div id="toolbar-title">Screen → <span id="screen-name">01 Staff Login</span></div>
+    <button class="tb-btn" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+    <button class="tb-btn" id="btn-next" onclick="navigate(1)">Next →</button>
+  </div>
+  <div id="canvas">
+    <div id="phone-shell">
+      <div class="notch"><div class="notch-cam"></div><div class="notch-bar"></div></div>
+      <div id="phone-screen"></div>
+      <div class="btn-r"></div><div class="btn-l1"></div><div class="btn-l2"></div><div class="btn-l3"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV DATA ─────────────────────────────────────────────────────
+const NAV=[
+  {g:'Auth & Dashboard',s:[['login','01 Staff Login'],['dashboard','02 Manager Dashboard']]},
+  {g:'POS & Scanning',s:[['pos','03 POS Checkout'],['scanner','04 Barcode Scanner']]},
+  {g:'Stock Operations',s:[['receive','05 Receive Stock'],['inventory','06 Inventory Mgmt'],['adjust','07 Stock Adjustment'],['waste','08 Waste & Expiry']]},
+  {g:'Pricing & Orders',s:[['pricing','09 Dynamic Pricing'],['orders','10 Online Orders'],['storepreview','11 Store Preview']]},
+  {g:'Reports & Logistics',s:[['eod','12 End-of-Day Report'],['pickup','13 Delivery & Pickup'],['staff','14 Staff Management']]},
+  {g:'Tools & Operations',s:[['pricecheck','15 Price Check'],['warehouseorder','16 Warehouse Ordering'],['eoddiscount','17 EOD Discounts'],['handover','18 Shift Handover']]},
+  {g:'Monitoring',s:[['alerts','19 Alerts & Notifs'],['analytics','20 Performance Analytics']]},
+];
+const ALL=NAV.flatMap(g=>g.s);
+let current=0;
+const go=id=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+const navigate=d=>{current=Math.max(0,Math.min(ALL.length-1,current+d));render();};
+const toggleSidebar=()=>document.getElementById('sidebar').classList.toggle('collapsed');
+
+// ── SHARED ATOMS ─────────────────────────────────────────────────
+const sb=(cls='')=>`<div class="sb ${cls}"><span class="sb-t" style="${cls?'color:#fff':''}">9:41</span><div class="sb-bat">${[8,11,14].map(h=>`<div class="sb-bar" style="height:${h}px;background:${cls?'rgba(255,255,255,.7)':'var(--t2)'}"></div>`).join('')}<div class="sb-b" style="${cls?'border-color:rgba(255,255,255,.7)':''}"><div class="sb-b-fill" style="${cls?'background:rgba(255,255,255,.7)':''}"></div></div></div></div>`;
+
+const tbar=(title,sub='',back='',extra='')=>`<div class="tbar">${back?`<button class="tbar-back" onclick="go('${back}')">‹</button>`:''}<div><div class="tbar-title">${title}</div>${sub?`<div class="tbar-sub">${sub}</div>`:''}</div>${extra}<div style="flex:1"></div></div>`;
+
+const bnav=(active)=>{
+  const tabs=[['dashboard','🏠','Dash'],['pos','🛒','POS'],['inventory','📦','Stock'],['orders','📱','Orders'],['alerts','🔔','Alerts']];
+  return `<div class="bnav">${tabs.map(([id,ic,lb])=>`<button class="bnav-btn${active===id?' active':''}" onclick="go('${id}')"><span class="bnav-icon" style="color:${active===id?'var(--teal)':'var(--t3)'}">${ic}</span><span class="bnav-lbl">${lb}</span></button>`).join('')}</div>`;
+};
+
+const fi=(ph,cls='')=>`<div class="fi ${cls}">${ph}</div>`;
+
+const badge=(t,c)=>`<span class="badge ${c}">${t}</span>`;
+
+const alert=(cls,ico,title,sub,cta='')=>`<div class="alert ${cls}"><span class="alert-ico">${ico}</span><div style="flex:1"><div class="alert-title">${title}</div><div class="alert-sub">${sub}</div>${cta?`<div style="margin-top:7px">${cta}</div>`:''}</div></div>`;
+
+const barchart=(data,max)=>`<div class="barchart">${data.map(({d,v,hi})=>`<div class="bc-col"><div class="bc-bar${hi?' hi':''}" style="height:${Math.round(v/max*100)}%"></div><div class="bc-lbl">${d}</div></div>`).join('')}</div>`;
+
+const statrow=(items)=>`<div class="stat-row">${items.map(({l,v,s,c})=>`<div class="stat" style="border-top-color:${c}"><div class="stat-l">${l}</div><div class="stat-v">${v}</div>${s?`<div class="stat-s" style="color:${c}">${s}</div>`:''}</div>`).join('')}</div>`;
+
+const sdot=(c)=>`<div class="sdot ${c}"></div>`;
+
+const lineprog=(pct,color='var(--teal)')=>`<div class="lineprog"><div class="lineprog-fill" style="width:${pct}%;background:${color}"></div></div>`;
+
+// ── SCREEN 01: STAFF LOGIN ────────────────────────────────────────
+const screens={};
+
+screens.login=()=>`
+<div class="screen" style="background:linear-gradient(160deg,var(--tealD) 0%,var(--greenD) 100%)">
+  ${sb('dark')}
+  <div style="padding:20px 24px;display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+    <div style="width:54px;height:54px;background:rgba(255,255,255,.15);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:26px">🏪</div>
+    <div style="font-size:18px;font-weight:800;color:#fff;letter-spacing:-.4px">E-Katale Glossary</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px">Kampala Central Branch</div>
+  </div>
+  <div class="scroll" style="background:var(--bg);border-radius:28px 28px 0 0;padding:22px 20px 20px">
+    <div style="font-size:16px;font-weight:700;color:var(--t1);margin-bottom:16px">Staff Sign In</div>
+    <div class="field"><div class="field-lbl">Staff ID / Phone</div>${fi('e.g. 0772-XXX-XXX')}</div>
+    <div class="field">
+      <div class="field-lbl">PIN</div>
+      <div class="fi big mono" style="letter-spacing:8px;justify-content:center;color:var(--teal)">● ● ● ●</div>
+    </div>
+    <div class="numpad" style="margin-bottom:16px">
+      ${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map((k,i)=>`<button class="np-key${k===''?'':(i===11?' del':'')}" style="${k===''?'visibility:hidden':''}">
+        ${k==='⌫'?'⌫':k}${typeof k==='number'&&k>0?`<div style="font-size:8px;color:var(--t3);font-weight:400">${['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][k]||''}</div>`:''}
+      </button>`).join('')}
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+      <span style="font-size:11px;color:var(--t3)">or</span>
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+    <button style="width:100%;height:46px;background:var(--tealL);color:var(--teal);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;font-family:inherit">
+      👆 Use Fingerprint / Biometric
+    </button>
+    <div style="background:var(--white);border-radius:12px;padding:12px 14px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:8px">Continue as:</div>
+      ${['🧑‍💼 Store Manager','👩‍💻 Cashier','📦 Stock Clerk'].map((r,i)=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:7px 0;${i<2?'border-bottom:1px solid var(--border)':''}">
+        <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${i===1?'var(--teal)':'var(--border)'};background:${i===1?'var(--teal)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${i===1?'<div style="width:6px;height:6px;border-radius:50%;background:#fff"></div>':''}</div>
+        <span style="font-size:14px;color:var(--t1);font-weight:${i===1?700:400}">${r}</span>
+        ${i===1?badge('Active','teal'):''}
+      </div>`).join('')}
+    </div>
+    ${alert('orange','⚠️','Invalid PIN','2 attempts remaining. Account locks after 3 failed attempts.','<button class="btn xs" style="background:transparent;color:var(--orange);border:1px solid var(--orange);font-family:inherit">Forgot PIN?</button>')}
+    <div style="margin-top:12px">
+      <div class="clock-widget">
+        <div class="clock-circle">⏰</div>
+        <div style="flex:1">
+          <div style="font-size:12px;color:rgba(255,255,255,.8)">Clock in for your shift?</div>
+          <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px">7:00 AM – 3:00 PM</div>
+        </div>
+        <button style="border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Clock In</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 02: MANAGER DASHBOARD ─────────────────────────────────
+screens.dashboard=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb('teal')}
+  <div style="background:linear-gradient(150deg,var(--teal),var(--tealD));padding:12px 16px 16px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <button style="border:none;background:rgba(255,255,255,.15);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center">☰</button>
+      <div style="text-align:center"><div style="color:#fff;font-weight:800;font-size:14px">Kampala Central</div><div style="color:rgba(255,255,255,.65);font-size:10px">15 Apr 2026 · 9:41 AM</div></div>
+      <div style="position:relative">
+        <button onclick="go('alerts')" style="border:none;background:rgba(255,255,255,.15);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center">🔔</button>
+        <div class="notif-dot"></div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px;margin-bottom:10px">
+      <div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:2px">Today's Sales</div>
+      <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px">UGX 1,245,000</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <span style="font-size:11px;color:rgba(255,255,255,.7)">Target: UGX 2,000,000</span>
+        <span style="font-size:11px;color:#69F0AE;font-weight:700">↑ 8% vs last week</span>
+      </div>
+      ${lineprog(62,'rgba(255,255,255,.7)')}
+      <div style="font-size:10px;color:rgba(255,255,255,.6);text-align:right">62% achieved</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div onclick="go('pos')" style="flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:9px;cursor:pointer">
+        <div style="font-size:17px;margin-bottom:3px">🚶</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.7)">Walk-in</div>
+        <div style="font-size:13px;font-weight:700;color:#fff">UGX 890K</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.6)">87 customers</div>
+      </div>
+      <div onclick="go('orders')" style="flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:9px;cursor:pointer">
+        <div style="font-size:17px;margin-bottom:3px">📱</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.7)">Online</div>
+        <div style="font-size:13px;font-weight:700;color:#fff">UGX 355K</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.6)">23 orders</div>
+      </div>
+      <div style="flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:9px">
+        <div style="font-size:17px;margin-bottom:3px">👥</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.7)">On Duty</div>
+        <div style="font-size:13px;font-weight:700;color:#fff">3 Staff</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.6)">All active</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    <div style="padding:10px 14px;display:flex;flex-direction:column;gap:9px">
+      ${alert('red','⚠️','5 items critically low','Restock now to avoid stockouts','<button onclick="go(\'inventory\')" class="btn xs" style="background:var(--red);color:#fff;border:none;font-family:inherit">View Low Stock →</button>')}
+      ${alert('orange','⏰','3 items expiring today','Activate 20% discount to clear stock','<button onclick="go(\'waste\')" class="btn xs" style="background:var(--orange);color:#fff;border:none;font-family:inherit">Manage Expiry →</button>')}
+      ${alert('teal','📱','4 online orders waiting','Orders need packing within 22 min','<button onclick="go(\'orders\')" class="btn xs" style="background:var(--teal);color:#fff;border:none;font-family:inherit">View Orders →</button>')}
+    </div>
+    <div style="padding:0 14px 10px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Quick Actions</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+        ${[['🛒','POS Checkout','pos',true],['📷','Scan Barcode','scanner'],['📦','Receive Stock','receive'],['💰','Price Check','pricecheck'],['📊','EOD Report','eod'],['👥','Staff Mgmt','staff']].map(([i,l,s,p])=>`
+        <button onclick="go('${s}')" style="background:${p?'var(--teal)':'var(--white)'};border-radius:12px;padding:11px 6px;border:1px solid ${p?'var(--teal)':'var(--border)'};cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:inherit">
+          <span style="font-size:22px">${i}</span>
+          <span style="font-size:10px;font-weight:600;color:${p?'#fff':'var(--t1)'};text-align:center;line-height:1.2">${l}</span>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div style="padding:0 14px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1)">Hourly Sales Today</div>
+      </div>
+      <div class="card" style="padding:12px 13px">
+        ${barchart([{d:'7A',v:12},{d:'8A',v:28},{d:'9A',v:35},{d:'10A',v:42},{d:'11A',v:38},{d:'12P',v:65,hi:true},{d:'1P',v:72,hi:true},{d:'2P',v:58},{d:'3P',v:44},{d:'4P',v:38},{d:'5P',v:52}],72)}
+        <div style="font-size:9px;color:var(--orange);margin-top:5px;text-align:center">🔶 Lunch rush 12–2PM peak</div>
+      </div>
+    </div>
+  </div>
+  ${bnav('dashboard')}
+</div>`;
+
+// ── SCREEN 03: POS CHECKOUT ───────────────────────────────────────
+screens.pos=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  <div class="tbar" style="border-bottom:1px solid var(--border)">
+    <button class="tbar-back" onclick="go('dashboard')">‹</button>
+    <div style="flex:1">
+      <div class="tbar-title">Checkout</div>
+      <div class="tbar-sub">Customer #88 today</div>
+    </div>
+    <button style="border:none;background:var(--orangeL);color:var(--orange);border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Hold</button>
+    <button onclick="go('scanner')" style="border:none;background:var(--tealL);color:var(--teal);border-radius:9px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer">📷</button>
+  </div>
+  <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+    <!-- Product Entry -->
+    <div style="background:var(--white);padding:10px 14px;border-bottom:1px solid var(--border);flex-shrink:0">
+      <div class="search" style="margin-bottom:8px">🔍 Search product or SKU...</div>
+      <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+        ${['🥬 Veg','🍎 Fruit','🌾 Grains','🏭 Processed','🥛 Dairy','🧃 Bev'].map((c,i)=>`
+        <div style="padding:5px 11px;border-radius:100px;background:${i===0?'var(--teal)':'var(--bg)'};color:${i===0?'#fff':'var(--t2)'};font-size:11px;font-weight:500;white-space:nowrap;cursor:pointer;flex-shrink:0;border:1px solid ${i===0?'var(--teal)':'var(--border)'}">${c}</div>`).join('')}
+      </div>
+    </div>
+    <!-- Product Grid -->
+    <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:10px 14px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        ${[['🌽','Maize Flour 1kg','3,200'],['🍅','Tomatoes 500g','1,800'],['🧅','Red Onions 1kg','2,500'],['🫙','Cooking Oil 1L','9,500'],['🥛','Fresh Milk 500ml','4,200'],['🍌','Matooke (bunch)','8,000']].map(([e,n,p])=>`
+        <div style="background:var(--white);border-radius:12px;padding:9px;text-align:center;cursor:pointer;border:1px solid var(--border)">
+          <div style="font-size:26px;margin-bottom:4px">${e}</div>
+          <div style="font-size:10px;font-weight:600;color:var(--t1);line-height:1.2;margin-bottom:3px">${n}</div>
+          <div style="font-size:12px;font-weight:800;color:var(--teal)">UGX ${p}</div>
+          <button style="margin-top:5px;width:100%;height:24px;background:var(--teal);color:#fff;border:none;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">+ Add</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <!-- Cart Panel -->
+    <div style="background:var(--white);border-top:2px solid var(--border);flex-shrink:0">
+      <div style="padding:8px 14px;border-bottom:1px solid var(--border)">
+        <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:5px">CURRENT TRANSACTION · 7 items</div>
+        ${[['E-Katale Maize Flour 1kg','×2','6,400'],['Fresh Tomatoes 500g','×3','5,400'],['Red Onions 1kg','×1','2,500']].map(([n,q,t])=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">
+          <div style="flex:1;font-size:12px;color:var(--t1);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+          <div style="font-size:11px;color:var(--t2);flex-shrink:0">${q}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--t1);flex-shrink:0;width:56px;text-align:right">${t}</div>
+        </div>`).join('')}
+      </div>
+      <div style="padding:8px 14px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <span style="font-size:13px;color:var(--t2)">Subtotal</span>
+          <span style="font-size:13px;font-weight:600">UGX 43,500</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:16px;font-weight:800;color:var(--t1)">TOTAL</span>
+          <span style="font-size:24px;font-weight:900;color:var(--teal)">UGX 45,500</span>
+        </div>
+        <div style="display:flex;gap:7px;margin-bottom:10px">
+          ${[['💵 Cash','green'],['📱 MoMo','teal'],['💳 Card','blue'],['✂️ Split','orange']].map(([l,c])=>`
+          <button style="flex:1;height:40px;background:${c==='green'?'var(--green)':c==='teal'?'var(--teal)':c==='blue'?'var(--blue)':'var(--orange)'};color:#fff;border:none;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">${l}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 04: BARCODE SCANNER ────────────────────────────────────
+screens.scanner=()=>`
+<div class="screen" style="background:#111">
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;background:#111;display:flex;flex-direction:column">
+    ${sb('dark')}
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px">
+      <button onclick="go('pos')" style="border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">✕ Close</button>
+      <div style="color:#fff;font-size:14px;font-weight:700">Scan Barcode</div>
+      <button style="border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit">🔦</button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6)"></div>
+      <div class="scanner-frame" style="z-index:2">
+        <div class="scanner-corner sc-tl"></div>
+        <div class="scanner-corner sc-tr"></div>
+        <div class="scanner-corner sc-bl"></div>
+        <div class="scanner-corner sc-br"></div>
+        <div class="scanner-line"></div>
+      </div>
+    </div>
+    <div style="color:rgba(255,255,255,.7);font-size:12px;text-align:center;padding:8px">Align barcode within frame</div>
+    <!-- Scan Result Popup -->
+    <div style="background:var(--white);border-radius:22px 22px 0 0;padding:18px 16px;z-index:10">
+      <div style="width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 14px"></div>
+      <div style="display:flex;gap:12px;margin-bottom:14px">
+        <div style="width:60px;height:60px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">🌽</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700;color:var(--t1)">E-Katale Maize Flour 1kg</div>
+          <div style="font-size:11px;color:var(--t3);font-family:'DM Mono',monospace;margin-top:2px">SKU: EK-MF-001-1KG</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px">
+            <div style="font-size:18px;font-weight:900;color:var(--teal)">UGX 3,200</div>
+            ${badge('In Stock (45)','green')}
+          </div>
+        </div>
+      </div>
+      <div class="search" style="margin-bottom:12px">📦 Quantity: <strong style="margin-left:4px;color:var(--t1)">1</strong> <span style="margin-left:auto;display:flex;gap:6px"><button style="width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:var(--bg);font-size:16px;cursor:pointer">−</button><button style="width:28px;height:28px;border-radius:7px;background:var(--teal);color:#fff;border:none;font-size:16px;cursor:pointer">+</button></span></div>
+      <div style="display:flex;gap:8px">
+        <button onclick="go('pos')" style="flex:2;height:46px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Add to Cart</button>
+        <button onclick="go('inventory')" style="flex:1;height:46px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">View Details</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 05: RECEIVE STOCK ──────────────────────────────────────
+screens.receive=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Receive Stock','Delivery #WH-2345','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div class="card" style="margin:12px 14px">
+      <div class="card-hdr"><span style="font-size:13px;font-weight:700;color:var(--t1)">Delivery Manifest</span>${badge('In Transit','teal')}</div>
+      <div style="padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          ${[['45','Line Items'],['320','Total Units'],['1.25M','Est. Value (UGX)']].map(([v,l])=>`<div style="text-align:center"><div style="font-size:18px;font-weight:900;color:var(--teal)">${v}</div><div style="font-size:9px;color:var(--t2)">${l}</div></div>`).join('')}
+        </div>
+        <div class="alert teal" style="padding:8px 11px"><span class="alert-ico">🚚</span><span style="font-size:12px;color:var(--teal)"><strong>In Transit</strong> · Arriving in ~45 min</span></div>
+      </div>
+    </div>
+    <!-- Scan Progress -->
+    <div class="card" style="margin:0 14px 11px;padding:13px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1)">Batch Scanning</div>
+        <span style="font-size:13px;font-weight:700;color:var(--teal)">28 / 45</span>
+      </div>
+      ${lineprog(62)}
+      <button onclick="go('scanner')" style="width:100%;height:46px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px">📷 Continue Batch Scan</button>
+    </div>
+    <!-- Manifest List -->
+    <div class="card" style="margin:0 14px 11px;overflow:hidden">
+      <div class="card-hdr"><span style="font-size:13px;font-weight:700;color:var(--t1)">Manifest Items</span><button class="btn xs" style="background:var(--teal);color:#fff;border:none;font-family:inherit">Receive All</button></div>
+      ${[{n:'E-Katale Maize Flour 1kg',exp:24,got:24,st:'ok'},{n:'Fresh Tomatoes 500g',exp:48,got:45,st:'partial'},{n:'Cooking Oil 1L',exp:36,got:0,st:'missing'},{n:'Premium Rice 5kg',exp:12,got:11,st:'partial'}].map(({n,exp,got,st})=>`
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)">
+        <div style="width:20px;height:20px;border-radius:6px;border:2px solid ${st==='ok'?'var(--green)':st==='partial'?'var(--orange)':'var(--red)'};background:${st==='ok'?'var(--green)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          ${st==='ok'?'<span style="color:#fff;font-size:11px">✓</span>':''}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+          <div style="font-size:10px;color:var(--t2)">Expected: ${exp} · Received: ${got}</div>
+        </div>
+        ${badge(st==='ok'?'Full':st==='partial'?'Partial':'Missing',st==='ok'?'green':st==='partial'?'orange':'red')}
+      </div>`).join('')}
+    </div>
+    ${alert('orange','⚠️','2 items missing · 1 item damaged','Submit discrepancy report to warehouse','<button onclick="go(\'inventory\')" class="btn xs" style="background:var(--orange);color:#fff;border:none;font-family:inherit">Submit Report</button>')}
+    <div style="margin:12px 14px">
+      <button style="width:100%;height:50px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">✅ Confirm Receipt (42/45 items)</button>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 06: INVENTORY MANAGEMENT ──────────────────────────────
+screens.inventory=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Store Inventory','Updated 2 min ago','',`<button onclick="go('alerts')" class="notif-btn" style="font-size:20px">🔔<div class="notif-dot"></div></button>`)}
+  <div style="background:var(--white);padding:10px 14px;border-bottom:1px solid var(--border);flex-shrink:0">
+    <div class="search" style="margin-bottom:8px">🔍 Search by name, SKU, or scan barcode</div>
+    <div class="htabs hide-scroll" style="margin-bottom:0">
+      ${['All','Fresh','Processed','Dairy','Beverages','Grains'].map((t,i)=>`<button class="htab${i===0?' on':''}">${t}</button>`).join('')}
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    <div style="padding:10px 14px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px">
+        ${[{l:'Total SKUs',v:'245',c:'var(--teal)',s:''},
+           {l:'Low Stock',v:'12 ⚠️',c:'var(--orange)',s:''},
+           {l:'Out of Stock',v:'3 🔴',c:'var(--red)',s:''},
+           {l:'Expiring Today',v:'5 ⏰',c:'var(--orange)',s:''},
+           {l:'In Stock',v:'230',c:'var(--green)',s:''},
+           {l:'Total Value',v:'4.2M',c:'var(--teal)',s:'UGX'}].map(({l,v,c,s})=>`
+        <div class="stat" style="border-top-color:${c}"><div class="stat-l">${l}</div><div class="stat-v" style="font-size:15px">${v}</div>${s?`<div class="stat-s" style="color:${c}">${s}</div>`:''}</div>`).join('')}
+      </div>
+      <div class="alert teal" style="margin-bottom:10px">
+        <span class="alert-ico">🤖</span>
+        <div style="flex:1">
+          <div class="alert-title" style="color:var(--teal)">AI Restock Suggestions</div>
+          ${[['Fresh Tomatoes 500g','4 units left','Run-out in 1 day'],['Maize Flour 1kg','8 units','Run-out in 2 days'],['Cooking Oil 1L','5 units','Run-out in 3 days']].map(([n,s,r])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(0,121,107,.15)">
+            <div><div style="font-size:12px;font-weight:600;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${s} · ${r}</div></div>
+            <button onclick="go('warehouseorder')" style="border:none;background:var(--teal);color:#fff;border-radius:7px;padding:4px 9px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">Order</button>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;padding:0 14px">
+      ${[{n:'E-Katale Maize Flour 1kg',sku:'EK-MF-001',qty:23,p:'3,200',st:'g',e:'🌽'},
+         {n:'Fresh Tomatoes 500g',sku:'EK-TM-002',qty:4,p:'1,800',st:'o',e:'🍅',exp:'2 days'},
+         {n:'Cooking Oil 1L',sku:'EK-CO-003',qty:0,p:'9,500',st:'r',e:'🫙'},
+         {n:'Fresh Milk 500ml',sku:'EK-ML-004',qty:18,p:'4,200',st:'g',e:'🥛',exp:'Today'},
+         {n:'Red Onions 1kg',sku:'EK-RO-005',qty:7,p:'2,500',st:'o',e:'🧅'},
+         {n:'Spinach bunch',sku:'EK-SP-006',qty:22,p:'2,000',st:'g',e:'🥬'}].map(({n,sku,qty,p,st,e,exp},i,a)=>`
+      <div onclick="go('adjust')" style="background:var(--white);display:flex;align-items:center;gap:10px;padding:10px 12px;${i<a.length-1?'border-bottom:1px solid var(--border)':''}border-radius:${i===0?'12px 12px':i===a.length-1?'0 0 12px 12px':'0 0'} ${i===0?'12px 12px':i===a.length-1?'12px 12px':'0 0'};cursor:pointer;${i===0?'border-radius:12px 12px 0 0':''}${i===a.length-1?'border-radius:0 0 12px 12px':''}">
+        <div style="width:38px;height:38px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${e}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+          <div style="font-size:9px;color:var(--t3);font-family:'DM Mono',monospace">${sku}</div>
+          ${exp?`<div style="font-size:9px;color:var(--orange);font-weight:600">⏰ Exp: ${exp}</div>`:''}
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:14px;font-weight:900;color:var(--t1)">${qty}</div>
+          <div style="font-size:9px;color:var(--t2)">UGX ${p}</div>
+        </div>
+        ${sdot(st)}
+      </div>`).join('')}
+    </div>
+  </div>
+  <button onclick="go('warehouseorder')" style="position:absolute;bottom:72px;right:16px;width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:24px;box-shadow:0 4px 16px rgba(0,121,107,.4)">＋</button>
+  ${bnav('inventory')}
+</div>`;
+
+// ── SCREEN 07: STOCK ADJUSTMENT ───────────────────────────────────
+screens.adjust=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Adjust Stock','Maize Flour 1kg','inventory')}
+  <div class="scroll" style="padding:14px;padding-bottom:16px">
+    <div class="card" style="padding:14px;margin-bottom:12px;text-align:center">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:4px">RECORDED STOCK</div>
+      <div style="font-size:42px;font-weight:900;color:var(--teal)">23</div>
+      <div style="font-size:12px;color:var(--t2)">units</div>
+    </div>
+    <div class="card" style="padding:13px 14px;margin-bottom:12px">
+      <div class="field-lbl">Adjustment Type</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        ${[['Physical Count Correction',false],['Waste / Spoilage',true],['Damaged in Store',false],['Theft / Loss',false],['Return to Warehouse',false]].map(([l,a])=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:${a?'var(--tealL)':'transparent'};border:1px solid ${a?'var(--teal)':'var(--border)'};cursor:pointer">
+          <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${a?'var(--teal)':'var(--border)'};background:${a?'var(--teal)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${a?'<div style="width:6px;height:6px;border-radius:50%;background:#fff"></div>':''}</div>
+          <span style="font-size:13px;font-weight:${a?700:400};color:${a?'var(--teal)':'var(--t1)'}">${l}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px;margin-bottom:12px">
+      <div class="field-lbl">Actual Count</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <button style="width:48px;height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:24px;cursor:pointer;flex-shrink:0">−</button>
+        <div style="flex:1;text-align:center">
+          <div style="font-size:32px;font-weight:900;color:var(--t1)">22</div>
+          <div style="font-size:10px;color:var(--red)">−1 unit (spoilage)</div>
+        </div>
+        <button style="width:48px;height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:24px;cursor:pointer;flex-shrink:0">+</button>
+      </div>
+      <div class="field">
+        <div class="field-lbl">Reason</div>
+        <div class="fi field-select">Expired <span style="margin-left:auto;color:var(--t3)">▾</span></div>
+      </div>
+      <div style="background:var(--redL);border-radius:9px;padding:8px 11px;margin-bottom:8px">
+        <div style="font-size:11px;color:var(--red);font-weight:700">Value lost: UGX 3,200 (1 unit)</div>
+        <div style="font-size:10px;color:var(--t2);margin-top:2px">This impacts store waste KPIs</div>
+      </div>
+      ${alert('gold','💡','AI Tip','3 units of Maize Flour expired this month. Consider reducing order quantity or activating discount 3 days before expiry.','')}
+    </div>
+    <div class="card" style="padding:13px 14px;margin-bottom:14px">
+      <div class="field-lbl">Notes (Audit Trail)</div>
+      <div style="min-height:70px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;color:var(--t3)">Add notes for audit trail...</div>
+    </div>
+    <div style="background:var(--tealL);border-radius:12px;padding:12px 14px;margin-bottom:12px">
+      <div style="font-size:12px;color:var(--teal);font-weight:600">Adjustment Summary</div>
+      <div style="font-size:13px;color:var(--t1);margin-top:4px">Reducing <strong>Maize Flour 1kg</strong> from 23 → 22 units due to spoilage</div>
+    </div>
+    <button style="width:100%;height:50px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Submit Adjustment</button>
+    <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--t2)">⚠️ Manager PIN required for adjustments &gt; UGX 10,000</div>
+  </div>
+</div>`;
+
+// ── SCREEN 08: WASTE & EXPIRY ─────────────────────────────────────
+screens.waste=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Waste & Expiry Management','','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="background:var(--white);padding:9px 14px;border-bottom:1px solid var(--border);flex-shrink:0">
+      <div class="htabs">${['Today','This Week','This Month'].map((t,i)=>`<button class="htab${i===0?' on':''}">${t}</button>`).join('')}</div>
+    </div>
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:9px">
+      <div style="display:flex;gap:8px">
+        ${[{l:'Expiring Today',v:'5',c:'var(--red)'},{l:'Next 1–2 Days',v:'8',c:'var(--orange)'},{l:'Next 3–5 Days',v:'15',c:'var(--gold)'}].map(({l,v,c})=>`
+        <div style="flex:1;background:var(--white);border-radius:12px;padding:10px;text-align:center;border-top:3px solid ${c};cursor:pointer">
+          <div style="font-size:20px;font-weight:900;color:${c}">${v}</div>
+          <div style="font-size:9px;color:var(--t2);line-height:1.25">${l}</div>
+        </div>`).join('')}
+      </div>
+      <div class="alert gold">
+        <span class="alert-ico">💡</span>
+        <div style="flex:1">
+          <div class="alert-title">AI Discount Recommendation</div>
+          <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px">Fresh Tomatoes 500g</div>
+          <div class="alert-sub">Expiring tomorrow · 12 units remaining</div>
+          <div class="alert-sub" style="margin-top:3px">Apply <strong>30% discount</strong> now → recover UGX 28,000 vs UGX 0 wasted</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button onclick="go('pricing')" style="border:none;background:var(--orange);color:#fff;border-radius:8px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Apply 30% Discount</button>
+            <button style="border:none;background:var(--tealL);color:var(--teal);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Donate</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="card-hdr"><span style="font-size:13px;font-weight:700">Expiring Items</span><span style="font-size:11px;color:var(--red)">5 urgent</span></div>
+        ${[{n:'Fresh Tomatoes 500g',qty:12,days:'Tomorrow',p:'1,800',e:'🍅'},
+           {n:'Fresh Spinach bunch',qty:8,days:'Today',p:'2,000',e:'🥬'},
+           {n:'Dairy Fresh Milk 500ml',qty:5,days:'Today',p:'4,200',e:'🥛'},
+           {n:'Matooke (bunch)',qty:3,days:'2 days',p:'8,000',e:'🍌'}].map(({n,qty,days,p,e},i,a)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;${i<a.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="font-size:22px;flex-shrink:0">${e}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+            <div style="font-size:10px;color:var(--t2)">${qty} units · UGX ${p}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:10px;font-weight:700;color:${days==='Today'?'var(--red)':'var(--orange)'}">⏰ ${days}</div>
+            <button onclick="go('pricing')" style="border:none;background:var(--orange);color:#fff;border-radius:7px;padding:3px 8px;font-size:9px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:3px">Discount</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px">Waste Log · This Month</div>
+        <div style="background:var(--redL);border-radius:9px;padding:9px 12px;margin-bottom:9px">
+          <div style="font-size:12px;color:var(--red);font-weight:700">UGX 125,000 lost to waste (2.1% of revenue)</div>
+        </div>
+        ${[{d:'15 Apr',n:'Spinach x4',v:'8,000',r:'Expired'},{d:'14 Apr',n:'Tomatoes x6',v:'10,800',r:'Overripe'}].map(({d,n,v,r})=>`
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:12px;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${d} · ${r}</div></div>
+          <div style="font-size:12px;font-weight:700;color:var(--red)">−UGX ${v}</div>
+        </div>`).join('')}
+        <button style="width:100%;height:38px;background:transparent;color:var(--teal);border:1px solid var(--teal);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;font-family:inherit">Export Waste Report</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 09: DYNAMIC PRICING ────────────────────────────────────
+screens.pricing=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Pricing & Promotions','','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:11px">
+      <div class="card" style="padding:13px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div><div style="font-size:13px;font-weight:700;color:var(--t1)">🤖 AI Dynamic Pricing</div><div style="font-size:10px;color:var(--t2)">Adjusts based on freshness, demand & stock</div></div>
+          <button class="toggle on"></button>
+        </div>
+        ${[{n:'Fresh Spinach',from:'2,500',to:'2,000',pct:'-20%',reason:'Overstock',t:'down'},{n:'Premium Tomatoes',from:'4,500',to:'5,000',pct:'+11%',reason:'High demand',t:'up'}].map(({n,from,to,pct,reason,t})=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">UGX ${from} → UGX ${to} · ${reason}</div></div>
+          <div style="font-size:13px;font-weight:700;color:${t==='down'?'var(--orange)':'var(--green)'}">${pct}</div>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Active Promotions</div>
+        ${[{l:'End-of-Day Bakery','d':'25% off after 6PM',s:'Active'},{l:'Buy 2 Get 1 Free',d:'Cooking Oil 1L · Weekend',s:'Active'}].map(({l,d,s})=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--t1)">${l}</div><div style="font-size:10px;color:var(--t2)">${d}</div></div>
+          ${badge(s,'green')}
+          <span style="color:var(--t3);cursor:pointer">✏️</span>
+        </div>`).join('')}
+        <button style="width:100%;height:38px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;font-family:inherit">+ Create New Promotion</button>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:6px">📺 In-Store Display</div>
+        <div style="background:var(--t1);border-radius:10px;padding:14px;text-align:center">
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:5px">DISPLAYING ON IN-STORE SCREENS</div>
+          <div style="font-size:16px;font-weight:800;color:#FFD600">"Today's Special: Fresh Matooke − 15% OFF!"</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:5px">Also showing on consumer app</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Manual Price Override</div>
+        <div class="search" style="margin-bottom:8px">🔍 Search product to override...</div>
+        <div class="field"><div class="field-lbl">New Price (UGX)</div>${fi('Enter amount','')}</div>
+        <div class="field"><div class="field-lbl">Override Reason</div><div class="fi" style="justify-content:space-between">Promotion <span style="color:var(--t3)">▾</span></div></div>
+        <div class="field"><div class="field-lbl">Duration</div><div class="chips">${['Today Only','This Week','Permanent'].map((c,i)=>`<button class="chip${i===0?' on':''}">${c}</button>`).join('')}</div></div>
+        <button style="width:100%;height:42px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Apply Override</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 10: ONLINE ORDERS ──────────────────────────────────────
+screens.orders=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  <div class="tbar">
+    <button class="tbar-back" onclick="go('dashboard')">‹</button>
+    <div style="flex:1"><div class="tbar-title">Online Orders</div><div class="tbar-sub" style="color:var(--red);font-weight:600">4 new orders waiting</div></div>
+    <button onclick="go('alerts')" class="notif-btn">🔔<div class="notif-dot"></div></button>
+  </div>
+  <div class="vtabs" style="background:var(--white)">
+    ${['New','Packing','Ready','Completed'].map((t,i)=>`<button class="vtab${i===0?' on':''}" style="position:relative">${t}${i===0?`<span style="position:absolute;top:6px;right:50%;transform:translateX(50%);background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:100px">4</span>`:''}</button>`).join('')}
+  </div>
+  <div class="scroll" style="padding:10px 14px;padding-bottom:62px;display:flex;flex-direction:column;gap:10px">
+    ${[{id:'#OL-5678',c:'Sarah M.',tm:'3 min',tot:'32,500',type:'🏠 Delivery',mins:22},
+       {id:'#OL-5677',c:'John K.',tm:'8 min',tot:'18,900',type:'🏪 Pickup',mins:17}].map(({id,c,tm,tot,type,mins})=>`
+    <div class="card" style="padding:13px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div>
+          <div style="display:flex;align-items:center;gap:7px">
+            <span style="font-size:14px;font-weight:800;color:var(--t1)">${id}</span>
+            ${badge(type,'teal')}
+            ${badge('💰 Paid','green')}
+          </div>
+          <div style="font-size:12px;color:var(--t2);margin-top:3px">${c} · ${tm} ago</div>
+        </div>
+        <div style="font-size:17px;font-weight:900;color:var(--teal)">UGX ${tot}</div>
+      </div>
+      <div class="timer" style="margin-bottom:9px">⏱ Pack within ${mins} min for SLA</div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:10px">5 items: Maize Flour, Tomatoes, Onions, Oil...</div>
+      <button onclick="go('scanner')" style="width:100%;height:44px;background:var(--teal);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Accept & Start Packing</button>
+    </div>`).join('')}
+    <!-- Packing in progress -->
+    <div class="card" style="padding:13px 14px;border:1px solid var(--teal)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <span style="font-size:14px;font-weight:800;color:var(--t1)">#OL-5676</span>
+        ${badge('Packing','orange')}
+      </div>
+      <div style="margin-bottom:8px">
+        ${[{n:'Maize Flour 1kg',done:true},{n:'Fresh Tomatoes 500g',done:true},{n:'Red Onions 1kg',done:true},{n:'Cooking Oil 1L',done:false},{n:'Spinach bunch',done:false}].map(({n,done})=>`
+        <div class="pack-item">
+          <div class="pack-check${done?' done':''}">${done?'✓':''}</div>
+          <span style="font-size:13px;color:${done?'var(--t3)':'var(--t1)'};text-decoration:${done?'line-through':'none'}">${n}</span>
+          <button onclick="go('scanner')" style="margin-left:auto;border:none;background:transparent;color:var(--teal);font-size:11px;cursor:pointer;font-family:inherit">Scan</button>
+        </div>`).join('')}
+      </div>
+      ${lineprog(60)}
+      <div style="font-size:10px;color:var(--t2);margin-bottom:9px">3/5 items verified</div>
+      <button style="width:100%;height:42px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">✅ Pack Complete</button>
+    </div>
+  </div>
+  ${bnav('orders')}
+</div>`;
+
+// ── SCREEN 11: STORE PREVIEW ──────────────────────────────────────
+screens.storepreview=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Store Preview','Customer view of Kampala Central','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="background:var(--teal);padding:16px;margin-bottom:0">
+      <div style="font-size:10px;color:rgba(255,255,255,.7);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Consumer App View</div>
+      <div style="background:var(--white);border-radius:14px;padding:13px;display:flex;gap:12px;align-items:center">
+        <div style="width:54px;height:54px;border-radius:14px;background:var(--greenL);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0">🏪</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:800;color:var(--t1)">E-Katale Glossary</div>
+          <div style="font-size:11px;color:var(--t2)">Kampala Central · 1.2 km away</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:4px">
+            <span style="color:var(--gold);font-size:12px">★ 4.7</span>
+            <span style="font-size:10px;color:var(--t2)">(234 reviews)</span>
+            ${badge('🟢 Open · Closes 9PM','green')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);padding:9px 14px;border-bottom:1px solid var(--border)">
+      <div class="htabs">${['🥬 Fresh','🌾 Grains','🏭 Processed','🥛 Dairy','🧃 Drinks'].map((t,i)=>`<button class="htab${i===0?' on':''}">${t}</button>`).join('')}</div>
+    </div>
+    <div style="padding:12px 14px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px">
+        ${[['🍅','Tomatoes 500g','1,800','sale'],['🌽','Maize Flour 1kg','3,200',''],['🥬','Spinach','2,000','low'],['🧅','Onions 1kg','2,500',''],['🥛','Fresh Milk','4,200',''],['🍌','Matooke','8,000','sale']].map(([e,n,p,st])=>`
+        <div style="background:var(--white);border-radius:12px;padding:9px;text-align:center;border:1px solid var(--border);cursor:pointer">
+          <div style="font-size:26px;margin-bottom:4px">${e}</div>
+          <div style="font-size:10px;font-weight:600;color:var(--t1);line-height:1.2;margin-bottom:3px">${n}</div>
+          <div style="font-size:12px;font-weight:800;color:${st==='sale'?'var(--orange)':'var(--teal)'}">UGX ${p}${st==='sale'?' 🏷':''}
+          </div>
+          ${st==='low'?badge('Low Stock','orange'):''}
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px">Store Info</div>
+        ${[['🕐','Hours','Mon-Sat 7AM-9PM, Sun 8AM-7PM'],['🚚','Delivery zones','Kampala Central, Kololo, Naguru'],['💰','Delivery fee','UGX 3,500 flat rate']].map(([i,l,v])=>`
+        <div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:14px;flex-shrink:0">${i}</span><div><div style="font-size:11px;color:var(--t2)">${l}</div><div style="font-size:12px;font-weight:600;color:var(--t1)">${v}</div></div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:42px;background:var(--teal);color:#fff;border:none;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Edit Store Profile</button>
+        <button style="flex:1;height:42px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">View Reviews</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 12: END-OF-DAY REPORT ──────────────────────────────────
+screens.eod=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('End-of-Day Report','15 April 2026','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="background:linear-gradient(135deg,var(--teal),var(--tealD));padding:16px;margin:12px 14px;border-radius:14px">
+      <div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:3px">Total Sales · Today</div>
+      <div style="font-size:30px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px">UGX 2,450,000</div>
+      <div style="display:flex;gap:14px">
+        ${[['Walk-In','1,650,000','67%'],['Online','800,000','33%']].map(([l,v,pct])=>`
+        <div><div style="font-size:10px;color:rgba(255,255,255,.65)">${l}</div><div style="font-size:14px;font-weight:700;color:#fff">UGX ${v} <span style="font-size:10px;color:rgba(255,255,255,.6)">(${pct})</span></div></div>`).join('')}
+      </div>
+    </div>
+    <div style="padding:0 14px;display:flex;flex-direction:column;gap:11px">
+      <div style="display:flex;gap:8px">
+        ${[{l:'Transactions',v:'127',s:'94 walk-in + 33 online',c:'var(--teal)'},{l:'Avg Basket',v:'19.3K',s:'UGX',c:'var(--green)'}].map(({l,v,s,c})=>`
+        <div class="stat" style="border-top-color:${c}"><div class="stat-l">${l}</div><div class="stat-v">${v}</div><div class="stat-s" style="color:${c}">${s}</div></div>`).join('')}
+        <div class="stat" style="border-top-color:var(--green);background:var(--greenL)"><div class="stat-l" style="color:var(--green)">vs Target</div><div class="stat-v" style="color:var(--green)">122.5%</div><div class="stat-s" style="color:var(--green)">✅ Achieved</div></div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Payment Breakdown</div>
+        ${[['💵 Cash','890,000','36%'],['📱 MTN MoMo','1,120,000','46%'],['📱 Airtel','340,000','14%'],['💳 Card','100,000','4%']].map(([l,v,pct])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:13px;color:var(--t1)">${l}</span>
+          <div style="text-align:right"><span style="font-size:13px;font-weight:700;color:var(--teal)">UGX ${v}</span> <span style="font-size:10px;color:var(--t2)">${pct}</span></div>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Inventory Summary</div>
+        ${[['Received from Warehouse','45 line items'],['Items Sold','187 units'],['Waste Recorded','UGX 12,500 (3 items)'],['Stock Adjustments','2 corrections']].map(([l,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:12px;color:var(--t2)">${l}</span>
+          <span style="font-size:12px;font-weight:700;color:var(--t1)">${v}</span>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Key Events</div>
+        ${[['8:15 AM','Stock delivery received (45 items)'],['11:30 AM','Dynamic price on spinach activated'],['2:45 PM','Shift change: John → Sarah'],['6:00 PM','EOD discount on bakery items'],['8:55 PM','Store closed']].map(([t,e])=>`
+        <div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:10px;color:var(--t3);flex-shrink:0;width:50px;font-family:'DM Mono',monospace">${t}</span>
+          <span style="font-size:12px;color:var(--t1)">${e}</span>
+        </div>`).join('')}
+      </div>
+      <button style="width:100%;height:50px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Submit Report to Manager</button>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:40px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">🖨 Print</button>
+        <button style="flex:1;height:40px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">📄 PDF</button>
+        <button style="flex:1;height:40px;background:var(--redL);color:var(--red);border:1px solid var(--border);border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">⚑ Flag Issue</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 13: DELIVERY & PICKUP ──────────────────────────────────
+screens.pickup=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Pickup & Delivery','','dashboard')}
+  <div class="vtabs" style="background:var(--white)">
+    ${['Awaiting Rider','Rider En Route','Customer Pickups'].map((t,i)=>`<button class="vtab${i===0?' on':''}">${t}</button>`).join('')}
+  </div>
+  <div class="scroll" style="padding:10px 14px;padding-bottom:16px;display:flex;flex-direction:column;gap:10px">
+    ${alert('teal','🚴','Rider arriving in 5 min','John Okello · Order #OL-5678 ready for handoff','')}
+    <div class="card" style="padding:13px 14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <div><div style="font-size:14px;font-weight:800;color:var(--t1)">#OL-5678</div><div style="font-size:11px;color:var(--t2)">Sarah M. · 5 items · UGX 32,500</div></div>
+        ${badge('Ready','green')}
+      </div>
+      <div style="background:var(--bg);border-radius:10px;padding:9px;margin-bottom:10px;font-size:11px;color:var(--t2)">
+        📍 Packed at Shelf A3 · Cold chain: verified ✓
+      </div>
+      <!-- OTP Verification -->
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Verify Rider OTP</div>
+      <div class="otp-wrap" style="margin-bottom:12px">
+        ${['7','2','9','4'].map((d,i)=>`<div class="otp-box${i<4?' filled':''}">${d}</div>`).join('')}
+      </div>
+      <div class="alert green" style="margin-bottom:10px"><span class="alert-ico">✅</span><div><div class="alert-title" style="color:var(--green)">Rider John Verified</div><div class="alert-sub">OTP matches · Safe to hand over</div></div></div>
+      <button style="width:100%;height:46px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">✅ Confirm Handoff to Rider</button>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <div><div style="font-size:14px;font-weight:800;color:var(--t1)">#OL-5677</div><div style="font-size:11px;color:var(--t2)">Pickup Order · John K.</div></div>
+        ${badge('Customer En Route','orange')}
+      </div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:9px">Customer arriving in ~10 min</div>
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:7px;text-transform:uppercase">Customer OTP</div>
+      <div style="font-size:28px;font-weight:900;color:var(--gold);letter-spacing:8px;text-align:center;padding:8px;background:var(--goldL);border-radius:10px;margin-bottom:10px">4582</div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:38px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Confirm Pickup</button>
+        <button style="flex:1;height:38px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:10px;font-size:12px;cursor:pointer;font-family:inherit">Contact Customer</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 14: STAFF MANAGEMENT ───────────────────────────────────
+screens.staff=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Staff Management','Kampala Central','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="background:var(--white);padding:9px 14px;border-bottom:1px solid var(--border)">
+      <div class="htabs">${['Today','Week View','Performance'].map((t,i)=>`<button class="htab${i===0?' on':''}">${t}</button>`).join('')}</div>
+    </div>
+    <div style="padding:10px 14px;display:flex;flex-direction:column;gap:9px">
+      ${alert('orange','⚠️','Coverage warning','Saturday 12–3PM only 1 staff scheduled','')}
+      ${[{n:'Sarah Nakato',role:'Manager',shift:'7AM–3PM',st:'in',txn:45,spd:'2.1 min'},
+         {n:'John Okello',role:'Cashier',shift:'7AM–3PM',st:'break',txn:28,spd:'1.8 min'},
+         {n:'Mary Apio',role:'Stock Clerk',shift:'3PM–9PM',st:'out',txn:0,spd:'—'}].map(({n,role,shift,st,txn,spd})=>`
+      <div class="card" style="padding:12px 14px">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:9px">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--tealL);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">🧑</div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="font-size:14px;font-weight:700;color:var(--t1)">${n}</span>
+              ${badge(role,role==='Manager'?'teal':'blue')}
+            </div>
+            <div style="font-size:11px;color:var(--t2)">Shift: ${shift}</div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:${st==='in'?'var(--green)':st==='break'?'var(--orange)':'var(--t3)'}">
+            ${st==='in'?'🟢 Clocked In':st==='break'?'⏸ On Break':'⬜ Not Clocked In'}
+          </div>
+        </div>
+        ${st!=='out'?`
+        <div style="display:flex;gap:12px;padding:8px;background:var(--bg);border-radius:9px">
+          <div style="text-align:center;flex:1"><div style="font-size:16px;font-weight:900;color:var(--t1)">${txn}</div><div style="font-size:9px;color:var(--t2)">Transactions</div></div>
+          <div style="text-align:center;flex:1"><div style="font-size:16px;font-weight:900;color:var(--t1)">${spd}</div><div style="font-size:9px;color:var(--t2)">Avg Speed</div></div>
+          <div style="text-align:center;flex:1"><div style="font-size:16px;font-weight:900;color:var(--gold)">4.8</div><div style="font-size:9px;color:var(--t2)">Rating</div></div>
+        </div>`:``}
+      </div>`).join('')}
+      <button style="width:100%;height:46px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">+ Add Staff Member</button>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 15: PRICE CHECK ────────────────────────────────────────
+screens.pricecheck=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Quick Lookup','Staff price check tool','dashboard')}
+  <div class="scroll" style="padding:14px;padding-bottom:16px">
+    <div style="display:flex;gap:9px;margin-bottom:14px">
+      <button onclick="go('scanner')" style="flex:2;height:52px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit">📷 Scan Barcode</button>
+      <button style="flex:1;height:52px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:12px;font-size:13px;cursor:pointer;font-family:inherit">🎤 Voice</button>
+    </div>
+    <div class="search" style="margin-bottom:14px">🔍 Search product name...</div>
+    <!-- Result -->
+    <div class="card" style="overflow:hidden;margin-bottom:12px">
+      <div style="background:var(--tealL);padding:14px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--border)">
+        <div style="width:64px;height:64px;border-radius:12px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">🌽</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:800;color:var(--t1)">E-Katale Maize Flour 1kg</div>
+          <div style="font-size:11px;color:var(--t3);font-family:'DM Mono',monospace">EK-MF-001-1KG</div>
+        </div>
+      </div>
+      <div style="padding:14px">
+        <div style="text-align:center;margin-bottom:12px">
+          <div style="font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Current Price</div>
+          <div style="font-size:42px;font-weight:900;color:var(--teal)">UGX 4,500</div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:3px">
+            <span style="font-size:12px;color:var(--t3);text-decoration:line-through">UGX 5,000</span>
+            <span style="font-size:12px;color:var(--orange);font-weight:700">Save UGX 500 (10% off)</span>
+          </div>
+        </div>
+        ${[['Stock Status','✅ In Stock (45 units)'],['Location','Aisle 3, Shelf B'],['Best Before','22 April 2026'],['Origin','Sourced from Mukono farmers']].map(([l,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:12px;color:var(--t2)">${l}</span>
+          <span style="font-size:12px;font-weight:600;color:var(--t1)">${v}</span>
+        </div>`).join('')}
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button style="flex:1;height:46px;background:var(--teal);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">👁 Show Customer</button>
+          <button onclick="go('pos')" style="flex:1;height:46px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px">CUSTOMERS ALSO BOUGHT</div>
+      ${[['🫙','Cooking Oil 1L','9,500'],['🧅','Red Onions 1kg','2,500']].map(([e,n,p])=>`
+      <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:20px">${e}</span>
+        <span style="flex:1;font-size:13px;color:var(--t1)">${n}</span>
+        <span style="font-size:13px;font-weight:700;color:var(--teal)">UGX ${p}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 16: WAREHOUSE ORDERING ────────────────────────────────
+screens.warehouseorder=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Order from Warehouse','','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:11px">
+      <div class="alert gold">
+        <span class="alert-ico">🤖</span>
+        <div style="flex:1">
+          <div class="alert-title">AI Suggested Order · Tomorrow</div>
+          <div class="alert-sub" style="margin-bottom:8px">Based on stock levels, sales velocity, weather & day-of-week patterns</div>
+          ${[{n:'Fresh Tomatoes 500g',qty:60,cost:'108,000'},{n:'Maize Flour 1kg',qty:24,cost:'76,800'},{n:'Cooking Oil 1L',qty:12,cost:'114,000'}].map(({n,qty,cost})=>`
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(249,168,37,.2)">
+            <span style="font-size:12px;font-weight:600;color:var(--t1)">${n}</span>
+            <div style="text-align:right"><div style="font-size:11px;font-weight:700;color:var(--t1)">×${qty}</div><div style="font-size:9px;color:var(--t2)">UGX ${cost}</div></div>
+          </div>`).join('')}
+          <div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:6px">
+            <span style="font-size:12px;font-weight:700;color:var(--t1)">Est. Total</span>
+            <span style="font-size:14px;font-weight:900;color:var(--teal)">UGX 450,000</span>
+          </div>
+          <div style="display:flex;gap:7px;margin-top:9px">
+            <button style="flex:2;height:40px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">✅ Place Suggested Order</button>
+            <button style="flex:1;height:40px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:10px;font-size:12px;cursor:pointer;font-family:inherit">Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="card-hdr"><span style="font-size:13px;font-weight:700">Manual Order</span></div>
+        <div style="padding:9px 14px">
+          <div class="search" style="margin-bottom:9px">🔍 Search warehouse catalogue...</div>
+          <div class="htabs" style="margin-bottom:9px">${['All','Fresh','Grains','Processed'].map((t,i)=>`<button class="htab${i===0?' on':''}">${t}</button>`).join('')}</div>
+          ${[{n:'Fresh Tomatoes 500g',cur:4,e:'🍅',p:'1,800'},{n:'Spinach bunch',cur:22,e:'🥬',p:'2,000'},{n:'Maize Flour 1kg',cur:8,e:'🌽',p:'3,200'}].map(({n,cur,e,p})=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:22px;flex-shrink:0">${e}</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+              <div style="font-size:10px;color:var(--t2)">In store: ${cur} units · UGX ${p}/unit</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+              <button style="width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--border);cursor:pointer;font-size:14px">−</button>
+              <span style="font-size:12px;font-weight:700;width:22px;text-align:center">0</span>
+              <button style="width:24px;height:24px;border-radius:6px;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:14px">+</button>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px">Delivery Slot</div>
+        ${['Tomorrow 8AM–12PM (Recommended)','Tomorrow 2PM–5PM','Day after tomorrow 8AM–12PM'].map((s,i)=>`
+        <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)">
+          <div style="width:17px;height:17px;border-radius:50%;border:2px solid ${i===0?'var(--teal)':'var(--border)'};background:${i===0?'var(--teal)':'transparent'};flex-shrink:0"></div>
+          <span style="font-size:12px;color:${i===0?'var(--teal)':'var(--t1)'};font-weight:${i===0?700:400}">${s}</span>
+        </div>`).join('')}
+      </div>
+      <button style="width:100%;height:50px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Place Order</button>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 17: EOD DISCOUNTS ──────────────────────────────────────
+screens.eoddiscount=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  <div class="tbar" style="background:linear-gradient(90deg,var(--orange),#BF360C)">
+    <button class="tbar-back" onclick="go('dashboard')" style="color:#fff">‹</button>
+    <div style="flex:1"><div class="tbar-title" style="color:#fff">End-of-Day Clearance</div><div class="tbar-sub" style="color:rgba(255,255,255,.75)">Triggered 2 hrs before closing</div></div>
+  </div>
+  <div class="scroll" style="padding:12px 14px;padding-bottom:16px;display:flex;flex-direction:column;gap:10px">
+    <div style="background:var(--orange);border-radius:12px;padding:12px 14px;color:#fff">
+      <div style="font-size:13px;font-weight:700;margin-bottom:5px">🕐 These items expire today or tomorrow</div>
+      <div style="font-size:11px;opacity:.85">Apply discounts to recover revenue before closing</div>
+    </div>
+    <button style="width:100%;height:46px;background:var(--t1);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Apply All Suggested Discounts</button>
+    ${[{e:'🥬',n:'Fresh Spinach bunch',qty:8,orig:'2,000',disc:'1,200',pct:'40%',exp:'Today',tier:'40%'},
+       {e:'🍅',n:'Fresh Tomatoes 500g',qty:12,orig:'1,800',disc:'1,350',pct:'25%',exp:'Tomorrow',tier:'25%'},
+       {e:'🥛',n:'Dairy Fresh Milk 500ml',qty:5,orig:'4,200',disc:'3,360',pct:'20%',exp:'Today',tier:'40%'}].map(({e,n,qty,orig,disc,pct,exp,tier})=>`
+    <div class="card" style="padding:13px 14px;border-left:4px solid ${exp==='Today'?'var(--red)':'var(--orange)'}">
+      <div style="display:flex;gap:11px;align-items:center;margin-bottom:10px">
+        <div style="font-size:28px">${e}</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700;color:var(--t1)">${n}</div>
+          <div style="font-size:10px;color:var(--t2)">${qty} units remaining</div>
+          <div style="font-size:10px;color:${exp==='Today'?'var(--red)':'var(--orange)'};font-weight:600">⏰ Expires ${exp}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <div><div style="font-size:10px;color:var(--t2)">Original</div><div style="font-size:13px;color:var(--t3);text-decoration:line-through">UGX ${orig}</div></div>
+        <div style="text-align:center"><div style="font-size:10px;color:var(--t2)">Suggested Tier</div><div style="font-size:20px;font-weight:900;color:var(--orange)">${tier} OFF</div></div>
+        <div style="text-align:right"><div style="font-size:10px;color:var(--t2)">New Price</div><div style="font-size:16px;font-weight:800;color:var(--green)">UGX ${disc}</div></div>
+      </div>
+      <div style="display:flex;gap:7px">
+        <button onclick="go('pricing')" style="flex:2;height:38px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Apply Discount</button>
+        <button style="flex:1;height:38px;background:var(--greenL);color:var(--green);border:none;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Donate</button>
+      </div>
+    </div>`).join('')}
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px">📺 Flash Sale Active</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:8px">In-store screens + consumer app updated</div>
+      <div style="background:var(--t1);border-radius:9px;padding:10px;text-align:center">
+        <div style="font-size:13px;font-weight:800;color:#FFD600">"⚡ EOD Flash Sale! Up to 40% OFF!"</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.5);margin-top:3px">Ends at store closing · 9PM</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 18: SHIFT HANDOVER ─────────────────────────────────────
+screens.handover=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Shift Handover','Morning → Afternoon','dashboard')}
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="background:linear-gradient(90deg,var(--tealD),var(--teal));padding:14px 16px;margin:12px 14px;border-radius:14px">
+      <div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px">OUTGOING SHIFT SUMMARY · 7AM–3PM</div>
+      <div style="display:flex;gap:14px">
+        ${[['Sales','UGX 1.1M'],['Txns','67'],['Customers','89']].map(([l,v])=>`<div><div style="font-size:9px;color:rgba(255,255,255,.65)">${l}</div><div style="font-size:16px;font-weight:800;color:#fff">${v}</div></div>`).join('')}
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.8)">Staff: John Okello (Cashier), Mary Apio (Stock Clerk)</div>
+    </div>
+    <div style="padding:0 14px;display:flex;flex-direction:column;gap:10px">
+      ${alert('orange','⚠️','Escalation required','1 customer complaint: tomato quality. Refund of UGX 3,600 issued.','')}
+      ${alert('teal','📦','Pending task','Online order #OL-5678 still needs packing.',`<button onclick="go('orders')" class="btn xs" style="background:var(--teal);color:#fff;border:none;font-family:inherit">Go to Orders</button>`)}
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Handover Checklist</div>
+        ${[['Cash drawer counted and verified','done'],['POS terminal balanced','done'],['Perishables checked & discounted','done'],['Cooler temperature verified','done'],['Store clean and stocked','pending'],['Key tasks handed over','pending']].map(([t,st])=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="width:22px;height:22px;border-radius:6px;border:2px solid ${st==='done'?'var(--teal)':'var(--border)'};background:${st==='done'?'var(--teal)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            ${st==='done'?'<span style="color:#fff;font-size:12px">✓</span>':''}
+          </div>
+          <span style="font-size:13px;color:${st==='done'?'var(--t2)':'var(--t1)'};text-decoration:${st==='done'?'line-through':'none'}">${t}</span>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Incoming Shift Acknowledgment</div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px;margin-bottom:10px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1)">Afternoon Shift · 3PM–9PM</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px">Sarah K. (Cashier) · Paul M. (Stock Clerk)</div>
+        </div>
+        <div style="font-size:11px;color:var(--t2);margin-bottom:8px">Enter PIN to acknowledge and start shift:</div>
+        <div class="fi big mono" style="letter-spacing:8px;justify-content:center;margin-bottom:12px;color:var(--teal)">● ● ● ●</div>
+        <button style="width:100%;height:50px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">✅ Acknowledge & Start Shift</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── SCREEN 19: ALERTS & NOTIFICATIONS ────────────────────────────
+screens.alerts=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Alerts','Kampala Central','dashboard')}
+  <div style="background:var(--white);padding:9px 14px;border-bottom:1px solid var(--border)">
+    <div class="htabs">${['All','Urgent','Inventory','Orders','Staff'].map((t,i)=>`<button class="htab${i===0?' on':''}">${i===0?t:t}</button>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    ${[{i:'🚨',t:'New online order — pack in 22 min',s:'Order #OL-5678 · UGX 32,500 · Delivery',tm:'2m',u:true,c:'red',sc:'orders'},
+       {i:'⚠️',t:'Fresh milk expires today',s:'8 units remaining — apply discount?',tm:'15m',u:true,c:'orange',sc:'waste'},
+       {i:'🤖',t:'AI: Restock Cooking Oil',s:'Running low based on sales velocity',tm:'1h',u:true,c:'teal',sc:'warehouseorder'},
+       {i:'📦',t:'Warehouse delivery in 30 min',s:'Delivery #WH-2346 · 38 items expected',tm:'2h',c:'blue',sc:'receive'},
+       {i:'👥',t:'Sarah is on break',s:'Coverage needed at POS',tm:'2h',c:'orange',sc:'staff'},
+       {i:'💰',t:'EOD report ready for review',s:'Total: UGX 2,450,000 · Target exceeded',tm:'3h',c:'green',sc:'eod'},
+       {i:'⭐',t:'New 5-star review received',s:'"Great produce, fast service!" — John K.',tm:'4h',c:'gold',sc:'storepreview'},
+       {i:'📺',t:'Flash sale now live',s:'3 items at discount · Consumer app updated',tm:'5h',c:'orange',sc:'eoddiscount'}].map(({i,t,s,tm,u,c,sc})=>`
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:${u?'#F8FFFB':'var(--white)'};border-bottom:1px solid var(--border);cursor:pointer" onclick="go('${sc}')">
+      <div style="width:40px;height:40px;border-radius:12px;background:${c==='red'?'var(--redL)':c==='orange'?'var(--orangeL)':c==='teal'?'var(--tealL)':c==='green'?'var(--greenL)':c==='gold'?'var(--goldL)':'var(--blueL)'};display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${i}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--t1);margin-bottom:2px;font-weight:${u?700:500}">${t}</div>
+        <div style="font-size:11px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s}</div>
+        <div style="font-size:10px;color:var(--t3);margin-top:3px">${tm} ago</div>
+      </div>
+      ${u?'<div style="width:9px;height:9px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:3px"></div>':''}
+    </div>`).join('')}
+  </div>
+  ${bnav('alerts')}
+</div>`;
+
+// ── SCREEN 20: PERFORMANCE ANALYTICS ─────────────────────────────
+screens.analytics=()=>`
+<div class="screen" style="background:var(--bg)">
+  ${sb()}
+  ${tbar('Store Analytics','Kampala Central','dashboard')}
+  <div style="background:var(--white);padding:8px 14px;border-bottom:1px solid var(--border)">
+    <div class="htabs">${['This Week','This Month','This Quarter','Custom'].map((t,i)=>`<button class="htab${i===1?' on':''}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding-bottom:16px">
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:11px">
+      <div style="background:linear-gradient(135deg,var(--teal),var(--tealD));border-radius:14px;padding:16px">
+        <div style="font-size:11px;color:rgba(255,255,255,.7);margin-bottom:3px">Total Revenue · This Month</div>
+        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px">UGX 54,200,000</div>
+        <div style="display:inline-flex;background:rgba(255,255,255,.15);border-radius:100px;padding:3px 10px;align-items:center;gap:4px"><span style="font-size:11px;color:#69F0AE;font-weight:700">↑ 14% vs last month</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        ${[{l:'Transactions',v:'2,847',s:'↑ 9%',c:'var(--teal)'},{l:'Avg Basket Size',v:'19.3K',s:'UGX',c:'var(--green)'},{l:'Waste %',v:'1.8%',s:'↓ 0.3% good',c:'var(--orange)'},{l:'Staff Efficiency',v:'18/hr',s:'Transactions/hr',c:'var(--blue)'}].map(({l,v,s,c})=>`
+        <div class="stat" style="border-top-color:${c}"><div class="stat-l">${l}</div><div class="stat-v">${v}</div><div class="stat-s" style="color:${c}">${s}</div></div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Sales by Hour (This Month avg)</div>
+        ${barchart([{d:'7A',v:8},{d:'8A',v:22},{d:'9A',v:35},{d:'10A',v:42},{d:'11A',v:38},{d:'12P',v:68,hi:true},{d:'1P',v:75,hi:true},{d:'2P',v:62},{d:'3P',v:52},{d:'4P',v:46},{d:'5P',v:58,hi:true},{d:'6P',v:70,hi:true},{d:'7P',v:48},{d:'8P',v:32}],75)}
+        <div style="font-size:9px;color:var(--orange);margin-top:5px;text-align:center">Peak: 12–2PM & 5–7PM</div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Sales by Category</div>
+        ${[['Fresh Produce','45%','var(--green)'],['Processed Foods','30%','var(--teal)'],['Dairy & Eggs','15%','var(--blue)'],['Beverages','10%','var(--orange)']].map(([l,v,c])=>`
+        <div style="margin-bottom:7px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:12px;color:var(--t1)">${l}</span><span style="font-size:12px;font-weight:700;color:${c}">${v}</span></div>
+          ${lineprog(parseInt(v),c)}
+        </div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Walk-In vs Online</div>
+        <div style="display:flex;gap:10px">
+          ${[['🚶 Walk-in','68%','var(--green)'],['📱 Online','32%','var(--teal)']].map(([l,v,c])=>`
+          <div style="flex:1;text-align:center;background:var(--bg);border-radius:10px;padding:10px">
+            <div style="font-size:22px;margin-bottom:2px">${l.split(' ')[0]}</div>
+            <div style="font-size:10px;color:var(--t2)">${l.split(' ')[1]}</div>
+            <div style="font-size:20px;font-weight:900;color:${c}">${v}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="alert teal">
+        <span class="alert-ico">🏆</span>
+        <div style="flex:1">
+          <div class="alert-title">Outlet Ranking</div>
+          <div class="alert-sub">Kampala Central ranks <strong>#3 of 6 outlets</strong> in Kampala this month</div>
+          <div class="alert-sub" style="margin-top:4px">Opportunity: Reduce waste by 0.5% to reach #2</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Top Selling Products</div>
+        ${[['🌽','Maize Flour 1kg','487 units','UGX 1.56M'],['🍅','Fresh Tomatoes 500g','392 units','UGX 705K'],['🫙','Cooking Oil 1L','218 units','UGX 2.07M'],['🥬','Fresh Spinach','312 units','UGX 624K']].map(([e,n,u,r],i)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:7px 0;${i<3?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${e}</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${u}</div></div>
+          <div style="font-size:12px;font-weight:700;color:var(--teal)">${r}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:44px;background:var(--teal);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">📊 Download Report</button>
+        <button style="flex:1;height:44px;background:var(--bg);color:var(--t2);border:1px solid var(--border);border-radius:11px;font-size:13px;cursor:pointer;font-family:inherit">📧 Schedule Email</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(){
+  const [id,name]=ALL[current];
+  document.getElementById('screen-name').textContent=name;
+  document.getElementById('phone-screen').innerHTML=screens[id]?screens[id]():`<div style="padding:40px;text-align:center;color:#999">Screen: ${id}</div>`;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+}
+
+// ── BUILD SIDEBAR ─────────────────────────────────────────────────
+const sb_body=document.getElementById('sidebar-body');
+NAV.forEach(({g,s})=>{
+  const lbl=document.createElement('div');lbl.className='nav-group-label';lbl.textContent=g;sb_body.appendChild(lbl);
+  s.forEach(([id,name])=>{
+    const btn=document.createElement('button');
+    btn.className='nav-btn';btn.dataset.id=id;btn.textContent=name;
+    btn.onclick=()=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+    sb_body.appendChild(btn);
+  });
+});
+
+render();
+</script>
+</body>
+</html>

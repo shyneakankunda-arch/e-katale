@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Katale Consumer App · 22-Screen Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2E7D32;--greenL:#E8F5E9;--greenM:#4CAF50;--greenD:#1B5E20;
+  --orange:#E65100;--orangeL:#FFF3E0;--orangeM:#FF9800;
+  --gold:#F9A825;--goldL:#FFF8E1;
+  --red:#C62828;--redL:#FFEBEE;
+  --pink:#E91E63;--pinkL:#FCE4EC;
+  --blue:#1565C0;--blueL:#E3F2FD;
+  --cream:#FFF8F0;--white:#FFFFFF;
+  --t1:#212121;--t2:#616161;--t3:#BDBDBD;
+  --border:#F0E8DF;
+  --sidebar:#0F1409;--sidebar2:#1A2510;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#080A04;height:100vh;display:flex;overflow:hidden;color:var(--t1)}
+button{font-family:inherit;cursor:pointer}
+/* ── LAYOUT ── */
+#sidebar{width:232px;background:var(--sidebar);border-right:1px solid #1A2510;display:flex;flex-direction:column;flex-shrink:0;transition:width .22s;overflow:hidden}
+#sidebar.collapsed{width:0}
+#sidebar-header{padding:15px 15px 10px;border-bottom:1px solid #1A2510;flex-shrink:0}
+#sidebar-header h1{font-size:13px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#sidebar-header p{font-size:9px;color:#3A5220;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+#sidebar-body{flex:1;overflow-y:auto;padding:8px 0;scrollbar-width:none}
+#sidebar-body::-webkit-scrollbar{display:none}
+.nav-group-label{font-size:8px;font-weight:700;color:#2A3A18;text-transform:uppercase;letter-spacing:1.5px;padding:10px 15px 4px}
+.nav-btn{width:100%;text-align:left;padding:7px 15px;border:none;background:transparent;color:#4A6030;font-size:11px;cursor:pointer;border-left:2px solid transparent;font-weight:400;white-space:nowrap;transition:all .15s;font-family:inherit}
+.nav-btn:hover{color:#8AAA60;background:#1A2510}
+.nav-btn.active{background:var(--sidebar2);color:#B8D880;border-left-color:var(--greenM);font-weight:700}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#toolbar{height:46px;background:#0F1409;border-bottom:1px solid #1A2510;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+#toolbar-toggle{border:none;background:#1A2510;color:#fff;border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+#toolbar-title{font-size:12px;color:#4A6030;flex:1}
+#toolbar-title span{color:#B8D880;font-weight:700}
+.tb-btn{border:none;border-radius:7px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+#btn-prev{background:#1A2510;color:#fff}
+#btn-next{background:var(--green);color:#fff}
+#canvas{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px;background:radial-gradient(ellipse at center,#141A08 0%,#060804 100%)}
+#phone-shell{width:390px;background:#080C04;border-radius:54px;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.85),0 0 0 1px #2A3A18,inset 0 0 0 1px #1A2510;position:relative;flex-shrink:0}
+#phone-screen{width:100%;height:780px;border-radius:44px;overflow:hidden;background:var(--cream);position:relative}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#080C04;border-radius:20px;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.notch-cam{width:10px;height:10px;border-radius:50%;background:#131A08;border:1px solid #2A3A18}
+.notch-bar{width:60px;height:6px;border-radius:3px;background:#131A08;border:1px solid #1E2D10}
+.btn-r{position:absolute;right:-4px;top:120px;width:4px;height:60px;background:#1A2510;border-radius:0 4px 4px 0}
+.btn-l1{position:absolute;left:-4px;top:100px;width:4px;height:40px;background:#1A2510;border-radius:4px 0 0 4px}
+.btn-l2{position:absolute;left:-4px;top:158px;width:4px;height:50px;background:#1A2510;border-radius:4px 0 0 4px}
+.btn-l3{position:absolute;left:-4px;top:220px;width:4px;height:50px;background:#1A2510;border-radius:4px 0 0 4px}
+/* ── SCREEN SHELL ── */
+.screen{height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* ── STATUS BAR ── */
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+.sb.white{background:var(--white)}.sb.cream{background:var(--cream)}.sb.green{background:var(--green)}.sb.trans{background:transparent;position:absolute;top:0;left:0;right:0;z-index:10}
+.sb-t{font-size:13px;font-weight:700;color:var(--t1)}
+.sb.green .sb-t,.sb.trans .sb-t{color:rgba(255,255,255,.9)}
+.sb-bat{display:flex;gap:4px;align-items:flex-end}
+.sb-bar{width:3px;border-radius:1px;background:var(--t2)}
+.sb.green .sb-bar,.sb.trans .sb-bar{background:rgba(255,255,255,.7)}
+.sb-b{width:22px;height:12px;border:1.5px solid var(--t2);border-radius:3px;margin-left:4px;position:relative;overflow:hidden}
+.sb.green .sb-b,.sb.trans .sb-b{border-color:rgba(255,255,255,.7)}
+.sb-bf{position:absolute;left:1px;top:1px;bottom:1px;width:75%;background:var(--greenM);border-radius:2px}
+.sb.green .sb-bf,.sb.trans .sb-bf{background:rgba(255,255,255,.7)}
+/* ── TOP BAR ── */
+.tbar{height:52px;background:var(--white);display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--border);flex-shrink:0;gap:8px}
+.tbar-back{border:none;background:transparent;cursor:pointer;padding:4px;margin-left:-4px;font-size:22px;color:var(--t1)}
+.tbar-title{flex:1;font-size:17px;font-weight:700;color:var(--t1);letter-spacing:-.3px}
+.tbar-sub{font-size:10px;color:var(--t2)}
+/* ── BOTTOM NAV ── */
+.bnav{position:absolute;bottom:0;left:0;right:0;height:62px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:center;z-index:20;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;cursor:pointer;padding:4px 0}
+.bnav-icon{font-size:22px;line-height:1}
+.bnav-lbl{font-size:9px;color:var(--t3)}
+.bnav-btn.on .bnav-lbl{color:var(--green);font-weight:700}
+/* ── BUTTONS ── */
+.btn{width:100%;height:52px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.1px}
+.btn.green{background:var(--green);color:#fff}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.outline{background:transparent;border:2px solid var(--green);color:var(--green);height:46px;font-size:14px}
+.btn.ghost{background:transparent;border:none;color:var(--green);font-size:14px;height:38px;width:auto;padding:0 12px}
+.btn.sm{height:38px;font-size:13px;width:auto;padding:0 16px;border-radius:10px}
+.btn.xs{height:30px;font-size:11px;width:auto;padding:0 11px;border-radius:8px}
+.btn.gold{background:var(--gold);color:var(--t1)}
+/* ── INPUTS ── */
+.fi{height:50px;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:0 14px;display:flex;align-items:center;font-size:15px;color:var(--t3);gap:8px}
+.fi.active{border-color:var(--green)}
+.fi-lbl{font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px}
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:16px;border:1px solid var(--border)}
+.card-hdr{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+/* ── BADGES ── */
+.badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.3px}
+.badge.green{background:var(--greenL);color:var(--green)}
+.badge.orange{background:var(--orangeL);color:var(--orange)}
+.badge.red{background:var(--redL);color:var(--red)}
+.badge.gold{background:var(--goldL);color:#7B5E00}
+.badge.pink{background:var(--pinkL);color:var(--pink)}
+.badge.blue{background:var(--blueL);color:var(--blue)}
+/* ── SEARCH BAR ── */
+.search{height:46px;background:var(--white);border-radius:14px;display:flex;align-items:center;padding:0 14px;gap:9px;font-size:14px;color:var(--t3);border:1.5px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+/* ── PRODUCT CARD ── */
+.prod-card{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.prod-img{height:110px;background:linear-gradient(135deg,#F1F8E9,#DCEDC8);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.prod-body{padding:9px 10px 11px}
+.prod-name{font-size:12px;font-weight:700;color:var(--t1);line-height:1.25;margin-bottom:2px}
+.prod-wt{font-size:10px;color:var(--t2);margin-bottom:5px}
+.prod-price{font-size:16px;font-weight:900;color:var(--green);margin-bottom:5px}
+.prod-orig{font-size:10px;color:var(--t3);text-decoration:line-through}
+.prod-rating{font-size:10px;color:var(--t2)}
+.prod-add{width:100%;height:30px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.prod-heart{position:absolute;top:8px;right:8px;font-size:18px;cursor:pointer;background:rgba(255,255,255,.9);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+/* ── FRESHNESS GAUGE ── */
+.fresh-gauge{display:flex;gap:3px;align-items:center}
+.fresh-bar{height:6px;flex:1;border-radius:3px;background:var(--border)}
+.fresh-bar.g{background:var(--greenM)}.fresh-bar.o{background:var(--orangeM)}.fresh-bar.r{background:var(--red)}
+/* ── PROGRESS ── */
+.prog-seg{flex:1;height:5px;border-radius:3px;background:var(--border)}
+.prog-seg.done{background:var(--green)}
+/* ── CHIPS ── */
+.chip{padding:6px 14px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--t2);font-family:inherit;white-space:nowrap;flex-shrink:0}
+.chip.on{background:var(--greenL);border-color:var(--green);color:var(--green);font-weight:700}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+/* ── TABS ── */
+.vtab{flex:1;padding:11px 6px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;color:var(--t2);font-size:11px;font-weight:400;white-space:nowrap;font-family:inherit;text-align:center}
+.vtab.on{border-bottom-color:var(--green);color:var(--green);font-weight:700}
+/* ── ALERTS ── */
+.alert{border-radius:14px;padding:12px 13px;display:flex;gap:10px;align-items:flex-start}
+.alert.orange{background:var(--orangeL);border:1px solid rgba(230,81,0,.18)}
+.alert.green{background:var(--greenL);border:1px solid rgba(46,125,50,.18)}
+.alert.gold{background:var(--goldL);border:1px solid rgba(249,168,37,.2)}
+.alert.red{background:var(--redL);border:1px solid rgba(198,40,40,.2)}
+.alert.blue{background:var(--blueL);border:1px solid rgba(21,101,192,.18)}
+/* ── BARCHART ── */
+.barchart{display:flex;align-items:flex-end;gap:4px;height:56px}
+.bc-col{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bc-bar{width:100%;border-radius:3px 3px 0 0;background:var(--greenM);min-height:3px}
+.bc-bar.gold{background:var(--gold)}
+.bc-lbl{font-size:8px;color:var(--t3)}
+/* ── LINEAR PROGRESS ── */
+.lineprog{height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin:5px 0}
+.lineprog-fill{height:100%;border-radius:100px}
+/* ── TIER PROGRESS ── */
+.tier-row{display:flex;gap:5px;align-items:center;margin:8px 0}
+.tier-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--border);flex-shrink:0}
+.tier-dot.done{border-color:var(--gold);background:var(--goldL)}
+.tier-line{flex:1;height:2px;background:var(--border)}
+.tier-line.done{background:var(--gold)}
+/* ── TRACKING STEP ── */
+.track-step{display:flex;gap:12px}
+.track-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.track-node{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.track-node.done{background:var(--green);color:#fff}
+.track-node.active{background:var(--orange);color:#fff}
+.track-node.idle{background:var(--border);color:var(--t3)}
+.track-line{width:2px;flex:1;min-height:16px;margin:2px 0}
+.track-line.done{background:var(--green)}
+.track-line.idle{background:var(--border)}
+/* ── MAP PREVIEW ── */
+.map-preview{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:16px;height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(46,125,50,.15)}
+.map-road{position:absolute;width:2px;background:rgba(46,125,50,.3);height:100%;left:50%}
+.map-road.h{width:100%;height:2px;top:50%}
+/* ── ESCROW TIMELINE ── */
+.escrow-step{display:flex;align-items:center;gap:12px;padding:8px 0}
+.escrow-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.escrow-icon.done{background:var(--greenL);color:var(--green)}
+.escrow-icon.active{background:var(--orangeL);color:var(--orange)}
+.escrow-icon.idle{background:var(--border);color:var(--t3)}
+/* ── REVIEW CARD ── */
+.review-card{background:var(--white);border-radius:12px;padding:12px 13px;border:1px solid var(--border);margin-bottom:10px}
+.review-avatar{width:34px;height:34px;border-radius:50%;background:var(--greenL);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+/* ── SUBSCRIPTION BOX ── */
+.sub-box{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:12px}
+.sub-box-img{height:100px;background:linear-gradient(135deg,#E8F5E9,#F9FBE7);display:flex;align-items:center;justify-content:center;font-size:40px;position:relative}
+/* ── OTP BOXES ── */
+.otp-wrap{display:flex;gap:8px;justify-content:center}
+.otp-box{width:44px;height:54px;border:2px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--t1);background:var(--white)}
+.otp-box.filled{border-color:var(--green);background:var(--greenL);color:var(--green)}
+/* ── MISC ── */
+.divider{border:none;border-top:1px solid var(--border);margin:4px 0}
+.hide-scroll{overflow-x:auto;scrollbar-width:none}
+.hide-scroll::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.section-title{font-size:16px;font-weight:800;color:var(--t1);margin-bottom:10px}
+.faint{color:var(--t2)}
+.tiny{font-size:10px}
+.green-txt{color:var(--green)}
+.orange-txt{color:var(--orange)}
+.gold-txt{color:var(--gold)}
+.red-txt{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>E-Katale Consumer</h1>
+    <p>22 Wireframe Screens</p>
+  </div>
+  <div id="sidebar-body"></div>
+</div>
+<div id="main">
+  <div id="toolbar">
+    <button id="toolbar-toggle" onclick="toggleSidebar()">☰</button>
+    <div id="toolbar-title">Screen → <span id="screen-name">01 Onboarding</span></div>
+    <button class="tb-btn" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+    <button class="tb-btn" id="btn-next" onclick="navigate(1)">Next →</button>
+  </div>
+  <div id="canvas">
+    <div id="phone-shell">
+      <div class="notch"><div class="notch-cam"></div><div class="notch-bar"></div></div>
+      <div id="phone-screen"></div>
+      <div class="btn-r"></div><div class="btn-l1"></div><div class="btn-l2"></div><div class="btn-l3"></div>
+    </div>
+  </div>
+</div>
+<script>
+const NAV=[
+  {g:'Onboarding',s:[['onboarding','01 Onboarding Welcome'],['register','02 Registration & OTP']]},
+  {g:'Shopping',s:[['home','03 Home / Marketplace'],['search','04 AI Search & Discovery'],['catalogue','05 Product Catalogue'],['product','06 Product Detail']]},
+  {g:'Cart & Checkout',s:[['cart','07 Shopping Cart'],['checkout','08 Checkout'],['escrow','09 Escrow Confirmation'],['tracking','10 Live Order Tracking']]},
+  {g:'Post-Order',s:[['confirm','11 Delivery Confirmation'],['reviews','22 Reviews & Photo Gallery']]},
+  {g:'Subscriptions',s:[['subscriptions','12 Subscription Boxes'],['subcheckout','13 Subscription Checkout']]},
+  {g:'Wallet & Loyalty',s:[['wallet','14 E-Katale Wallet'],['loyalty','15 Loyalty & Rewards']]},
+  {g:'Discovery',s:[['favorites','16 Favorites & Lists'],['orders','17 Order History'],['recs','18 Personalized Recs'],['store','19 Store Detail']]},
+  {g:'Account',s:[['profile','20 Profile & Settings'],['notifications','21 Notifications Center']]},
+];
+const ALL=NAV.flatMap(g=>g.s);
+let current=0;
+const go=id=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+const navigate=d=>{current=Math.max(0,Math.min(ALL.length-1,current+d));render();};
+const toggleSidebar=()=>document.getElementById('sidebar').classList.toggle('collapsed');
+
+// ── ATOMS ────────────────────────────────────────────────────────
+const sb=(cls='cream')=>`<div class="sb ${cls}"><span class="sb-t" style="${cls==='green'||cls==='trans'?'color:rgba(255,255,255,.9)':''}">9:41</span><div class="sb-bat">${[8,11,14].map(h=>`<div class="sb-bar" style="height:${h}px"></div>`).join('')}<div class="sb-b"><div class="sb-bf"></div></div></div></div>`;
+
+const tbar=(title,back='',extra='',sub='')=>`<div class="tbar">${back?`<button class="tbar-back" onclick="go('${back}')">‹</button>`:''}<div style="flex:1"><div class="tbar-title">${title}</div>${sub?`<div class="tbar-sub">${sub}</div>`:''}</div>${extra}</div>`;
+
+const bnav=(active)=>{
+  const tabs=[['home','🏠','Home'],['search','🔍','Search'],['subscriptions','📦','Boxes'],['favorites','❤️','Saved'],['profile','👤','Me']];
+  return `<div class="bnav">${tabs.map(([id,ic,lb])=>`<button class="bnav-btn${active===id?' on':''}" onclick="go('${id}')"><span class="bnav-icon" style="filter:${active===id?'none':'grayscale(1)'};opacity:${active===id?1:.45}">${ic}</span><span class="bnav-lbl">${lb}</span></button>`).join('')}</div>`;
+};
+
+const badge=(t,c)=>`<span class="badge ${c}">${t}</span>`;
+
+const alert=(cls,ico,title,sub,cta='')=>`<div class="alert ${cls}"><span style="font-size:17px;flex-shrink:0">${ico}</span><div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px">${title}</div><div style="font-size:11px;color:var(--t2);line-height:1.4">${sub}</div>${cta?`<div style="margin-top:8px">${cta}</div>`:''}</div></div>`;
+
+const prodCard=(emoji,name,wt,price,orig,rating,sold,heart=false)=>`
+<div class="prod-card">
+  <div class="prod-img">
+    ${emoji}
+    <div class="prod-heart">${heart?'❤️':'🤍'}</div>
+    ${orig?`<div style="position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px">-17%</div>`:''}
+  </div>
+  <div class="prod-body">
+    <div style="font-size:9px;color:var(--green);font-weight:600;margin-bottom:2px">Grade A</div>
+    <div class="prod-name">${name}</div>
+    <div class="prod-wt">${wt}</div>
+    <div style="display:flex;align-items:baseline;gap:5px">
+      <div class="prod-price">UGX ${price}</div>
+      ${orig?`<div class="prod-orig">UGX ${orig}</div>`:''}
+    </div>
+    <div class="prod-rating" style="margin-bottom:7px">⭐ ${rating} · ${sold}</div>
+    <button class="prod-add">+ Add to Cart</button>
+  </div>
+</div>`;
+
+const trackStep=(icon,label,sub,state,last=false)=>`
+<div class="track-step">
+  <div class="track-col">
+    <div class="track-node ${state}">${state==='done'?'✓':state==='active'?'🏍️':''}</div>
+    ${!last?`<div class="track-line ${state==='done'?'done':'idle'}"></div>`:''}
+  </div>
+  <div style="padding-bottom:${last?0:16}px;flex:1">
+    <div style="font-size:13px;font-weight:${state==='active'?700:500};color:${state==='active'?'var(--orange)':state==='done'?'var(--t1)':'var(--t3)'}">${label}</div>
+    ${sub?`<div style="font-size:10px;color:var(--t2)">${sub}</div>`:''}
+  </div>
+</div>`;
+
+const escrowStep=(ico,label,state)=>`
+<div class="escrow-step">
+  <div class="escrow-icon ${state}">${ico}</div>
+  <div style="font-size:13px;font-weight:${state==='active'?700:500};color:${state==='active'?'var(--orange)':state==='done'?'var(--t1)':'var(--t3)'}">${label}</div>
+  ${state==='active'?`<div style="margin-left:auto;font-size:10px;color:var(--orange);font-weight:600">● Processing</div>`:''}
+</div>`;
+
+const lineprog=(pct,c='var(--green)')=>`<div class="lineprog"><div class="lineprog-fill" style="width:${pct}%;background:${c}"></div></div>`;
+
+const barchart=(data,mx)=>`<div class="barchart">${data.map(({d,v,g})=>`<div class="bc-col"><div class="bc-bar${g?' gold':''}" style="height:${Math.round(v/mx*100)}%"></div><div class="bc-lbl">${d}</div></div>`).join('')}</div>`;
+
+const screens={};
+
+// ── 01 ONBOARDING ────────────────────────────────────────────────
+screens.onboarding=()=>`
+<div class="screen" style="background:var(--green);overflow:hidden">
+  ${sb('trans')}
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 0 0">
+    <!-- Hero -->
+    <div style="width:100%;height:240px;background:linear-gradient(160deg,#1B5E20,#33691E);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0">
+      <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06);top:-30px;right:-30px"></div>
+      <div style="position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.04);bottom:-20px;left:-20px"></div>
+      <div style="text-align:center;z-index:1">
+        <div style="font-size:64px;margin-bottom:6px">🧺</div>
+        <div style="font-size:36px;margin-top:-14px">🥬🍅🧅</div>
+      </div>
+      <!-- Logo -->
+      <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px">
+        <div style="width:32px;height:32px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff">eK</div>
+        <span style="color:#fff;font-size:18px;font-weight:800;letter-spacing:-.3px">E-Katale</span>
+      </div>
+    </div>
+    <!-- Card -->
+    <div style="background:var(--cream);border-radius:28px 28px 0 0;margin-top:-20px;flex:1;padding:24px 22px 20px;overflow-y:auto;scrollbar-width:none">
+      <h1 style="font-size:22px;font-weight:900;color:var(--t1);line-height:1.25;margin-bottom:8px;letter-spacing:-.5px">Fresh from the Farm,<br>Delivered to Your Door 🚀</h1>
+      <p style="font-size:13px;color:var(--t2);line-height:1.55;margin-bottom:18px">Quality produce from verified Ugandan farmers. No middlemen. Fair prices. 90-minute delivery.</p>
+      ${[['🥬','Farm-Fresh Quality','Harvested within 48 hours, graded & certified'],['🚀','Fast Delivery','90-min standard or 45-min express to your doorstep'],['💰','Fair Prices','Better than supermarkets, more money to farmers']].map(([i,t,d])=>`
+      <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start">
+        <div style="width:38px;height:38px;background:var(--greenL);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${i}</div>
+        <div><div style="font-size:14px;font-weight:700;color:var(--t1);margin-bottom:1px">${t}</div><div style="font-size:12px;color:var(--t2);line-height:1.4">${d}</div></div>
+      </div>`).join('')}
+      <div style="background:var(--greenL);border-radius:10px;padding:9px 13px;display:flex;align-items:center;gap:7px;margin-bottom:18px">
+        <span style="font-size:14px">⭐</span>
+        <span style="font-size:12px;color:var(--green);font-weight:600">Trusted by 15,000+ households in Kampala</span>
+      </div>
+      <button class="btn green" onclick="go('register')" style="margin-bottom:10px">Get Started →</button>
+      <button class="btn outline" onclick="go('home')">I already have an account</button>
+      <div style="display:flex;justify-content:center;gap:18px;margin-top:14px">
+        ${['English','Luganda','Swahili'].map((l,i)=>`<button style="background:transparent;border:none;cursor:pointer;font-size:12px;color:${i===0?'var(--green)':'var(--t3)'};font-weight:${i===0?700:400};font-family:inherit">${l}</button>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── 02 REGISTRATION ──────────────────────────────────────────────
+screens.register=()=>`
+<div class="screen" style="background:var(--white)">
+  ${sb('white')}
+  ${tbar('Create Account','onboarding','')}
+  <div class="scroll" style="padding:16px 20px 20px">
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px">Start shopping fresh produce in minutes</p>
+    <div style="margin-bottom:13px"><div class="fi-lbl">Phone Number</div>
+      <div class="fi active"><span style="font-size:14px;font-weight:600;color:var(--t1);border-right:1px solid var(--border);padding-right:10px;flex-shrink:0">🇺🇬 +256</span><span>7X XXX XXXX</span></div>
+      <div style="font-size:10px;color:var(--t2);margin-top:4px">We'll send a 6-digit code to verify your number</div>
+    </div>
+    <div style="margin-bottom:13px"><div class="fi-lbl">Full Name</div>
+      <div class="fi"><span>What should we call you?</span></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div class="fi-lbl">Delivery Address <span style="font-weight:400;text-transform:none;font-size:10px">(Optional)</span></div>
+      <button style="width:100%;height:46px;background:var(--greenL);color:var(--green);border:1.5px dashed var(--greenM);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:8px;font-family:inherit">📍 Use Current Location</button>
+      <div class="fi" style="margin-bottom:6px"><span>Plot / House number, Street...</span></div>
+      <div class="fi"><span>Area, District...</span></div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:18px;padding:12px;background:var(--blueL);border-radius:12px">
+      <div style="width:18px;height:18px;border-radius:4px;border:2px solid var(--blue);background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><span style="color:#fff;font-size:10px">✓</span></div>
+      <span style="font-size:12px;color:var(--t2);line-height:1.5">I agree to the <span style="color:var(--blue);font-weight:600">Terms of Service</span> and <span style="color:var(--blue);font-weight:600">Privacy Policy</span></span>
+    </div>
+    <button class="btn green" onclick="go('home')" style="margin-bottom:12px">Send Verification Code</button>
+    <!-- OTP preview -->
+    <div style="background:var(--cream);border-radius:16px;padding:18px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px;text-align:center">Enter 6-digit code</div>
+      <div style="font-size:11px;color:var(--t2);text-align:center;margin-bottom:14px">Sent to +256 77X XXX XXX</div>
+      <div class="otp-wrap" style="margin-bottom:12px">
+        ${[1,2,3,'',4,5].map((d,i)=>`<div class="otp-box${i<3?' filled':''}">${i<3?d:''}</div>`).join('')}
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--t3)">Resend code in <span style="color:var(--green);font-weight:600">0:42</span></div>
+    </div>
+  </div>
+</div>`;
+
+// ── 03 HOME SCREEN ───────────────────────────────────────────────
+screens.home=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  <!-- Top bar -->
+  <div style="background:var(--white);padding:0 16px 10px;border-bottom:1px solid var(--border);flex-shrink:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-top:4px">
+      <button style="border:none;background:var(--cream);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center">☰</button>
+      <div style="display:flex;align-items:center;gap:5px;background:var(--greenL);border-radius:100px;padding:5px 12px;cursor:pointer">
+        <span style="font-size:13px">📍</span>
+        <span style="font-size:12px;font-weight:600;color:var(--green)">Bukoto ▾</span>
+      </div>
+      <div style="position:relative;cursor:pointer" onclick="go('cart')">
+        <div style="width:34px;height:34px;background:var(--cream);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px">🛒</div>
+        <div style="position:absolute;top:-3px;right:-3px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center">5</div>
+      </div>
+    </div>
+    <div class="search" onclick="go('search')">
+      <span style="font-size:16px">🔍</span>
+      <span style="flex:1">Search fresh produce, groceries...</span>
+      <span style="font-size:16px">🎤</span>
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    <!-- Greeting -->
+    <div style="padding:14px 16px 0">
+      <div style="font-size:18px;font-weight:800;color:var(--t1);margin-bottom:2px">Good Morning, Sarah! 🌤️</div>
+      <div style="font-size:12px;color:var(--t2)">Your weekly veggie box arrives tomorrow. Need to add anything?</div>
+    </div>
+    <!-- Flash sale banner -->
+    <div style="margin:12px 16px 0;background:linear-gradient(135deg,var(--orange),#BF360C);border-radius:14px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="go('catalogue')">
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.8);margin-bottom:2px">⚡ End-of-Day Fresh Deals</div>
+        <div style="font-size:16px;font-weight:800;color:#fff">Up to 40% OFF!</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.8);margin-top:2px">Ends in 4h 23m ⏱</div>
+      </div>
+      <div style="font-size:34px">🥬</div>
+    </div>
+    <!-- Quick reorder -->
+    <div style="padding:14px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="section-title" style="margin-bottom:0">Order Again</div>
+        <button class="btn ghost" style="font-size:12px;height:auto;padding:0">See All</button>
+      </div>
+      <div class="hide-scroll" style="display:flex;gap:10px">
+        ${[['🥬','Sukuma Wiki','2,500','5 days ago'],['🍅','Tomatoes 500g','1,800','5 days ago'],['🧅','Red Onions','2,200','5 days ago']].map(([e,n,p,l])=>`
+        <div style="flex-shrink:0;width:105px;background:var(--white);border-radius:12px;padding:9px;border:1px solid var(--border);text-align:center">
+          <div style="font-size:32px;margin-bottom:4px">${e}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:1px;line-height:1.2">${n}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--green);margin-bottom:4px">UGX ${p}</div>
+          <div style="font-size:8px;color:var(--t3);margin-bottom:5px">${l}</div>
+          <button style="width:100%;height:24px;background:var(--green);color:#fff;border:none;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">+ Add</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <!-- Categories -->
+    <div style="padding:14px 16px 0">
+      <div class="section-title">Shop by Category</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+        ${[['🥬','Vegetables','catalogue'],['🍎','Fruits','catalogue'],['🌾','Grains','catalogue'],['🥛','Dairy','catalogue'],['🥫','Processed','catalogue'],['🍹','Beverages','catalogue'],['📦','Weekly Boxes','subscriptions'],['🔥','Deals','catalogue']].map(([e,l,s])=>`
+        <div onclick="go('${s}')" style="background:var(--white);border-radius:12px;padding:10px 6px;text-align:center;border:1px solid var(--border);cursor:pointer">
+          <div style="font-size:24px;margin-bottom:4px">${e}</div>
+          <div style="font-size:10px;font-weight:600;color:var(--t1)">${l}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <!-- Recommended -->
+    <div style="padding:14px 16px 0">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+        <div class="section-title" style="margin-bottom:0">For You ✨</div>
+        <div style="font-size:9px;background:var(--greenL);color:var(--green);padding:2px 7px;border-radius:100px;font-weight:700">AI Picks</div>
+      </div>
+      <div class="hide-scroll" style="display:flex;gap:10px">
+        ${[['🥬','Sukuma Wiki 500g','500g bunch','2,500','3,000','4.8 (234)','1.2k+ this week',true],['🍅','Fresh Tomatoes','500g pack','1,800','','4.6 (189)','890 this week',false]].map(([e,n,w,p,o,r,s,h])=>
+        `<div style="flex-shrink:0;width:150px">${prodCard(e,n,w,p,o,r,s,h)}</div>`).join('')}
+      </div>
+    </div>
+    <!-- Farm story -->
+    <div style="padding:14px 16px 0">
+      <div class="section-title">Meet Your Farmers 🌱</div>
+      <div class="hide-scroll" style="display:flex;gap:10px">
+        ${[['Amina Nakamya','Mukono District','Grows leafy greens','🧑‍🌾'],['Joseph Okello','Wakiso District','Maize & staples','👨‍🌾']].map(([n,l,d,e])=>`
+        <div style="flex-shrink:0;width:150px;background:var(--white);border-radius:14px;padding:12px;border:1px solid var(--border)">
+          <div style="font-size:28px;margin-bottom:6px">${e}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:2px">${n}</div>
+          <div style="font-size:10px;color:var(--green);margin-bottom:2px">📍 ${l}</div>
+          <div style="font-size:10px;color:var(--t2)">${d}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div style="padding:14px 16px 16px">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+        <div class="section-title" style="margin-bottom:0">Trending in Kampala 🔥</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        ${[['🧅','Red Onions 1kg','1kg bag','2,200','','4.7 (312)','1,200+ ordered'],['🌽','Maize Flour 2kg','2kg pack','7,500','9,000','4.9 (567)','2.1k+ ordered']].map(([e,n,w,p,o,r,s])=>prodCard(e,n,w,p,o,r,s)).join('')}
+      </div>
+    </div>
+  </div>
+  ${bnav('home')}
+</div>`;
+
+// ── 04 SEARCH ────────────────────────────────────────────────────
+screens.search=()=>`
+<div class="screen" style="background:var(--white)">
+  ${sb('white')}
+  <div style="padding:8px 16px 10px;background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0">
+    <div class="fi active" style="height:46px;gap:10px">
+      <span style="font-size:16px;cursor:pointer" onclick="go('home')">‹</span>
+      <span style="flex:1;font-size:14px;color:var(--t1)">fresh greens...</span>
+      <span style="font-size:16px">🎤</span>
+      <span style="font-size:16px">✕</span>
+    </div>
+  </div>
+  <div style="background:var(--white);padding:8px 16px;border-bottom:1px solid var(--border);flex-shrink:0">
+    <div class="chips">
+      ${['Category','Price','Rating','Organic Only','On Sale'].map((f,i)=>`<button class="chip${i===2?' on':''}">${f}</button>`).join('')}
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    <!-- Suggestions -->
+    <div style="padding:10px 16px 0">
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">AI Suggestions</div>
+      ${[['🥗','Dinner tonight','Meal combo: Sukuma + Onions + Tomatoes'],['💚','Healthy snack','Fruits, nuts, yoghurt options'],['🍽️','Ugandan traditional','Matooke, Posho, G-nuts, Sim-Sim']].map(([i,t,d])=>`
+      <div onclick="go('catalogue')" style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;align-items:center">
+        <div style="width:36px;height:36px;background:var(--greenL);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${i}</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t1)">${t}</div><div style="font-size:11px;color:var(--t2)">${d}</div></div>
+        <span style="color:var(--t3);font-size:14px">›</span>
+      </div>`).join('')}
+    </div>
+    <!-- Search results -->
+    <div style="padding:14px 16px 0">
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Results for "fresh greens" (24)</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        ${[['🥬','Sukuma Wiki 500g','500g bunch','2,500','3,000','4.8 (234)','1.2k+ this week',true],['🥦','Broccoli 300g','300g head','4,500','','4.5 (89)','320 ordered',false],['🌿','Fresh Spinach','200g bunch','2,000','','4.7 (156)','780 ordered',false],['🥗','Mixed Greens','400g pack','3,500','','4.6 (102)','450 ordered',true]].map(([e,n,w,p,o,r,s,h])=>prodCard(e,n,w,p,o,r,s,h)).join('')}
+      </div>
+    </div>
+    <!-- Voice search UI -->
+    <div style="margin:14px 16px;background:var(--greenL);border-radius:16px;padding:16px;text-align:center;border:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:8px">🎤 Voice Search — Luganda / English / Swahili</div>
+      <div style="width:54px;height:54px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:24px;box-shadow:0 0 0 8px rgba(46,125,50,.15)">🎤</div>
+      <div style="font-size:12px;color:var(--t2)">Say: "Ndi kuzaanya ebinyeebwa" → Searches vegetables</div>
+    </div>
+    <!-- Recent searches -->
+    <div style="padding:0 16px 14px">
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Recent Searches</div>
+      ${['maize flour','tomatoes kampala','organic spinach'].map(s=>`
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer">
+        <span style="font-size:13px;color:var(--t1)">🕐 ${s}</span>
+        <span style="font-size:11px;color:var(--t3)">✕</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  ${bnav('search')}
+</div>`;
+
+// ── 05 PRODUCT CATALOGUE ─────────────────────────────────────────
+screens.catalogue=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Fresh Vegetables','home',`<button onclick="go('search')" style="border:none;background:var(--cream);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center">🔍</button>`)}
+  <div style="background:var(--white);padding:9px 16px 10px;border-bottom:1px solid var(--border);flex-shrink:0">
+    <div class="chips">
+      ${['All','Leafy Greens','Root Veg','Tomatoes','Onions','Herbs'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+    </div>
+  </div>
+  <div style="background:var(--white);padding:8px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+    <div style="font-size:12px;color:var(--t2)">Sort: <span style="font-weight:600;color:var(--t1)">Recommended ▾</span></div>
+    <div style="display:flex;gap:8px">
+      <button style="border:none;background:var(--greenL);color:var(--green);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">⚙ Filter (2)</button>
+      <button style="border:none;background:var(--cream);border-radius:8px;padding:5px 9px;font-size:16px;cursor:pointer">⊞</button>
+    </div>
+  </div>
+  <div class="scroll" style="padding:12px 14px;padding-bottom:62px">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+      ${[['🥬','Sukuma Wiki 500g','500g bunch','2,500','3,000','4.8 (234)','E-K Kampala Central',true],
+         ['🍅','Fresh Tomatoes','500g pack','1,800','','4.6 (189)','E-K Kampala Central',false],
+         ['🥦','Broccoli 300g','300g head','4,500','','4.5 (89)','E-K Nakawa Branch',false],
+         ['🧅','Red Onions 1kg','1kg bag','2,200','','4.7 (312)','E-K Kampala Central',true],
+         ['🌿','Spinach bunch','200g','2,000','2,500','4.7 (156)','E-K Kamwokya',false],
+         ['🌶️','Green Peppers','300g','3,000','','4.4 (78)','E-K Kampala Central',false]].map(([e,n,w,p,o,r,s,h])=>prodCard(e,n,w,p,o,r,s,h)).join('')}
+    </div>
+    <!-- Filter panel preview -->
+    <div style="margin-top:14px;background:var(--white);border-radius:14px;padding:14px;border:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">Smart Filters</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:6px">Price Range</div>
+      <div style="height:4px;background:var(--border);border-radius:2px;margin-bottom:14px;position:relative"><div style="position:absolute;left:20%;right:40%;height:100%;background:var(--green);border-radius:2px"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-top:-10px;margin-bottom:12px"><span>UGX 500</span><span>UGX 50,000</span></div>
+      ${[['Quality Grade','Grade A · Grade B · Organic'],['Availability','In Stock Only'],['Dietary','No Pesticides · Farm Fresh']].map(([l,v])=>`
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:12px;color:var(--t2)">${l}</span>
+        <span style="font-size:11px;font-weight:600;color:var(--green)">${v}</span>
+      </div>`).join('')}
+      <button class="btn green" style="height:42px;font-size:13px;margin-top:12px">Apply Filters · 24 results</button>
+    </div>
+  </div>
+  ${bnav('home')}
+</div>`;
+
+// ── 06 PRODUCT DETAIL ────────────────────────────────────────────
+screens.product=()=>`
+<div class="screen" style="background:var(--white)">
+  ${sb('white')}
+  <div style="position:relative;height:200px;background:linear-gradient(160deg,#E8F5E9,#DCEDC8);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+    <div style="font-size:80px">🥬</div>
+    <button onclick="go('catalogue')" style="position:absolute;top:12px;left:14px;width:34px;height:34px;background:rgba(255,255,255,.9);border:none;border-radius:10px;font-size:18px;cursor:pointer">‹</button>
+    <div style="position:absolute;top:12px;right:44px;width:34px;height:34px;background:rgba(255,255,255,.9);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">📤</div>
+    <div style="position:absolute;top:12px;right:8px;width:34px;height:34px;background:rgba(255,255,255,.9);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">❤️</div>
+    <div style="position:absolute;bottom:10px;left:14px;background:rgba(255,255,255,.9);border-radius:100px;padding:3px 10px;font-size:10px;font-weight:600;color:var(--green)">✅ Verified Photo</div>
+    <div style="position:absolute;bottom:10px;right:14px;background:var(--green);border-radius:100px;padding:3px 10px;font-size:10px;font-weight:600;color:#fff">Quality 9.2/10 🤖</div>
+    <div style="position:absolute;bottom:-1px;left:0;right:0;display:flex;justify-content:center;gap:5px;padding-bottom:8px">
+      ${[1,2,3].map((d,i)=>`<div style="width:${i===0?18:6}px;height:6px;border-radius:3px;background:${i===0?'var(--green)':'rgba(255,255,255,.5)'}"></div>`).join('')}
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:80px">
+    <div style="padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">
+        <div style="font-size:17px;font-weight:800;color:var(--t1);flex:1">E-Katale Premium Sukuma Wiki</div>
+        ${badge('Grade A','green')}
+      </div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:10px">500g bunch · Collard Greens</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px">
+        <div style="font-size:26px;font-weight:900;color:var(--green)">UGX 2,500</div>
+        <div style="font-size:13px;color:var(--t3);text-decoration:line-through">UGX 3,000</div>
+        ${badge('-17%','orange')}
+      </div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:14px">= UGX 5,000/kg</div>
+      <!-- Freshness -->
+      <div style="background:var(--greenL);border-radius:14px;padding:13px 14px;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px">📅 Freshness Timeline</div>
+        <div style="display:flex;gap:4px;margin-bottom:5px">
+          ${[1,1,1,1,0].map(v=>`<div style="flex:1;height:6px;border-radius:3px;background:${v?'var(--greenM)':'var(--border)'}"></div>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--t2);margin-bottom:8px"><span>Harvest</span><span>Today</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${[['🌱','Harvested','14 April 2026'],['🏭','Processed at Warehouse','14 April 2026'],['🚚','Delivered to Store','15 April 2026']].map(([i,l,d])=>`
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:12px;flex-shrink:0">${i}</span>
+            <span style="font-size:11px;color:var(--t1);flex:1">${l}</span>
+            <span style="font-size:10px;color:var(--t2)">${d}</span>
+          </div>`).join('')}
+        </div>
+        <div style="margin-top:9px;display:inline-flex;background:var(--green);border-radius:100px;padding:4px 12px;gap:5px;align-items:center">
+          <span style="font-size:11px;color:#fff;font-weight:700">🟢 Exceptionally Fresh</span>
+        </div>
+      </div>
+      <!-- Farm source -->
+      <div onclick="go('store')" style="background:var(--cream);border-radius:14px;padding:12px 13px;margin-bottom:12px;cursor:pointer;border:1px solid var(--border);display:flex;gap:12px;align-items:center">
+        <div style="font-size:28px;flex-shrink:0">🧑‍🌾</div>
+        <div style="flex:1">
+          <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:2px">🚜 Farm Source</div>
+          <div style="font-size:13px;font-weight:700;color:var(--t1)">Amina Nakamya</div>
+          <div style="font-size:11px;color:var(--t2)">Mukono District · ⭐ 4.9 (156 deliveries)</div>
+        </div>
+        <span style="color:var(--t3)">›</span>
+      </div>
+      <!-- Store info -->
+      <div onclick="go('store')" style="background:var(--white);border-radius:14px;padding:12px 13px;margin-bottom:12px;cursor:pointer;border:1px solid var(--border);display:flex;gap:10px;align-items:center">
+        <div style="font-size:22px;flex-shrink:0">🏪</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700;color:var(--t1)">E-Katale Kampala Central</div>
+          <div style="font-size:11px;color:var(--t2)">⭐ 4.7 · 1.2 km · 🕐 45–90 min delivery</div>
+        </div>
+        <span style="color:var(--t3)">›</span>
+      </div>
+      <!-- Nutrition -->
+      <div style="background:var(--white);border-radius:14px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--border)">
+        <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:8px">🥗 Nutritional Highlights</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${['Rich in Iron','High Fiber','Vitamin A','Vitamin C','Low Calorie'].map(t=>`<span style="font-size:10px;background:var(--greenL);color:var(--green);padding:3px 9px;border-radius:100px;font-weight:600">${t}</span>`).join('')}
+        </div>
+      </div>
+      <!-- Reviews -->
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="font-size:15px;font-weight:700;color:var(--t1)">⭐ 4.8 · 234 reviews</div>
+          <button class="btn ghost" onclick="go('reviews')" style="font-size:12px;height:auto;padding:0">See All</button>
+        </div>
+        <div class="review-card">
+          <div style="display:flex;gap:9px;align-items:center;margin-bottom:7px">
+            <div class="review-avatar">👩</div>
+            <div><div style="font-size:13px;font-weight:700;color:var(--t1)">Grace Auma</div><div style="font-size:10px;color:var(--t2)">✅ Verified Buyer · 3 days ago</div></div>
+            <span style="margin-left:auto;font-size:13px">⭐⭐⭐⭐⭐</span>
+          </div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.5">"Very fresh and crispy. Kids loved it. Will definitely order again!"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Sticky bottom -->
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center">
+    <div style="display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden">
+      <button style="width:34px;height:42px;border:none;background:var(--cream);cursor:pointer;font-size:18px">−</button>
+      <span style="width:30px;text-align:center;font-size:14px;font-weight:700">1</span>
+      <button style="width:34px;height:42px;border:none;background:var(--cream);cursor:pointer;font-size:18px;color:var(--green)">+</button>
+    </div>
+    <button class="btn green" onclick="go('cart')" style="flex:1;height:46px;font-size:14px">Add to Cart · UGX 2,500</button>
+  </div>
+</div>`;
+
+// ── 07 SHOPPING CART ─────────────────────────────────────────────
+screens.cart=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('My Cart · 5 items','home')}
+  <div class="scroll" style="padding-bottom:90px">
+    <!-- Offline banner -->
+    <div style="background:var(--orangeL);padding:8px 16px;display:flex;gap:7px;align-items:center;flex-shrink:0">
+      <span style="font-size:13px">⚠️</span>
+      <span style="font-size:11px;color:var(--orange);font-weight:600">Working Offline · Cart saved locally · Will sync when connected</span>
+    </div>
+    <div style="padding:12px 16px">
+      <!-- Store group -->
+      <div class="card" style="margin-bottom:12px;overflow:hidden">
+        <div style="padding:10px 14px;background:var(--greenL);display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-size:12px;font-weight:700;color:var(--green)">🏪 E-Katale Kampala Central ⭐ 4.7</div><div style="font-size:10px;color:var(--t2)">Delivery in 45–90 min · Min order UGX 5,000 ✅</div></div>
+        </div>
+        ${[['🥬','Sukuma Wiki 500g','UGX 2,500','×2','5,000'],['🍅','Fresh Tomatoes 500g','UGX 1,800','×3','5,400'],['🧅','Red Onions 1kg','UGX 2,200','×1','2,200'],['🥛','Fresh Milk 500ml','UGX 4,500','×1','4,500']].map(([e,n,p,q,t],i,a)=>`
+        <div style="display:flex;gap:10px;padding:11px 14px;${i<a.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:46px;height:46px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${e}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+            <div style="font-size:11px;color:var(--t2);margin-top:1px">${p}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-size:13px;font-weight:700;color:var(--t1)">UGX ${t}</div>
+            <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:4px">
+              <button style="width:22px;height:22px;border:none;background:var(--cream);cursor:pointer;font-size:12px">−</button>
+              <span style="width:18px;text-align:center;font-size:11px;font-weight:700">${parseInt(q.replace('×',''))}</span>
+              <button style="width:22px;height:22px;border:none;background:var(--cream);cursor:pointer;font-size:12px;color:var(--green)">+</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <!-- Bundle discount -->
+      ${alert('gold','🎁','Bundle Savings Applied!','Sukuma Wiki + Onions + Tomatoes combo saves you UGX 500','<span style="font-size:12px;color:var(--green);font-weight:700">−UGX 500 applied automatically</span>')}
+      <!-- Promo -->
+      <div style="margin-top:12px;background:var(--white);border-radius:14px;padding:12px 14px;border:1px solid var(--border)">
+        <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:8px">Promo Code & Points</div>
+        <div class="fi" style="height:40px;margin-bottom:8px"><span style="flex:1;font-size:13px;color:var(--t3)">Have a promo code?</span><button style="border:none;background:var(--green);color:#fff;border-radius:7px;padding:3px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Apply</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;color:var(--t2)">Use 2,450 loyalty points</span>
+          <span style="font-size:12px;font-weight:700;color:var(--gold)">= −UGX 2,450</span>
+        </div>
+      </div>
+      <!-- Summary -->
+      <div style="margin-top:12px;background:var(--white);border-radius:14px;padding:14px;border:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Order Summary</div>
+        ${[['Subtotal','UGX 28,500'],['Delivery fee','UGX 3,000'],['Bundle savings','-UGX 500','var(--green)'],['Total savings','-UGX 1,500','var(--green)']].map(([l,v,c])=>`
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:13px;color:var(--t2)">${l}</span>
+          <span style="font-size:13px;font-weight:600;color:${c||'var(--t1)'}"> ${v}</span>
+        </div>`).join('')}
+        <div style="display:flex;justify-content:space-between;padding-top:10px">
+          <span style="font-size:16px;font-weight:800;color:var(--t1)">Total</span>
+          <span style="font-size:20px;font-weight:900;color:var(--green)">UGX 31,000</span>
+        </div>
+      </div>
+      <!-- Express upgrade -->
+      <div style="margin-top:12px;background:var(--orangeL);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(230,81,0,.2)">
+        <div><div style="font-size:13px;font-weight:700;color:var(--t1)">⚡ Express 45-min Delivery</div><div style="font-size:11px;color:var(--t2)">Upgrade for +UGX 2,000</div></div>
+        <button class="toggle off"></button>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);padding:12px 16px;border-top:1px solid var(--border)">
+    <button class="btn green" onclick="go('checkout')" style="height:52px">Proceed to Checkout · UGX 31,000</button>
+  </div>
+</div>`;
+
+// ── 08 CHECKOUT ──────────────────────────────────────────────────
+screens.checkout=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Checkout','cart')}
+  <div style="background:var(--white);padding:8px 16px;border-bottom:1px solid var(--border);flex-shrink:0">
+    <div style="display:flex;gap:4px">${[['Delivery','1',true],['Payment','2',false],['Confirm','3',false]].map(([l,n,a])=>`<div style="flex:1;text-align:center"><div style="height:4px;border-radius:2px;background:${a?'var(--green)':'var(--border)'};margin-bottom:4px"></div><div style="font-size:9px;color:${a?'var(--green)':'var(--t3)'};font-weight:${a?700:400}">${n} ${l}</div></div>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding:12px 16px;padding-bottom:90px;display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">📍 Delivery Address</div>
+      <div style="background:var(--greenL);border-radius:11px;padding:11px 13px;display:flex;gap:10px;margin-bottom:8px;border:1.5px solid var(--green)">
+        <span style="font-size:20px">🏠</span>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1)">Home</div><div style="font-size:12px;color:var(--t2)">Plot 23, Kira Road, Bukoto, Kampala</div></div>
+        <button style="border:none;background:transparent;color:var(--green);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Change</button>
+      </div>
+      <button style="width:100%;height:40px;background:transparent;border:1.5px dashed var(--border);border-radius:11px;font-size:13px;color:var(--t2);cursor:pointer;font-family:inherit">+ Add New Address</button>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">⏰ Delivery Time</div>
+      ${[['🚀 ASAP (45–90 min)','Estimated: Today 11:00–12:30 PM',true],['📅 Schedule for Later','Choose a convenient time slot',false]].map(([l,s,a])=>`
+      <div style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:11px;background:${a?'var(--greenL)':'transparent'};border:1.5px solid ${a?'var(--green)':'var(--border)'};margin-bottom:8px;cursor:pointer">
+        <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${a?'var(--green)':'var(--border)'};background:${a?'var(--green)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${a?'<div style="width:7px;height:7px;border-radius:50%;background:#fff"></div>':''}</div>
+        <div><div style="font-size:13px;font-weight:${a?700:500};color:${a?'var(--t1)':'var(--t2)'}">${l}</div><div style="font-size:10px;color:var(--t2)">${s}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">💳 Payment Method</div>
+      ${[['📱 MTN Mobile Money','077XXXXXXX',true,true],['📱 Airtel Money','075XXXXXXX',false,false],['💰 E-Katale Wallet','Balance: UGX 45,000',false,false]].map(([l,s,a,def])=>`
+      <div style="display:flex;gap:10px;align-items:center;padding:10px;border-radius:11px;background:${a?'var(--greenL)':'transparent'};border:1.5px solid ${a?'var(--green)':'var(--border)'};margin-bottom:8px;cursor:pointer">
+        <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${a?'var(--green)':'var(--border)'};background:${a?'var(--green)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${a?'<div style="width:7px;height:7px;border-radius:50%;background:#fff"></div>':''}</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:${a?700:500};color:${a?'var(--t1)':'var(--t2)'}">${l} ${def?badge('Default','teal'):''}</div><div style="font-size:10px;color:var(--t2)">${s}</div></div>
+      </div>`).join('')}
+      <div style="background:var(--blueL);border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center">
+        <span style="font-size:16px">🔒</span>
+        <div><div style="font-size:11px;font-weight:700;color:var(--blue)">Secured by E-Katale Escrow</div><div style="font-size:10px;color:var(--t2)">Payment held until you confirm delivery</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">🎁 Promo & Loyalty</div>
+      <div class="fi" style="height:40px;margin-bottom:8px"><span style="flex:1;font-size:13px;color:var(--t3)">Promo code</span><button style="border:none;background:var(--green);color:#fff;border-radius:7px;padding:3px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Apply</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--t2)">Use 1,000 points → -UGX 1,000</span>
+        <button class="toggle on"></button>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);padding:12px 16px;border-top:1px solid var(--border)">
+    <button class="btn green" onclick="go('escrow')" style="height:52px">Place Order · UGX 31,000</button>
+  </div>
+</div>`;
+
+// ── 09 ESCROW CONFIRMATION ───────────────────────────────────────
+screens.escrow=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 20px 20px;overflow-y:auto;scrollbar-width:none">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--greenL);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:14px;border:3px solid var(--green)">🔒</div>
+    <div style="font-size:20px;font-weight:800;color:var(--t1);margin-bottom:4px;text-align:center">Payment Secured in Escrow</div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:18px;text-align:center">Order #OL-2026-7845 · UGX 31,000</div>
+    <div class="card" style="width:100%;padding:14px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">Payment Breakdown</div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--t2)">Total Paid</span><span style="font-size:13px;font-weight:700;color:var(--t1)">UGX 31,000</span></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="font-size:13px;color:var(--t2)">Held in Escrow 🔒</span><span style="font-size:13px;font-weight:700;color:var(--blue)">UGX 31,000</span></div>
+      <div style="background:var(--blueL);border-radius:10px;padding:9px 12px;margin-top:4px">
+        <div style="font-size:11px;color:var(--blue);line-height:1.5">💡 <strong>Your money is safe.</strong> It will only be released to the seller <strong>after you confirm delivery</strong>.</div>
+      </div>
+    </div>
+    <div class="card" style="width:100%;padding:14px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">Order Journey</div>
+      ${escrowStep('✅','Order Placed','done')}
+      ${escrowStep('⏳','Payment Held in Escrow','active')}
+      ${escrowStep('📦','Order Being Prepared','idle')}
+      ${escrowStep('🏍️','Out for Delivery','idle')}
+      ${escrowStep('✅','Delivered & Funds Released','idle')}
+    </div>
+    <div style="font-size:12px;color:var(--t2);text-align:center;margin-bottom:18px;line-height:1.55">You'll be notified when your order is being prepared. Track your delivery live from store to doorstep.</div>
+    <button class="btn green" onclick="go('tracking')" style="width:100%;margin-bottom:10px">🗺️ Track My Order</button>
+    <button class="btn ghost" onclick="go('home')" style="width:100%">Continue Shopping</button>
+    <button style="margin-top:10px;background:transparent;border:none;color:var(--t2);font-size:12px;cursor:pointer;font-family:inherit">📤 Share Order via WhatsApp</button>
+  </div>
+</div>`;
+
+// ── 10 LIVE TRACKING ─────────────────────────────────────────────
+screens.tracking=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Tracking #OL-7845','','','')}
+  <!-- Status banner -->
+  <div style="background:var(--orange);padding:9px 16px;text-align:center;flex-shrink:0">
+    <div style="font-size:13px;font-weight:700;color:#fff">🏍️ Rider is on the way! Arriving in ~8 min</div>
+  </div>
+  <!-- Map -->
+  <div class="map-preview" style="margin:12px 14px;flex-shrink:0">
+    <div class="map-road"></div><div class="map-road h"></div>
+    <div style="position:absolute;top:16px;left:24px;background:var(--greenL);border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--green)">🏪</div>
+    <div style="position:absolute;bottom:16px;right:24px;background:var(--blueL);border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--blue)">🏠</div>
+    <div style="position:absolute;top:44%;left:44%;background:var(--orange);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 0 8px rgba(230,81,0,.15)">🏍️</div>
+    <div style="position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:600;color:var(--t1)">Live · Auto-refresh</div>
+  </div>
+  <div class="scroll" style="padding:0 14px 14px">
+    <!-- Rider card -->
+    <div class="card" style="padding:13px 14px;margin-bottom:12px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--greenL);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🧑‍🏍️</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700;color:var(--t1)">John Mukasa</div>
+          <div style="font-size:11px;color:var(--t2)">⭐ 4.9 (890 deliveries) · UDN 123K</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:18px;font-weight:900;color:var(--orange)">~8 min</div>
+          <div style="font-size:9px;color:var(--t2)">ETA</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:11px">
+        <button style="flex:1;height:38px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">📞 Call Rider</button>
+        <button style="flex:1;height:38px;background:var(--cream);color:var(--t1);border:1px solid var(--border);border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit">💬 Chat</button>
+      </div>
+    </div>
+    <!-- Timeline -->
+    <div class="card" style="padding:13px 14px;margin-bottom:12px">
+      ${trackStep('','Order Confirmed','2:15 PM','done')}
+      ${trackStep('','Store Started Preparing','2:18 PM','done')}
+      ${trackStep('','Order Packed & Ready','2:32 PM','done')}
+      ${trackStep('','Rider Picked Up','2:40 PM','done')}
+      ${trackStep('','Rider En Route · John is 8 min away','2:42 PM','active')}
+      ${trackStep('','Arriving at Your Door','Est. 2:50 PM','idle',true)}
+    </div>
+    <!-- OTP -->
+    <div style="background:var(--goldL);border-radius:14px;padding:13px 14px;text-align:center;border:1px solid rgba(249,168,37,.3)">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:6px">Hand your rider this code:</div>
+      <div style="font-size:36px;font-weight:900;color:var(--gold);letter-spacing:10px">4582</div>
+      <div style="font-size:10px;color:var(--t2);margin-top:6px">Show this screen to your rider for contactless verification</div>
+    </div>
+  </div>
+</div>`;
+
+// ── 11 DELIVERY CONFIRMATION ─────────────────────────────────────
+screens.confirm=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  <div class="scroll" style="padding:20px 20px;padding-bottom:20px">
+    <!-- Confetti header -->
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:56px;margin-bottom:8px">🎉</div>
+      <div style="font-size:22px;font-weight:900;color:var(--t1);margin-bottom:4px">Order Delivered!</div>
+      <div style="font-size:14px;color:var(--t2)">Enjoy your fresh produce, Sarah! 🥬</div>
+      <div style="font-size:11px;color:var(--t3);margin-top:4px">Order #OL-7845 · Delivered 2:51 PM</div>
+    </div>
+    <!-- Escrow release -->
+    <div class="alert green" style="margin-bottom:14px">
+      <span style="font-size:18px">✅</span>
+      <div><div style="font-size:13px;font-weight:700;color:var(--green)">Payment Released!</div><div style="font-size:11px;color:var(--t2)">UGX 31,000 sent to E-Katale Kampala Central</div></div>
+    </div>
+    <!-- Rating -->
+    <div class="card" style="padding:14px;margin-bottom:12px">
+      <div style="font-size:15px;font-weight:700;color:var(--t1);text-align:center;margin-bottom:12px">How was your order?</div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px;font-size:34px">
+        {⭐⭐⭐⭐⭐}
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;text-align:center">What was great?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:12px">
+        ${['Fresh quality','Fast delivery','Friendly rider','Good packaging','Fair price'].map((c,i)=>`<button class="chip${i<3?' on':''}">${c}</button>`).join('')}
+      </div>
+      <div class="fi" style="height:70px;align-items:flex-start;padding-top:12px"><span style="color:var(--t3)">Tell us more... (optional)</span></div>
+      <button style="width:100%;margin-top:10px;height:44px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Submit Review</button>
+    </div>
+    <!-- Tip rider -->
+    <div class="card" style="padding:14px;margin-bottom:12px">
+      <div style="font-size:14px;font-weight:700;color:var(--t1);margin-bottom:4px">Tip Your Rider John? 🙏</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:10px">Enjoyed your delivery? Show some appreciation!</div>
+      <div style="display:flex;gap:7px">
+        ${['1,000','2,000','5,000','Custom'].map((a,i)=>`<button style="flex:1;height:36px;background:${i===1?'var(--gold)':'var(--cream)'};color:${i===1?'var(--t1)':'var(--t2)'};border:1px solid ${i===1?'var(--gold)':'var(--border)'};border-radius:9px;font-size:11px;font-weight:${i===1?700:500};cursor:pointer;font-family:inherit">${a==='Custom'?a:'UGX '+a}</button>`).join('')}
+      </div>
+    </div>
+    <!-- Quick rate products -->
+    <div class="card" style="padding:14px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Quick Rate Items</div>
+      ${[['🥬','Sukuma Wiki'],['🍅','Tomatoes'],['🧅','Red Onions']].map(([e,n])=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:20px">${e}</span>
+        <span style="flex:1;font-size:12px;color:var(--t1)">${n}</span>
+        <span style="font-size:18px;cursor:pointer">⭐⭐⭐⭐⭐</span>
+      </div>`).join('')}
+    </div>
+    <button class="btn green" onclick="go('cart')" style="margin-bottom:8px">🔄 Order Again</button>
+    <button class="btn ghost" onclick="go('home')" style="width:100%">Back to Home</button>
+  </div>
+</div>`;
+
+// ── 12 SUBSCRIPTION BOXES ────────────────────────────────────────
+screens.subscriptions=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Subscription Boxes','',`<button onclick="go('subcheckout')" style="border:none;background:var(--greenL);color:var(--green);border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Manage</button>`)}
+  <div class="scroll" style="padding-bottom:62px">
+    <!-- Active sub -->
+    <div style="background:linear-gradient(135deg,var(--green),var(--greenD));padding:16px;margin:12px 14px;border-radius:16px">
+      <div style="font-size:10px;color:rgba(255,255,255,.7);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Your Active Subscription</div>
+      <div style="font-size:16px;font-weight:800;color:#fff;margin-bottom:3px">📦 Weekly Family Veggie Box</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:10px">Next delivery: Tuesday 18 Apr · 8AM–12PM</div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:36px;background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Customize</button>
+        <button style="flex:1;height:36px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:9px;font-size:12px;cursor:pointer;font-family:inherit">Pause</button>
+      </div>
+    </div>
+    <!-- Box catalogue -->
+    <div style="padding:0 14px">
+      <div class="section-title">Available Boxes</div>
+      ${[{e:'🥬🍅🧅',n:'Individual Essentials Box',d:'Fresh weekly essentials for 1–2 people',p:'25,000',save:'12%',tag:''},
+         {e:'🥬🥦🧅🍅',n:'Family Veggie Box',d:'A week of fresh veg for a family of 4–6',p:'45,000',save:'15%',tag:'Most Popular'},
+         {e:'🌿🥗🫑',n:'Premium Organic Box',d:'Certified organic produce, premium selection',p:'65,000',save:'10%',tag:'New'},
+         {e:'🍎🥭🍌🍊',n:'Fruit Lovers Box',d:'Seasonal fruits, hand-selected for sweetness',p:'35,000',save:'13%',tag:''},
+         {e:'🌾🥬🥛🍅',n:'Mixed Produce & Staples',d:'Vegetables, fruits, grains and dairy',p:'55,000',save:'18%',tag:'Best Value'}].map(({e,n,d,p,save,tag})=>`
+      <div class="sub-box" onclick="go('subcheckout')">
+        <div class="sub-box-img">
+          <div style="font-size:36px">${e}</div>
+          ${tag?`<div style="position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:100px">${tag}</div>`:''}
+          <div style="position:absolute;bottom:8px;right:8px;background:var(--greenL);color:var(--green);font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px">Save ${save}</div>
+        </div>
+        <div style="padding:12px 13px">
+          <div style="font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px">${n}</div>
+          <div style="font-size:11px;color:var(--t2);margin-bottom:8px">${d}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <span style="font-size:17px;font-weight:900;color:var(--green)">UGX ${p}</span>
+              <span style="font-size:11px;color:var(--t2)">/week</span>
+            </div>
+            <button onclick="go('subcheckout')" style="background:var(--green);color:#fff;border:none;border-radius:9px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Choose →</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  ${bnav('subscriptions')}
+</div>`;
+
+// ── 13 SUBSCRIPTION CHECKOUT ──────────────────────────────────────
+screens.subcheckout=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Set Up Subscription','subscriptions')}
+  <div class="scroll" style="padding:12px 16px;padding-bottom:90px;display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:13px 14px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="font-size:32px">🥬🍅🧅</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:700;color:var(--t1)">Family Veggie Box</div><div style="font-size:12px;color:var(--green);font-weight:600">UGX 45,000/week · Save 15%</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">📅 Delivery Preferences</div>
+      <div style="margin-bottom:10px"><div style="font-size:11px;color:var(--t2);margin-bottom:6px">First Delivery Date</div><div class="fi" style="height:42px"><span>📅 Tuesday, 18 April 2026</span></div></div>
+      <div style="margin-bottom:10px"><div style="font-size:11px;color:var(--t2);margin-bottom:6px">Preferred Delivery Day</div>
+        <div style="display:flex;gap:7px">
+          ${['Tuesday','Thursday','Saturday'].map((d,i)=>`<button class="chip${i===0?' on':''}">${d}</button>`).join('')}
+        </div>
+      </div>
+      <div><div style="font-size:11px;color:var(--t2);margin-bottom:6px">Time Window</div>
+        <div style="display:flex;gap:7px flex-wrap:wrap">
+          ${['8AM–12PM','12PM–4PM','4PM–8PM'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">💳 Weekly Auto-Payment</div>
+      <div style="background:var(--orangeL);border-radius:10px;padding:10px 12px;margin-bottom:10px;border:1px solid rgba(230,81,0,.15)">
+        <div style="font-size:12px;font-weight:700;color:var(--orange)">📱 MTN Mobile Money Auto-Charge</div>
+        <div style="font-size:11px;color:var(--t2);margin-top:3px">Automatically charged UGX 45,000 every Tuesday. You'll receive an SMS reminder 24 hours before.</div>
+      </div>
+      ${[['📱 MTN Mobile Money','077XXXXXXX',true],['📱 Airtel Money','075XXXXXXX',false],['💰 E-Katale Wallet','Balance: UGX 45,000',false]].map(([l,s,a])=>`
+      <div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+        <div style="width:17px;height:17px;border-radius:50%;border:2px solid ${a?'var(--green)':'var(--border)'};background:${a?'var(--green)':'transparent'};flex-shrink:0"></div>
+        <div><div style="font-size:12px;font-weight:${a?700:400};color:var(--t1)">${l}</div><div style="font-size:10px;color:var(--t2)">${s}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="padding:13px 14px">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Order Summary</div>
+      ${[['Weekly Charge','UGX 45,000'],['Delivery Fee','Free 🎉'],['First Charge Date','Tue, 18 Apr 2026'],['First Total','UGX 45,000']].map(([l,v],i,a)=>`
+      <div style="display:flex;justify-content:space-between;padding:7px 0;${i<a.length-1?'border-bottom:1px solid var(--border)':''}">
+        <span style="font-size:13px;color:var(--t2)">${l}</span>
+        <span style="font-size:13px;font-weight:${i===a.length-1?900:600};color:${i===a.length-1?'var(--green)':i===1?'var(--green)':'var(--t1)'}">${v}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);padding:12px 16px;border-top:1px solid var(--border)">
+    <button class="btn green" onclick="go('subscriptions')">🎉 Start Subscription · UGX 45,000/week</button>
+  </div>
+</div>`;
+
+// ── 14 WALLET ────────────────────────────────────────────────────
+screens.wallet=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('My Wallet','profile')}
+  <div class="scroll" style="padding-bottom:62px">
+    <div style="background:linear-gradient(135deg,var(--green),var(--greenD));padding:24px 20px;text-align:center">
+      <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px">Available Balance</div>
+      <div style="font-size:38px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px">UGX 45,000</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.7)">E-Katale Wallet · Silver Member</div>
+    </div>
+    <!-- Quick actions -->
+    <div style="display:flex;gap:0;background:var(--white);border-bottom:1px solid var(--border)">
+      ${[['➕','Add Money'],['💸','Withdraw'],['📊','Statement']].map(([i,l])=>`
+      <div style="flex:1;padding:14px 8px;text-align:center;cursor:pointer;border-right:1px solid var(--border)">
+        <div style="font-size:22px;margin-bottom:4px">${i}</div>
+        <div style="font-size:11px;font-weight:600;color:var(--t2)">${l}</div>
+      </div>`).join('')}
+    </div>
+    <div style="padding:12px 16px;display:flex;flex-direction:column;gap:11px">
+      <!-- Add money -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Add Money</div>
+        <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap">
+          ${['10,000','20,000','50,000','100,000','Custom'].map((a,i)=>`<button class="chip${i===2?' on':''}" style="flex:1;min-width:60px">UGX ${a==='Custom'?a:a}</button>`).join('')}
+        </div>
+        <button class="btn green" style="height:44px;font-size:14px">Add from MTN MoMo</button>
+        <div style="margin-top:9px;background:var(--cream);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:11px;color:var(--t2)">Auto top-up when below UGX 10,000</span>
+          <button class="toggle off"></button>
+        </div>
+      </div>
+      <!-- Benefits -->
+      <div class="alert gold">
+        <span style="font-size:18px">💰</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:5px">Wallet Benefits</div>
+          ${['No MoMo transaction fees on wallet payments','5% cashback on wallet purchases this month!','Faster checkout — no PIN required each time'].map(b=>`<div style="font-size:11px;color:var(--t2);margin-bottom:2px">✓ ${b}</div>`).join('')}
+        </div>
+      </div>
+      <!-- Transactions -->
+      <div class="card" style="overflow:hidden">
+        <div class="card-hdr"><span style="font-size:13px;font-weight:700;color:var(--t1)">Transaction History</span></div>
+        <div style="display:flex;border-bottom:1px solid var(--border)">${['All','Credits','Debits'].map((t,i)=>`<button class="vtab${i===0?' on':''}">${t}</button>`).join('')}</div>
+        ${[{i:'⬆️',d:'Wallet Top-Up via MoMo',dt:'15 Apr',v:'+50,000',cr:true},{i:'🛒',d:'Order #OL-7845 Payment',dt:'15 Apr',v:'-31,000',cr:false},{i:'🎁',d:'Cashback — 5% wallet bonus',dt:'14 Apr',v:'+1,550',cr:true},{i:'🛒',d:'Order #OL-7831 Payment',dt:'12 Apr',v:'-22,500',cr:false}].map(({i,d,dt,v,cr},idx,a)=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;${idx<a.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:34px;height:34px;border-radius:10px;background:${cr?'var(--greenL)':'var(--redL)'};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${i}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d}</div><div style="font-size:10px;color:var(--t3)">${dt} 2026</div></div>
+          <span style="font-size:13px;font-weight:700;color:${cr?'var(--green)':'var(--red)'};flex-shrink:0">UGX ${v}</span>
+        </div>`).join('')}
+      </div>
+      <!-- Loyalty -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px">🏆 Loyalty Points</div>
+        <div style="font-size:24px;font-weight:900;color:var(--gold)">2,450 Points</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:10px">= UGX 2,450 value</div>
+        <button onclick="go('loyalty')" class="btn gold" style="height:40px;font-size:13px">Redeem Points</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── 15 LOYALTY ───────────────────────────────────────────────────
+screens.loyalty=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('E-Katale Rewards','profile')}
+  <div class="scroll" style="padding-bottom:62px">
+    <!-- Tier display -->
+    <div style="background:linear-gradient(135deg,#C0C0C0,#909090);padding:20px;text-align:center">
+      <div style="font-size:34px;margin-bottom:6px">🥈</div>
+      <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:3px">Silver Member</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.8);margin-bottom:12px">Spend UGX 150,000 more to reach Gold 🥇</div>
+      ${lineprog(62,'#FFD700')}
+      <div style="font-size:24px;font-weight:900;color:#fff;margin-top:8px">2,450 Points <span style="font-size:14px;font-weight:500;color:rgba(255,255,255,.75)">= UGX 2,450</span></div>
+    </div>
+    <div style="padding:12px 16px;display:flex;flex-direction:column;gap:12px">
+      <!-- Tier progress -->
+      <div class="card" style="padding:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:12px">Membership Tiers</div>
+        <div class="tier-row">
+          <div class="tier-dot done">🥉</div><div class="tier-line done"></div>
+          <div class="tier-dot done">🥈</div><div class="tier-line"></div>
+          <div class="tier-dot">🥇</div><div class="tier-line"></div>
+          <div class="tier-dot">💎</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:9px;color:var(--t2)"><span>Bronze</span><span style="color:var(--green);font-weight:700">Silver ◀</span><span>Gold</span><span>Platinum</span></div>
+        <div style="margin-top:10px;background:var(--goldL);border-radius:10px;padding:9px 12px">
+          <div style="font-size:12px;font-weight:700;color:#7B5E00;margin-bottom:4px">🥇 Gold Benefits Preview</div>
+          <div style="font-size:11px;color:var(--t2)">2x points · Free express delivery · Early access to deals · Dedicated support</div>
+        </div>
+      </div>
+      <!-- Earn ways -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Ways to Earn Points</div>
+        ${[['📦','Place an order','1.5 points per UGX 100 (Silver)'],['⭐','Leave a review with photo','50 bonus points'],['👥','Refer a friend','500 points when they order'],['📅','Subscribe to weekly box','2× points on subscriptions'],['🎂','Birthday bonus','200 points annually']].map(([i,t,d])=>`
+        <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="width:32px;height:32px;background:var(--greenL);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${i}</div>
+          <div><div style="font-size:12px;font-weight:600;color:var(--t1)">${t}</div><div style="font-size:10px;color:var(--t2)">${d}</div></div>
+        </div>`).join('')}
+      </div>
+      <!-- Redeem -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px">Redeem 2,450 Points</div>
+        <div style="height:4px;background:var(--border);border-radius:2px;margin-bottom:6px;position:relative"><div style="position:absolute;left:0;width:60%;height:100%;background:var(--gold);border-radius:2px"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:12px"><span>Use 1,000 pts → −UGX 1,000</span><span style="color:var(--gold);font-weight:700">Max: 2,450 pts</span></div>
+        <button class="btn gold" style="height:42px;font-size:13px">Apply 1,500 Points → −UGX 1,500</button>
+      </div>
+      <!-- Referral -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px">👥 Refer a Friend — Both Get 500 Points!</div>
+        <div style="font-size:11px;color:var(--t2);margin-bottom:10px">Share your code and earn 500 points when they place their first order</div>
+        <div style="background:var(--cream);border-radius:10px;padding:10px;text-align:center;font-size:18px;font-weight:900;letter-spacing:4px;color:var(--green);margin-bottom:10px;border:1px dashed var(--green)">SARAH245</div>
+        <div style="display:flex;gap:7px">
+          ${['WhatsApp 📲','SMS 💬','Copy 📋'].map(a=>`<button style="flex:1;height:34px;background:var(--greenL);color:var(--green);border:none;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">${a}</button>`).join('')}
+        </div>
+      </div>
+      <!-- Challenges -->
+      <div class="card" style="padding:13px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">🎯 Monthly Challenges</div>
+        ${[['Complete 5 orders this month','3/5 orders','60','200 bonus pts'],['Leave 3 photo reviews','1/3','33','150 bonus pts']].map(([t,p,pct,r])=>`
+        <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:12px;color:var(--t1)">${t}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--gold)">${r}</span>
+          </div>
+          <div style="font-size:10px;color:var(--t2);margin-bottom:4px">${p}</div>
+          ${lineprog(parseInt(pct),'var(--gold)')}
+        </div>`).join('')}
+        <div style="font-size:12px;color:var(--orange);font-weight:700;text-align:center">🔥 8-week streak! Keep going!</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── 16 FAVORITES ─────────────────────────────────────────────────
+screens.favorites=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('My Favorites')}
+  <div style="background:var(--white);border-bottom:1px solid var(--border)">
+    <div style="display:flex">${['Saved Products','Saved Stores','Shopping Lists'].map((t,i)=>`<button class="vtab${i===0?' on':''}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding:12px 14px;padding-bottom:62px">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+      ${[['🥬','Sukuma Wiki 500g','500g bunch','2,500','','4.8 (234)','',true],
+         ['🍅','Fresh Tomatoes','500g','1,800','2,200','4.6 (189)','',true],
+         ['🌽','Maize Flour 2kg','2kg pack','7,500','9,000','4.9 (567)','',true],
+         ['🥛','Fresh Milk 500ml','500ml','4,500','','4.7 (88)','',true]].map(([e,n,w,p,o,r,s,h])=>prodCard(e,n,w,p,o,r,s,h)).join('')}
+    </div>
+    <!-- Saved stores -->
+    <div style="margin-top:14px;display:none"><!-- hidden, shown via tab --></div>
+    <!-- My lists preview -->
+    <div style="margin-top:14px;background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border)">
+      <div class="card-hdr"><span style="font-size:13px;font-weight:700">Shopping Lists</span><button style="border:none;background:var(--green);color:#fff;border-radius:8px;padding:4px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">+ New</button></div>
+      ${[{n:'Weekly Groceries',cnt:8,d:'3 days ago'},{n:'Weekend BBQ',cnt:12,d:'1 week ago'},{n:'Restaurant Supplies',cnt:25,d:'2 weeks ago'}].map(({n,cnt,d})=>`
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer">
+        <div style="font-size:22px">📋</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${cnt} items · Last used ${d}</div></div>
+        <button style="border:none;background:var(--greenL);color:var(--green);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Add All</button>
+      </div>`).join('')}
+    </div>
+  </div>
+  ${bnav('favorites')}
+</div>`;
+
+// ── 17 ORDER HISTORY ─────────────────────────────────────────────
+screens.orders=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('My Orders','profile')}
+  <div style="background:var(--white);border-bottom:1px solid var(--border)">
+    <div style="display:flex">${['Active','Completed','Cancelled'].map((t,i)=>`<button class="vtab${i===1?' on':''}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding:12px 14px;padding-bottom:62px;display:flex;flex-direction:column;gap:10px">
+    <!-- Active order -->
+    <div class="card" style="padding:13px 14px;border:1.5px solid var(--orange)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <div><div style="font-size:14px;font-weight:800;color:var(--t1)">#OL-7845</div><div style="font-size:11px;color:var(--t2)">Today · 5 items · UGX 31,000</div></div>
+        ${badge('🏍️ En Route','orange')}
+      </div>
+      ${lineprog(75,'var(--orange)')}
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button onclick="go('tracking')" style="flex:2;height:38px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">📍 Track Order</button>
+        <button style="flex:1;height:38px;background:var(--cream);color:var(--t2);border:1px solid var(--border);border-radius:10px;font-size:12px;cursor:pointer;font-family:inherit">Contact</button>
+      </div>
+    </div>
+    <!-- Completed orders -->
+    ${[{id:'#OL-7831',d:'12 Apr 2026',cnt:4,tot:'22,500',r:'⭐⭐⭐⭐⭐'},{id:'#OL-7820',d:'8 Apr 2026',cnt:6,tot:'38,000',r:'⭐⭐⭐⭐'},
+       {id:'#OL-7811',d:'5 Apr 2026',cnt:3,tot:'15,500',r:''}].map(({id,d,cnt,tot,r})=>`
+    <div class="card" style="padding:13px 14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+        <div><div style="font-size:14px;font-weight:700;color:var(--t1)">${id}</div><div style="font-size:11px;color:var(--t2)">${d} · ${cnt} items</div></div>
+        <div style="text-align:right"><div style="font-size:14px;font-weight:800;color:var(--t1)">UGX ${tot}</div>${badge('Delivered','green')}</div>
+      </div>
+      ${r?`<div style="font-size:13px;margin-bottom:9px">${r}</div>`:`<div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:9px">⭐ Rate this order →</div>`}
+      <div style="display:flex;gap:8px">
+        <button onclick="go('cart')" style="flex:1;height:36px;background:var(--green);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🔄 Order Again</button>
+        <button style="flex:1;height:36px;background:var(--cream);color:var(--t2);border:1px solid var(--border);border-radius:9px;font-size:12px;cursor:pointer;font-family:inherit">View Receipt</button>
+      </div>
+    </div>`).join('')}
+  </div>
+</div>`;
+
+// ── 18 PERSONALIZED RECOMMENDATIONS ──────────────────────────────
+screens.recs=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('For You ✨','home',`<div style="font-size:11px;background:var(--greenL);color:var(--green);padding:3px 9px;border-radius:100px;font-weight:700">AI Powered</div>`)}
+  <div class="scroll" style="padding:12px 14px;padding-bottom:62px;display:flex;flex-direction:column;gap:14px">
+    ${[
+      {title:'Because You Love Fresh Greens 🥬',sub:'Based on your weekly purchases',items:[['🥬','Sukuma Wiki 500g','2,500','3,000','4.8 (234)'],['🌿','Organic Spinach','2,000','','4.7 (89)','New!']]},
+      {title:'Your Weekly Staples 📅',sub:'Time to restock!',items:[['🌽','Maize Flour 2kg','7,500','9,000','4.9 (567)'],['🧅','Red Onions 1kg','2,200','','4.7 (312)']]},
+      {title:'Seasonal Picks — April 🥭',sub:'Mangoes are at peak sweetness now!',items:[['🥭','Fresh Mangoes 1kg','4,500','','4.9 (201)'],['🍍','Pineapple','3,500','','4.8 (145)']]},
+    ].map(({title,sub,items})=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div><div style="font-size:14px;font-weight:700;color:var(--t1)">${title}</div><div style="font-size:10px;color:var(--t2)">${sub}</div></div>
+        <button class="btn ghost" style="font-size:11px;height:auto;padding:0">See All</button>
+      </div>
+      <div class="hide-scroll" style="display:flex;gap:10px">
+        ${items.map(([e,n,p,o,r,tag])=>`
+        <div style="flex-shrink:0;width:145px">
+          <div class="prod-card">
+            <div class="prod-img" style="height:100px">
+              ${e}
+              ${tag?`<div style="position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px">${tag}</div>`:''}
+              <div class="prod-heart">🤍</div>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">${n}</div>
+              <div style="display:flex;align-items:baseline;gap:4px">
+                <div class="prod-price">UGX ${p}</div>
+                ${o?`<div class="prod-orig">UGX ${o}</div>`:''}
+              </div>
+              <div class="prod-rating" style="margin-bottom:5px">⭐ ${r}</div>
+              <button class="prod-add" onclick="go('product')">+ Add</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('')}
+    <!-- Complete your meal -->
+    ${alert('orange','🍳',"Complete Your Meal!",'You have sukuma and onions. Add tomatoes and carrots for a complete stir-fry!',`<div style="display:flex;gap:7px"><button onclick="go('product')" class="btn xs green">Add Tomatoes</button><button onclick="go('product')" class="btn xs green">Add Carrots</button></div>`)}
+    <!-- Try something new -->
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--t1);margin-bottom:4px">Try Something New 🌾</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:10px">Explore Ugandan heritage grains: Millet and Sorghum</div>
+      <div class="hide-scroll" style="display:flex;gap:10px">
+        ${[['🌾','Millet Flour 1kg','6,500','','4.8 (45)'],['🌻','Sim-Sim','4,000','','4.9 (67)']].map(([e,n,p,o,r])=>`
+        <div style="flex-shrink:0;width:145px">${prodCard(e,n,'1kg pack',p,o,r,'98 ordered')}</div>`).join('')}
+      </div>
+    </div>
+    <!-- Feedback -->
+    <div style="background:var(--white);border-radius:14px;padding:12px 14px;border:1px solid var(--border);text-align:center">
+      <div style="font-size:12px;color:var(--t2);margin-bottom:8px">Were these recommendations helpful?</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button style="border:none;background:var(--greenL);color:var(--green);border-radius:9px;padding:7px 18px;font-size:14px;cursor:pointer">👍 Yes</button>
+        <button style="border:none;background:var(--cream);color:var(--t2);border:1px solid var(--border);border-radius:9px;padding:7px 18px;font-size:14px;cursor:pointer">👎 No</button>
+      </div>
+      <div style="font-size:9px;color:var(--t3);margin-top:6px">This helps our AI learn your preferences better</div>
+    </div>
+  </div>
+  ${bnav('home')}
+</div>`;
+
+// ── 19 STORE DETAIL ───────────────────────────────────────────────
+screens.store=()=>`
+<div class="screen" style="background:var(--cream)">
+  <div style="position:relative;height:170px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+    <div style="font-size:60px;opacity:.4">🏪</div>
+    <button onclick="go('catalogue')" style="position:absolute;top:48px;left:14px;width:34px;height:34px;background:rgba(255,255,255,.9);border:none;border-radius:10px;font-size:18px;cursor:pointer">‹</button>
+    <div style="position:absolute;top:48px;right:14px;display:flex;gap:7px">
+      <button onclick="go('favorites')" style="width:34px;height:34px;background:rgba(255,255,255,.9);border:none;border-radius:10px;font-size:16px;cursor:pointer">❤️</button>
+      <button style="width:34px;height:34px;background:rgba(255,255,255,.9);border:none;border-radius:10px;font-size:16px;cursor:pointer">📤</button>
+    </div>
+    <div style="position:absolute;bottom:-24px;left:16px;width:54px;height:54px;background:var(--white);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,.1)">🏪</div>
+  </div>
+  <div class="scroll" style="padding-bottom:20px">
+    <div style="padding:34px 16px 12px">
+      <div style="font-size:18px;font-weight:800;color:var(--t1);margin-bottom:3px">E-Katale Kampala Central</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:13px;color:var(--gold)">★ 4.7</span>
+        <span style="font-size:11px;color:var(--t2)">(456 reviews)</span>
+        ${badge('🟢 Open · Closes 9PM','green')}
+        <span style="font-size:11px;color:var(--t2)">1.2 km</span>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        ${['✅ E-Katale Verified','🏆 Top Rated','🥬 48hr Fresh Guarantee'].map(b=>badge(b,'green')).join('')}
+      </div>
+    </div>
+    <!-- Info -->
+    <div class="card" style="margin:0 14px 12px;padding:13px 14px">
+      ${[['⏰','Hours','Mon–Sat 7AM–9PM, Sun 8AM–7PM'],['🚚','Delivery','45–90 min · Free on orders UGX 50,000+'],['📍','Delivers to','Bukoto, Kololo, Ntinda, Kamwokya']].map(([i,l,v])=>`
+      <div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);align-items:center">
+        <span style="font-size:16px;flex-shrink:0">${i}</span>
+        <div><div style="font-size:10px;color:var(--t2)">${l}</div><div style="font-size:12px;font-weight:600;color:var(--t1)">${v}</div></div>
+      </div>`).join('')}
+    </div>
+    <!-- Products -->
+    <div style="padding:0 14px 12px">
+      <div class="section-title">Browse Products</div>
+      <div class="chips" style="margin-bottom:12px">
+        ${['All','Vegetables','Fruits','Grains','Dairy'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        ${[['🥬','Sukuma Wiki 500g','500g','2,500','3,000','4.8 (234)',''],['🍅','Fresh Tomatoes','500g','1,800','','4.6 (189)','']].map(([e,n,w,p,o,r,s])=>prodCard(e,n,w,p,o,r,s)).join('')}
+      </div>
+    </div>
+    <!-- Reviews -->
+    <div style="padding:0 14px 14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="section-title" style="margin-bottom:0">Reviews (456)</div>
+        <button onclick="go('reviews')" class="btn ghost" style="font-size:12px;height:auto;padding:0">See All</button>
+      </div>
+      <div class="review-card">
+        <div style="display:flex;gap:9px;align-items:center;margin-bottom:7px">
+          <div class="review-avatar">👩‍🦱</div>
+          <div><div style="font-size:12px;font-weight:700;color:var(--t1)">Mary Akello</div><div style="font-size:10px;color:var(--t2)">✅ Verified Buyer · 2 days ago</div></div>
+          <span style="margin-left:auto;font-size:12px">⭐⭐⭐⭐⭐</span>
+        </div>
+        <div style="font-size:12px;color:var(--t2);">"Best fresh produce in Kampala. My family buys from here every week!"</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ── 20 PROFILE & SETTINGS ────────────────────────────────────────
+screens.profile=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('My Profile')}
+  <div class="scroll" style="padding-bottom:62px">
+    <!-- Profile header -->
+    <div style="background:linear-gradient(135deg,var(--green),var(--greenD));padding:20px 16px;display:flex;gap:14px;align-items:center">
+      <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">👩</div>
+      <div style="flex:1">
+        <div style="font-size:18px;font-weight:800;color:#fff">Sarah Nakamya</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75)">Joined January 2026</div>
+        <div style="margin-top:5px">${badge('🥈 Silver Member','gold')}</div>
+      </div>
+      <button style="border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Edit</button>
+    </div>
+    <!-- Quick stats -->
+    <div style="display:flex;background:var(--white);border-bottom:1px solid var(--border)">
+      ${[['127','Total Orders'],['2,450','Points'],['8','Week Streak']].map(([v,l])=>`<div style="flex:1;padding:12px 8px;text-align:center;border-right:1px solid var(--border)"><div style="font-size:18px;font-weight:900;color:var(--green)">${v}</div><div style="font-size:9px;color:var(--t2)">${l}</div></div>`).join('')}
+    </div>
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:11px">
+      ${[
+        {t:'Account',items:[['👤','Phone Number','+256 77X XXX XXX'],['📧','Email','sarah@gmail.com'],['🔒','Change Password','••••••']]},
+        {t:'Delivery',items:[['🏠','Home','Plot 23, Kira Road, Bukoto'],['💼','Work','Kampala Central, City Square']]},
+        {t:'Payment',items:[['📱','MTN Mobile Money','077XXXXXXX'],['💰','E-Katale Wallet','UGX 45,000']]},
+        {t:'Preferences',items:[['🥗','Dietary','No restrictions'],['👨‍👩‍👧‍👦','Household','Family of 4'],['🌍','Language','English']]},
+        {t:'Support',items:[['❓','Help Center','FAQs & guides'],['💬','Contact Support','Chat, call, WhatsApp'],['🚨','Report a Problem','']]},
+      ].map(({t,items})=>`
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;padding:0 2px">${t}</div>
+        <div class="card" style="overflow:hidden">
+          ${items.map(([i,l,v],idx,a)=>`
+          <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;${idx<a.length-1?'border-bottom:1px solid var(--border)':''}cursor:pointer">
+            <span style="font-size:18px;flex-shrink:0">${i}</span>
+            <div style="flex:1"><div style="font-size:13px;color:var(--t1)">${l}</div>${v?`<div style="font-size:11px;color:var(--t2)">${v}</div>`:''}</div>
+            <span style="color:var(--t3);font-size:14px">›</span>
+          </div>`).join('')}
+        </div>
+      </div>`).join('')}
+      <button style="width:100%;height:46px;background:var(--redL);color:var(--red);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="go('onboarding')">Log Out</button>
+      <div style="text-align:center;font-size:10px;color:var(--t3);padding-bottom:8px">Made with ❤️ by GASTER AI Uganda</div>
+    </div>
+  </div>
+  ${bnav('profile')}
+</div>`;
+
+// ── 21 NOTIFICATIONS ─────────────────────────────────────────────
+screens.notifications=()=>`
+<div class="screen" style="background:var(--cream)">
+  ${sb('white')}
+  ${tbar('Notifications','profile',`<button style="border:none;background:transparent;color:var(--green);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Mark All Read</button>`)}
+  <div style="background:var(--white);padding:8px 14px;border-bottom:1px solid var(--border)">
+    <div class="chips">${['All','Orders','Delivery','Payment','Deals'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="scroll" style="padding-bottom:62px">
+    ${[{i:'🏍️',t:'Rider is 5 minutes away!',s:'John Mukasa is on the way with your order #OL-7845',tm:'5m',u:true,c:'orange',sc:'tracking'},
+       {i:'🛒',t:'Your order is being prepared',s:'E-Katale Kampala Central started packing your order',tm:'20m',u:true,c:'green',sc:'tracking'},
+       {i:'💰',t:'Escrow payment released',s:'UGX 31,000 released to E-Katale Kampala Central',tm:'45m',u:true,c:'green',sc:'wallet'},
+       {i:'📦',t:'Your veggie box arrives tomorrow!',s:'Customize your Family Veggie Box before 9PM tonight',tm:'1h',u:false,c:'green',sc:'subscriptions'},
+       {i:'🎁',t:'You earned 310 points!',s:'Points added from your last order. Silver → Gold: 1,190 pts to go!',tm:'2h',u:false,c:'gold',sc:'loyalty'},
+       {i:'💡',t:'Mangoes are in season! 🥭',s:'Fresh Alphonso mangoes just arrived — peak sweetness this week',tm:'3h',u:false,c:'orange',sc:'product'},
+       {i:'🔔',t:'Organic Avocados back in stock!',s:'Your saved item is available again. Order now before it sells out!',tm:'4h',u:false,c:'red',sc:'product'},
+       {i:'⚡',t:'Flash Sale: 40% OFF ends soon!',s:'End-of-day deals on fresh produce. 3 hours remaining.',tm:'5h',u:false,c:'orange',sc:'catalogue'},
+       {i:'⭐',t:'Grace from Bukoto left a photo review',s:'"The sukuma was incredibly fresh!" See her photo →',tm:'6h',u:false,c:'gold',sc:'reviews'},
+       {i:'🎂',t:'Happy Birthday, Sarah! 🎉',s:'200 bonus points added to your account. Shop your birthday treat!',tm:'1d',u:false,c:'pink',sc:'loyalty'}].map(({i,t,s,tm,u,c,sc})=>`
+    <div onclick="go('${sc}')" style="display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:${u?'#FFF8F0':'var(--white)'};border-bottom:1px solid var(--border);cursor:pointer">
+      <div style="width:40px;height:40px;border-radius:12px;background:${c==='orange'?'var(--orangeL)':c==='green'?'var(--greenL)':c==='gold'?'var(--goldL)':c==='red'?'var(--redL)':c==='pink'?'var(--pinkL)':'var(--blueL)'};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${i}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--t1);margin-bottom:2px;font-weight:${u?700:500}">${t}</div>
+        <div style="font-size:11px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s}</div>
+        <div style="font-size:10px;color:var(--t3);margin-top:3px">${tm} ago</div>
+      </div>
+      ${u?'<div style="width:9px;height:9px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:3px"></div>':''}
+    </div>`).join('')}
+  </div>
+  ${bnav('profile')}
+</div>`;
+
+// ── 22 REVIEWS & PHOTOS ─────────────────────────────────────────
+screens.reviews=()=>`
+<div class="screen" style="background:var(--white)">
+  ${sb('white')}
+  ${tbar('Reviews & Photos','product')}
+  <div class="scroll" style="padding-bottom:80px">
+    <!-- Rating summary -->
+    <div style="padding:14px 16px;display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--border)">
+      <div style="text-align:center;flex-shrink:0">
+        <div style="font-size:42px;font-weight:900;color:var(--t1);line-height:1">4.8</div>
+        <div style="font-size:16px;color:var(--gold);margin-bottom:3px">★★★★★</div>
+        <div style="font-size:10px;color:var(--t2)">234 reviews</div>
+      </div>
+      <div style="flex:1">
+        ${[5,4,3,2,1].map((s,i)=>`
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+          <span style="font-size:10px;color:var(--t2);width:5px;text-align:right">${s}</span>
+          <span style="font-size:10px;color:var(--gold)">★</span>
+          <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:${[82,10,4,2,2][i]}%"></div></div>
+          <span style="font-size:10px;color:var(--t2);width:20px">${[194,23,9,5,3][i]}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <!-- Filter chips -->
+    <div style="padding:9px 16px;border-bottom:1px solid var(--border)">
+      <div class="chips">${['All','With Photos','5 Star','4 Star','Recent','Most Helpful'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}</div>
+    </div>
+    <!-- Photo gallery -->
+    <div style="padding:12px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:700;color:var(--t1)">Customer Photos (47)</div>
+        <button class="btn ghost" style="font-size:12px;height:auto;padding:0">See All</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:14px">
+        ${['🥬','🍅','🧅','🌽','🥦','🥛'].map((e,i)=>`
+        <div style="aspect-ratio:1;background:${['#E8F5E9','#FFEBEE','#FFF3E0','#FFFDE7','#E0F2F1','#F3E5F5'][i]};border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;cursor:pointer">
+          ${e}
+          ${i<2?`<div style="position:absolute;bottom:4px;right:4px;background:var(--green);color:#fff;font-size:7px;font-weight:700;padding:1px 5px;border-radius:100px">✓</div>`:''}
+        </div>`).join('')}
+      </div>
+    </div>
+    <!-- Review cards -->
+    <div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:10px">
+      ${[{n:'Grace Auma',dt:'3 days ago',r:5,txt:'Very fresh and crispy. Kids loved it. Will order again!',helpful:12,photo:true},{n:'Patrick Olara',dt:'1 week ago',r:4,txt:'Good quality as always. Delivery was a bit late but staff were helpful.',helpful:8,photo:false},{n:'Mary Akello',dt:'2 weeks ago',r:5,txt:'Best sukuma in Kampala. Always fresh. E-Katale never disappoints!',helpful:24,photo:true}].map(({n,dt,r,txt,helpful,photo})=>`
+      <div class="review-card">
+        <div style="display:flex;gap:9px;align-items:center;margin-bottom:7px">
+          <div class="review-avatar">${n[0]}</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">✅ Verified Buyer · ${dt}</div></div>
+          <span style="font-size:12px">${'⭐'.repeat(r)}</span>
+        </div>
+        ${photo?`<div style="width:60px;height:50px;background:var(--greenL);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:7px">🥬</div>`:''}
+        <div style="font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:7px">"${txt}"</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button style="border:none;background:var(--cream);color:var(--t2);border-radius:8px;padding:4px 11px;font-size:11px;cursor:pointer;font-family:inherit">👍 Helpful (${helpful})</button>
+          ${photo?badge('📸 Photo Review','green'):''}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--white);padding:12px 16px;border-top:1px solid var(--border)">
+    <button class="btn green" onclick="go('confirm')">📝 Write a Review + Upload Photo</button>
+  </div>
+</div>`;
+
+// ── TOGGLE HELPER ────────────────────────────────────────────────
+const toggle=(on=true)=>`<button class="toggle ${on?'on':'off'}" onclick="this.classList.toggle('on');this.classList.toggle('off')"></button>`;
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(){
+  const [id,name]=ALL[current];
+  document.getElementById('screen-name').textContent=name;
+  document.getElementById('phone-screen').innerHTML=screens[id]?screens[id]():`<div style="padding:40px;text-align:center;color:#999">Screen: ${id}</div>`;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+}
+
+// ── SIDEBAR ───────────────────────────────────────────────────────
+const sb_body=document.getElementById('sidebar-body');
+NAV.forEach(({g,s})=>{
+  const lbl=document.createElement('div');lbl.className='nav-group-label';lbl.textContent=g;sb_body.appendChild(lbl);
+  s.forEach(([id,name])=>{
+    const btn=document.createElement('button');btn.className='nav-btn';btn.dataset.id=id;btn.textContent=name;
+    btn.onclick=()=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+    sb_body.appendChild(btn);
+  });
+});
+
+render();
+</script>
+</body>
+</html>

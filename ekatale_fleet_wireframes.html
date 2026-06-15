@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Katale Fleet & Transport · 17-Screen Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565C0;--blueL:#E3F2FD;--blueM:#2196F3;--blueD:#0D47A1;
+  --green:#2E7D32;--greenL:#E8F5E9;--greenM:#4CAF50;
+  --orange:#FF9800;--orangeL:#FFF3E0;--orangeD:#E65100;
+  --red:#D32F2F;--redL:#FFEBEE;
+  --gold:#F9A825;--goldL:#FFF8E1;
+  --dark:#263238;--dark2:#37474F;--dark3:#455A64;
+  --bg:#F5F7FA;--white:#FFFFFF;
+  --t1:#212121;--t2:#616161;--t3:#BDBDBD;
+  --border:#E0E0E0;
+  --earn:#2E7D32;
+  --sidebar:#0D1B2A;--sidebar2:#1A2D40;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#070E17;height:100vh;display:flex;overflow:hidden;color:var(--t1)}
+button{font-family:inherit;cursor:pointer}
+/* ── SHELL LAYOUT ── */
+#sidebar{width:230px;background:var(--sidebar);border-right:1px solid #1A2D40;display:flex;flex-direction:column;flex-shrink:0;transition:width .22s;overflow:hidden}
+#sidebar.collapsed{width:0}
+#sidebar-header{padding:14px 15px 10px;border-bottom:1px solid #1A2D40;flex-shrink:0}
+#sidebar-header h1{font-size:12px;font-weight:800;color:#fff;letter-spacing:-.2px}
+#sidebar-header p{font-size:8px;color:#2A4060;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+#sidebar-body{flex:1;overflow-y:auto;padding:6px 0;scrollbar-width:none}
+#sidebar-body::-webkit-scrollbar{display:none}
+.nav-group-label{font-size:8px;font-weight:700;color:#1A3050;text-transform:uppercase;letter-spacing:1.5px;padding:9px 14px 3px}
+.nav-btn{width:100%;text-align:left;padding:6px 14px;border:none;background:transparent;color:#3A5878;font-size:10.5px;cursor:pointer;border-left:2px solid transparent;font-weight:400;white-space:nowrap;transition:all .15s;font-family:inherit}
+.nav-btn:hover{color:#7AACDC;background:#1A2D40}
+.nav-btn.active{background:var(--sidebar2);color:#90CAF9;border-left-color:var(--blueM);font-weight:700}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#toolbar{height:44px;background:#0D1B2A;border-bottom:1px solid #1A2D40;display:flex;align-items:center;padding:0 15px;gap:11px;flex-shrink:0}
+#toolbar-toggle{border:none;background:#1A2D40;color:#fff;border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+#toolbar-title{font-size:11px;color:#3A5878;flex:1}
+#toolbar-title span{color:#90CAF9;font-weight:700}
+.tb-btn{border:none;border-radius:7px;padding:4px 11px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit}
+#btn-prev{background:#1A2D40;color:#fff}
+#btn-next{background:var(--blue);color:#fff}
+#canvas{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px;background:radial-gradient(ellipse at center,#101E2E 0%,#060D16 100%)}
+/* ── FRAMES ── */
+/* Tablet frame for FM screens */
+.tablet-shell{width:1024px;min-height:680px;background:#0A0F14;border-radius:20px;padding:8px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 0 1px #1E2D40;position:relative;flex-shrink:0}
+.tablet-screen{width:100%;min-height:664px;border-radius:14px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+/* Mobile frame for Driver screens */
+.phone-shell{width:375px;background:#080C10;border-radius:46px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 0 1px #1E2D40;position:relative;flex-shrink:0}
+.phone-screen{width:100%;height:740px;border-radius:38px;overflow:hidden;background:#F5F7FA;position:relative;display:flex;flex-direction:column}
+.phone-notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#080C10;border-radius:14px;z-index:30;pointer-events:none}
+.phone-btn-r{position:absolute;right:-3px;top:100px;width:3px;height:50px;background:#1A2D40;border-radius:0 3px 3px 0}
+.phone-btn-l{position:absolute;left:-3px;top:90px;width:3px;height:35px;background:#1A2D40;border-radius:3px 0 0 3px}
+/* ── FM TABLET INTERNALS ── */
+.fm-layout{display:flex;height:100%;min-height:664px}
+.fm-sidebar{width:220px;background:var(--dark);display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid #2A3A4A}
+.fm-sidebar-header{padding:14px 16px;border-bottom:1px solid #2A3A4A}
+.fm-sidebar-brand{font-size:11px;font-weight:800;color:#fff;letter-spacing:-.2px}
+.fm-sidebar-sub{font-size:8px;color:#4A6A8A;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.fm-nav-item{display:flex;align-items:center;gap:9px;padding:10px 16px;cursor:pointer;color:#5A8AAA;font-size:11.5px;border-left:2px solid transparent;transition:all .15s}
+.fm-nav-item:hover{background:#2A3A4A;color:#90CAF9}
+.fm-nav-item.on{background:#1E3050;color:#90CAF9;border-left-color:var(--blueM);font-weight:600}
+.fm-nav-icon{font-size:16px;flex-shrink:0;width:20px;text-align:center}
+.fm-content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.fm-topbar{height:46px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+.fm-topbar-title{font-size:16px;font-weight:700;color:var(--t1);flex:1;letter-spacing:-.3px}
+.fm-body{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px}
+.fm-body::-webkit-scrollbar{display:none}
+/* ── SHARED COMPONENTS ── */
+.stat-card{background:var(--white);border-radius:12px;padding:12px 14px;border:1px solid var(--border)}
+.stat-val{font-size:24px;font-weight:900;color:var(--t1);line-height:1;margin-bottom:3px}
+.stat-lbl{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px}
+.stat-sub{font-size:11px;margin-top:4px}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px}
+.badge.green{background:var(--greenL);color:var(--green)}
+.badge.orange{background:var(--orangeL);color:var(--orangeD)}
+.badge.red{background:var(--redL);color:var(--red)}
+.badge.blue{background:var(--blueL);color:var(--blue)}
+.badge.gold{background:var(--goldL);color:#7B5E00}
+.btn{border:none;border-radius:9px;font-family:inherit;cursor:pointer;font-weight:600}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.sm{padding:5px 12px;font-size:11px}
+.btn.md{padding:8px 16px;font-size:13px}
+.btn.lg{padding:10px 20px;font-size:14px}
+.btn.full{width:100%}
+.card{background:var(--white);border-radius:12px;border:1px solid var(--border)}
+.card-hdr{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--t1)}
+.alert-strip{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:11px}
+.alert-strip.red{background:var(--redL);border:1px solid rgba(211,47,47,.2)}
+.alert-strip.orange{background:var(--orangeL);border:1px solid rgba(255,152,0,.2)}
+.alert-strip.blue{background:var(--blueL);border:1px solid rgba(21,101,192,.2)}
+.alert-strip.green{background:var(--greenL);border:1px solid rgba(46,125,50,.2)}
+.lineprog{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:4px 0}
+.lineprog-fill{height:100%;border-radius:3px}
+/* Map mock */
+.map-mock{background:linear-gradient(135deg,#E8F0F8,#D0DCE8);border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.map-road{position:absolute;background:rgba(255,255,255,.6)}
+.map-road.h{height:2px;left:0;right:0}
+.map-road.v{width:2px;top:0;bottom:0}
+.map-pin{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* Driver status dot */
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
+.sdot.green{background:var(--greenM)}
+.sdot.orange{background:var(--orange)}
+.sdot.red{background:var(--red)}
+.sdot.gray{background:var(--t3)}
+/* Table styles */
+.data-table{width:100%;border-collapse:collapse;font-size:11px}
+.data-table th{text-align:left;padding:8px 10px;background:#F8FAFC;color:var(--t2);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+.data-table td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--t1)}
+.data-table tr:hover td{background:#F8FAFC}
+/* Barchart */
+.barchart{display:flex;align-items:flex-end;gap:4px;height:52px}
+.bc-col{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bc-bar{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.bc-bar.blue{background:var(--blueM)}
+.bc-bar.green{background:var(--greenM)}
+.bc-bar.orange{background:var(--orange)}
+.bc-lbl{font-size:7px;color:var(--t3)}
+/* Driver app atoms */
+.dsb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;background:var(--dark)}
+.dsb-t{font-size:12px;font-weight:700;color:#fff}
+.dsb-bat{display:flex;gap:4px;align-items:flex-end}
+.dsb-bar{width:3px;border-radius:1px;background:rgba(255,255,255,.5)}
+.dsb-b{width:20px;height:10px;border:1.5px solid rgba(255,255,255,.5);border-radius:3px;margin-left:3px;position:relative;overflow:hidden}
+.dsb-bf{position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:rgba(255,255,255,.5);border-radius:2px}
+/* Driver nav */
+.driver-bnav{position:absolute;bottom:0;left:0;right:0;height:56px;background:var(--dark);display:flex;align-items:center;z-index:20}
+.driver-bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:transparent;cursor:pointer;padding:4px 0}
+.driver-bnav-icon{font-size:19px;line-height:1}
+.driver-bnav-lbl{font-size:8px;color:rgba(255,255,255,.4)}
+.driver-bnav-btn.on .driver-bnav-lbl{color:var(--blueM);font-weight:700}
+/* OTP display */
+.otp-display{display:flex;gap:7px;justify-content:center}
+.otp-d{width:44px;height:52px;border:2px solid var(--blueM);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--blueM);background:var(--blueL)}
+/* Job card */
+.job-card{background:var(--white);border-radius:12px;padding:12px 13px;border:1px solid var(--border);margin-bottom:9px}
+/* Toggle */
+.toggle{width:44px;height:24px;border-radius:100px;border:none;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--greenM)}.toggle.off{background:var(--t3)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.toggle.on::after{left:23px}.toggle.off::after{left:3px}
+/* Chips */
+.chip{padding:5px 12px;border-radius:100px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t2);font-family:inherit;white-space:nowrap;flex-shrink:0}
+.chip.on{background:var(--blueL);border-color:var(--blue);color:var(--blue);font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+/* Mono text */
+.mono{font-family:'DM Mono',monospace}
+/* Misc */
+.section-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:9px}
+.row{display:flex;align-items:center;gap:8px}
+.faint{color:var(--t2)}
+.tiny{font-size:10px}
+.hide-scroll{overflow-x:auto;scrollbar-width:none}
+.hide-scroll::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<!-- ── SIDEBAR ── -->
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>E-Katale Fleet System</h1>
+    <p>17 Wireframe Screens</p>
+  </div>
+  <div id="sidebar-body"></div>
+</div>
+<!-- ── MAIN ── -->
+<div id="main">
+  <div id="toolbar">
+    <button id="toolbar-toggle" onclick="toggleSidebar()">☰</button>
+    <div id="toolbar-title">Screen → <span id="screen-name">FM-1 Fleet Overview</span></div>
+    <button class="tb-btn" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+    <button class="tb-btn" id="btn-next" onclick="navigate(1)">Next →</button>
+  </div>
+  <div id="canvas"><div id="frame-wrap"></div></div>
+</div>
+
+<script>
+const NAV=[
+  {g:'Fleet Manager Dashboard',s:[
+    ['fm1','FM-1 Fleet Overview'],['fm2','FM-2 AI Dispatch'],['fm3','FM-3 Driver Mgmt'],
+    ['fm4','FM-4 Vehicle Tracking'],['fm5','FM-5 Maintenance'],['fm6','FM-6 Fuel Management'],
+    ['fm7','FM-7 Earnings & Commission'],['fm8','FM-8 Performance Analytics'],
+  ]},
+  {g:'Driver Mobile App',s:[
+    ['dr1','DR-1 Driver Login'],['dr2','DR-2 Job Queue'],['dr3','DR-3 Navigation'],
+    ['dr4','DR-4 Earnings'],['dr5','DR-5 Trip History'],['dr6','DR-6 Vehicle Report'],
+    ['dr7','DR-7 Driver Profile'],['dr8','DR-8 Emergency'],['dr9','DR-9 Notifications'],
+  ]},
+];
+const ALL=NAV.flatMap(g=>g.s);
+let current=0;
+const go=id=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+const navigate=d=>{current=Math.max(0,Math.min(ALL.length-1,current+d));render();};
+const toggleSidebar=()=>document.getElementById('sidebar').classList.toggle('collapsed');
+
+/* ── SHARED ATOMS ── */
+const badge=(t,c)=>`<span class="badge ${c}">${t}</span>`;
+const lineprog=(pct,c='var(--blueM)')=>`<div class="lineprog"><div class="lineprog-fill" style="width:${pct}%;background:${c}"></div></div>`;
+const barchart=(data,mx)=>`<div class="barchart">${data.map(({d,v,c})=>`<div class="bc-col"><div class="bc-bar ${c||'blue'}" style="height:${Math.round(v/mx*100)}%"></div><div class="bc-lbl">${d}</div></div>`).join('')}</div>`;
+const sdot=(c)=>`<span class="sdot ${c}"></span>`;
+
+/* ── FM SIDEBAR ── */
+const fmSidebar=(active)=>`
+<div class="fm-sidebar">
+  <div class="fm-sidebar-header">
+    <div class="fm-sidebar-brand">⚡ Fleet Command</div>
+    <div class="fm-sidebar-sub">E-Katale Logistics</div>
+  </div>
+  ${[['🗺️','Overview','fm1'],['🤖','AI Dispatch','fm2'],['👥','Drivers','fm3'],['📍','Tracking','fm4'],['🔧','Maintenance','fm5'],['⛽','Fuel','fm6'],['💰','Earnings','fm7'],['📊','Analytics','fm8']].map(([ic,lb,id])=>`
+  <div class="fm-nav-item${active===id?' on':''}" onclick="go('${id}')">
+    <span class="fm-nav-icon">${ic}</span><span>${lb}</span>
+  </div>`).join('')}
+  <div style="margin-top:auto;padding:12px 16px;border-top:1px solid #2A3A4A">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div style="width:30px;height:30px;border-radius:50%;background:#1E3050;display:flex;align-items:center;justify-content:center;font-size:15px">👨‍💼</div>
+      <div><div style="font-size:11px;font-weight:700;color:#fff">Moses Opio</div><div style="font-size:9px;color:#4A6A8A">Fleet Manager</div></div>
+    </div>
+  </div>
+</div>`;
+
+const fmTopbar=(title,sub='',extras='')=>`
+<div class="fm-topbar">
+  <div style="flex:1"><div class="fm-topbar-title">${title}</div>${sub?`<div style="font-size:10px;color:var(--t2)">${sub}</div>`:''}</div>
+  ${extras}
+  <div style="display:flex;align-items:center;gap:8px">
+    <div style="font-size:11px;color:var(--t2)">15 Apr 2026 · 10:41 AM</div>
+    <div style="background:var(--redL);border-radius:100px;padding:3px 9px;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--red)">🔴 2 Critical</div>
+    <div style="background:var(--orangeL);border-radius:100px;padding:3px 9px;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--orangeD)">🟡 5 Warn</div>
+  </div>
+</div>`;
+
+/* ── DRIVER ATOMS ── */
+const dsb=()=>`<div class="dsb"><span class="dsb-t">9:41</span><div class="dsb-bat">${[7,10,13].map(h=>`<div class="dsb-bar" style="height:${h}px"></div>`).join('')}<div class="dsb-b"><div class="dsb-bf"></div></div></div></div>`;
+
+const driverBnav=(active)=>{
+  const tabs=[['dr2','📋','Jobs'],['dr3','🗺️','Navigate'],['dr4','💰','Earnings'],['dr5','🕐','History'],['dr7','👤','Profile']];
+  return `<div class="driver-bnav">${tabs.map(([id,ic,lb])=>`<button class="driver-bnav-btn${active===id?' on':''}" onclick="go('${id}')"><span class="driver-bnav-icon" style="opacity:${active===id?1:.4}">${ic}</span><span class="driver-bnav-lbl">${lb}</span></button>`).join('')}</div>`;
+};
+
+/* ═══════════════════════════════════════════════════════
+   FLEET MANAGER SCREENS
+═══════════════════════════════════════════════════════ */
+
+const screens={};
+
+/* FM-1: FLEET OVERVIEW */
+screens.fm1=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm1')}
+  <div class="fm-content">
+    ${fmTopbar('Fleet Overview Dashboard','Morning Shift: 7AM–3PM | Real-time')}
+    <div class="fm-body">
+      <!-- Metric cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px">
+        ${[{l:'Active Vehicles',v:'48 / 126',s:'12 Heavy · 8 Box · 108 Motorcycle',c:'var(--blueM)'},{l:'Deliveries Today',v:'245 Done',s:'32 In Progress · 18 Scheduled',c:'var(--greenM)'},{l:'On-Time Rate',v:'94.2%',s:'↑ 2.1% vs yesterday',c:'var(--greenM)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:20px">${v}</div>
+          <div class="stat-sub faint">${s}</div>
+        </div>`).join('')}
+      </div>
+      <!-- Main content: map + jobs -->
+      <div style="display:flex;gap:11px;flex:1">
+        <!-- Map 65% -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+          <div class="map-mock" style="height:320px">
+            ${[35,55,60,75,80].map(t=>`<div class="map-road h" style="top:${t}%"></div>`).join('')}
+            ${[25,40,55,70,85].map(l=>`<div class="map-road v" style="left:${l}%"></div>`).join('')}
+            ${[{t:20,l:30,c:'#4CAF50',i:'🏍️'},{t:35,l:55,c:'#4CAF50',i:'🏍️'},{t:50,l:25,c:'#2196F3',i:'🏍️'},{t:65,l:70,c:'#FF9800',i:'📦'},{t:25,l:75,c:'#FF9800',i:'🚛'},{t:75,l:40,c:'#D32F2F',i:'🚛'},{t:45,l:85,c:'#4CAF50',i:'🏍️'},{t:30,l:45,c:'#2196F3',i:'📦'}].map(({t,l,c,i})=>`
+            <div class="map-pin" style="top:${t}%;left:${l}%;width:28px;height:28px;background:${c};font-size:13px">${i}</div>`).join('')}
+            <!-- Map legend -->
+            <div style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border-radius:9px;padding:8px 11px;font-size:9px">
+              ${[['🟢','Available'],['🔵','En Route'],['🟠','In Transit'],['🔴','Alert']].map(([ic,lb])=>`<div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">${ic} <span style="color:#444">${lb}</span></div>`).join('')}
+            </div>
+            <!-- Layer toggles -->
+            <div style="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px">
+              ${['Traffic','Weather','Farms','Outlets'].map((l,i)=>`<button style="background:${i===0?'var(--blue)':'rgba(255,255,255,.85)'};color:${i===0?'#fff':'var(--t2)'};border:none;border-radius:7px;padding:4px 9px;font-size:9px;font-weight:600;cursor:pointer">${l}</button>`).join('')}
+            </div>
+            <!-- Fleet summary overlay -->
+            <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:10px;padding:8px 14px;display:flex;gap:16px;font-size:10px">
+              ${[['🟢 Green','Available','72'],['🔵 Blue','Assigned','31'],['🟠 Orange','In Transit','18'],['🔴 Red','Alert','5']].map(([ic,lb,v])=>`<div style="text-align:center"><div>${ic}</div><div style="color:var(--t2)">${lb}</div><div style="font-weight:800;color:var(--t1)">${v}</div></div>`).join('')}
+            </div>
+          </div>
+          <!-- Alerts strip -->
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${[{c:'red',i:'🔴',t:'Vehicle UDN-123K overdue at destination by 45 min',a:'Investigate'},
+               {c:'orange',i:'🟡',t:'Rider #45 below minimum deliveries (2/15)',a:'Contact'},
+               {c:'blue',i:'🤖',t:'AI: Recommend 2 additional riders to Ntinda — high order volume',a:'Dispatch'}].map(({c,i,t,a})=>`
+            <div class="alert-strip ${c}" style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex;gap:8px"><span>${i}</span><span>${t}</span></div>
+              <button class="btn ${c} sm">${a}</button>
+            </div>`).join('')}
+          </div>
+          <!-- Quick actions -->
+          <div style="display:flex;gap:8px">
+            ${[['🚀','Manual Dispatch','blue'],['👥','All Drivers','ghost'],['🔧','Maintenance','ghost'],['📊','Daily Report','ghost']].map(([i,l,c])=>`
+            <button class="btn ${c} md" onclick="go('${c==='blue'?'fm2':l.includes('Driver')?'fm3':l.includes('Maint')?'fm5':'fm8'}')">${i} ${l}</button>`).join('')}
+          </div>
+        </div>
+        <!-- Jobs sidebar 35% -->
+        <div style="width:280px;display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+          <div class="card" style="overflow:hidden;flex:1">
+            <div class="card-hdr">
+              Jobs Queue
+              <div style="display:flex;gap:5px">
+                ${['Pending','Active','Done'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+              </div>
+            </div>
+            <div style="overflow-y:auto;max-height:350px;scrollbar-width:none">
+              ${[{id:'JB-4521',route:'Mukono Farm → Warehouse',type:'🚛 Heavy Truck',urg:'High',mins:15},
+                 {id:'JB-4522',route:'Warehouse → Nakawa Branch',type:'📦 Box Body',urg:'Med',mins:30},
+                 {id:'JB-4523',route:'Bukoto → Customer #2847',type:'🏍️ Motorcycle',urg:'High',mins:5},
+                 {id:'JB-4524',route:'Kampala Central → Ntinda',type:'🏍️ Motorcycle',urg:'High',mins:8},
+                 {id:'JB-4525',route:'Farm Cluster B → Warehouse',type:'🚛 Heavy Truck',urg:'Low',mins:45}].map(({id,route,type,urg,mins})=>`
+              <div style="padding:9px 12px;border-bottom:1px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                  <span class="mono" style="font-size:10px;color:var(--t2)">${id}</span>
+                  ${badge(urg==='High'?'⚡ Urgent':urg==='Med'?'Normal':'Low Priority',urg==='High'?'red':urg==='Med'?'orange':'blue')}
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:2px">${route}</div>
+                <div style="font-size:10px;color:var(--t2);margin-bottom:6px">${type} · ${mins} min window</div>
+                <button class="btn blue sm" onclick="go('fm2')">Assign →</button>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-2: AI DISPATCH */
+screens.fm2=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm2')}
+  <div class="fm-content">
+    ${fmTopbar('AI Dispatch Center','12 AI suggestions pending review','<button class="btn blue sm" style="margin-right:8px">✅ Approve All</button>')}
+    <div class="fm-body" style="display:flex;gap:12px">
+      <!-- Left: dispatch queue 38% -->
+      <div style="width:340px;flex-shrink:0;overflow-y:auto;scrollbar-width:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1)">🤖 AI Assignment Queue <span style="color:var(--blue)">(12)</span></div>
+        </div>
+        ${[{id:'AI-101',type:'🏍️ Last-Mile',from:'Kampala Central',to:'Bukoto (John K.)',driver:'John Mukasa',match:94,reason:'Proximity + Route familiarity'},
+           {id:'AI-102',type:'🚛 Farm Pickup',from:'Mukono Farm Cluster',to:'Central Warehouse',driver:'Peter Ochieng',match:88,reason:'Vehicle capacity + Fuel level'},
+           {id:'AI-103',type:'📦 Store Delivery',from:'Warehouse',to:'Nakawa Branch',driver:'Grace Apio',match:91,reason:'Scheduled delivery + Optimal load'},
+           {id:'AI-104',type:'🏍️ Last-Mile',from:'Nakawa Branch',to:'Ntinda (Sarah M.)',driver:'David Ssebiri',match:85,reason:'Zone familiarity + Low wait time'}].map(({id,type,from,to,driver,match,reason})=>`
+        <div class="card" style="margin-bottom:9px;padding:11px 12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+            <span class="mono" style="font-size:10px;color:var(--t2)">${id}</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <div style="font-size:10px;font-weight:700;color:var(--green)">Match: ${match}%</div>
+              <div style="width:50px;height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;width:${match}%;background:var(--greenM)"></div></div>
+            </div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:2px">${type}</div>
+          <div style="font-size:11px;color:var(--t2);margin-bottom:1px">📍 ${from}</div>
+          <div style="font-size:11px;color:var(--t2);margin-bottom:6px">🏁 ${to}</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;background:var(--bg);border-radius:8px;padding:6px 8px">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--blueL);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">🧑</div>
+            <div><div style="font-size:11px;font-weight:600;color:var(--t1)">${driver}</div><div style="font-size:9px;color:var(--t2)">💡 ${reason}</div></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn green sm" style="flex:1">✅ Approve</button>
+            <button class="btn ghost sm" style="flex:1" onclick="go('fm3')">✏️ Edit</button>
+            <button class="btn red sm">❌</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      <!-- Center: map + manual override -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+        <div class="map-mock" style="height:260px">
+          ${[30,50,70].map(t=>`<div class="map-road h" style="top:${t}%"></div>`).join('')}
+          ${[25,50,75].map(l=>`<div class="map-road v" style="left:${l}%"></div>`).join('')}
+          <!-- Route lines -->
+          <svg style="position:absolute;top:0;left:0;width:100%;height:100%" viewBox="0 0 600 260">
+            <path d="M80 180 Q180 100 300 80" stroke="#2196F3" stroke-width="2.5" fill="none" stroke-dasharray="6,4" opacity=".8"/>
+            <path d="M300 80 Q420 60 520 40" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-dasharray="6,4" opacity=".8"/>
+            <path d="M180 200 Q260 160 340 140" stroke="#FF9800" stroke-width="2.5" fill="none" stroke-dasharray="6,4" opacity=".8"/>
+          </svg>
+          ${[{t:65,l:12,c:'#4CAF50',i:'🌾',lbl:'Farm Cluster'},{t:27,l:47,c:'#2196F3',i:'🏭',lbl:'Warehouse'},{t:13,l:83,c:'#FF9800',i:'🏪',lbl:'Nakawa'},{t:72,l:60,c:'#9C27B0',i:'🏠',lbl:'Customer'}].map(({t,l,c,i,lbl})=>`
+          <div style="position:absolute;top:${t}%;left:${l}%">
+            <div class="map-pin" style="width:30px;height:30px;background:${c};font-size:14px">${i}</div>
+            <div style="font-size:8px;color:#333;font-weight:600;white-space:nowrap;margin-top:2px">${lbl}</div>
+          </div>`).join('')}
+          <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border-radius:9px;padding:7px 10px;font-size:9px">
+            <div style="font-weight:700;margin-bottom:4px;color:var(--t1)">Route Legend</div>
+            ${[['─ ─','Blue','Farm Pickup'],['─ ─','Green','Store Delivery'],['─ ─','Orange','Last-Mile']].map(([s,c,l])=>`<div style="color:${c==='Blue'?'#2196F3':c==='Green'?'#4CAF50':'#FF9800'};margin-bottom:2px">${s} ${l}</div>`).join('')}
+          </div>
+        </div>
+        <!-- Manual Override -->
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Manual Override</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+            ${['Job Type','Select Vehicle','Assign Driver'].map((l,i)=>`
+            <div>
+              <div style="font-size:10px;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">${l}</div>
+              <div style="height:36px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:12px;color:var(--t3);justify-content:space-between">Select ${l.split(' ').pop()} <span>▾</span></div>
+            </div>`).join('')}
+          </div>
+          <div style="margin-bottom:10px">
+            <div style="font-size:10px;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Override Reason</div>
+            <div style="display:flex;gap:6px flex-wrap:wrap">
+              ${['Driver Requested','Urgent Override','AI Mismatch','Other'].map((r,i)=>`<button class="chip${i===0?' on':''}">${r}</button>`).join('')}
+            </div>
+          </div>
+          <button class="btn blue md full">Create Manual Assignment</button>
+        </div>
+        <!-- Dispatch history -->
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Dispatch History (Today)</div>
+          <table class="data-table">
+            <thead><tr><th>Assignment</th><th>Driver</th><th>Route</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              ${[['AI-098','John Mukasa','Warehouse → Bukoto','AI Auto','✅ Completed'],['AI-099','Grace Apio','Farm → Warehouse','AI + Approved','✅ Completed'],['MAN-12','Peter Ochieng','Ntinda Delivery','Manual','🟠 In Progress']].map(([id,dr,rt,mt,st])=>`
+              <tr><td class="mono" style="font-size:10px;color:var(--t2)">${id}</td><td>${dr}</td><td style="font-size:11px">${rt}</td><td>${badge(mt,mt.includes('AI')?'blue':'orange')}</td><td>${st}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-3: DRIVER MANAGEMENT */
+screens.fm3=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm3')}
+  <div class="fm-content">
+    ${fmTopbar('Driver Management','126 registered drivers & riders','<button class="btn blue sm">+ Add New Driver</button>')}
+    <div class="fm-body">
+      <div style="display:flex;gap:10px;margin-bottom:12px">
+        <div style="flex:1;height:38px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3)">🔍 Search by name, ID, vehicle...</div>
+        <div class="chips">
+          ${['All (126)','Active (48)','On Break (12)','Offline (64)','Suspended (2)'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+        </div>
+      </div>
+      <!-- Driver table -->
+      <div class="card" style="overflow:hidden;margin-bottom:12px">
+        <table class="data-table">
+          <thead><tr><th>Driver</th><th>ID</th><th>Type</th><th>Vehicle</th><th>Status</th><th>Rating</th><th>Today</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[{ph:'🧑',n:'John Mukasa',id:'DRV-045',t:'🏍️',v:'UDN 123K',st:'online',r:'4.9',d:'18 trips · 45K'},
+               {ph:'👩',n:'Grace Apio',id:'DRV-023',t:'🏍️',v:'UDN 456T',st:'online',r:'4.8',d:'15 trips · 38K'},
+               {ph:'🧑‍🦱',n:'Peter Ochieng',id:'DRV-012',t:'🚛',v:'UAJ 789X',st:'break',r:'4.7',d:'3 runs · 65K'},
+               {ph:'👨‍🦲',n:'David Ssebiri',id:'DRV-078',t:'🏍️',v:'UDN 234M',st:'online',r:'4.6',d:'12 trips · 29K'},
+               {ph:'👩‍🦱',n:'Mary Atim',id:'DRV-091',t:'📦',v:'UAK 567G',st:'offline',r:'4.9',d:'—'},
+               {ph:'🧔',n:'James Okello',id:'DRV-034',t:'🏍️',v:'UDN 890P',st:'offline',r:'3.2',d:'—'},
+            ].map(({ph,n,id,t,v,st,r,d})=>`
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:50%;background:var(--blueL);display:flex;align-items:center;justify-content:center;font-size:14px">${ph}</div><span style="font-weight:600">${n}</span></div></td>
+              <td class="mono" style="font-size:10px;color:var(--t2)">${id}</td>
+              <td>${t}</td>
+              <td class="mono" style="font-size:11px">${v}</td>
+              <td>${sdot(st==='online'?'green':st==='break'?'orange':'gray')} ${st}</td>
+              <td>⭐ ${r}</td>
+              <td style="font-size:11px">${d}</td>
+              <td><button class="btn ghost sm" onclick="go('fm4')">View</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <!-- Driver Detail Panel -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Driver Profile: John Mukasa</div>
+          <div style="display:flex;gap:11px;align-items:center;margin-bottom:12px">
+            <div style="width:50px;height:50px;border-radius:50%;background:var(--blueL);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🧑</div>
+            <div><div style="font-weight:700;color:var(--t1)">John Mukasa</div><div style="font-size:11px;color:var(--t2)">DRV-045 · 🏍️ Motorcycle</div><div style="font-size:11px;color:var(--green)">⭐ 4.9</div></div>
+          </div>
+          ${[['Phone','+256 772 XXX XXX'],['License','DL-UG-2021-00045'],['License Expiry','22 Nov 2026'],['Experience','4 years']].map(([l,v])=>`
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <span style="font-size:11px;font-weight:600;color:var(--t1)">${v}</span>
+          </div>`).join('')}
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <button class="btn blue sm" style="flex:1">💬 Message</button>
+            <button class="btn ghost sm" style="flex:1">Edit</button>
+          </div>
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Performance (This Month)</div>
+          ${[['Total Deliveries','485',''],['On-Time Rate','94.2%','var(--greenM)'],['Avg Delivery Time','38 min',''],['Customer Rating','4.9 / 5','var(--gold)'],['Cancellations','2','var(--red)'],['Total Distance','4,200 km','']].map(([l,v,c])=>`
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <span style="font-size:12px;font-weight:700;color:${c||'var(--t1)'};">${v}</span>
+          </div>`).join('')}
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Earnings Summary</div>
+          ${[['Base Earnings','UGX 385,000'],['Tips','UGX 45,000'],['Bonuses','UGX 25,000'],['Total Payout','UGX 455,000'],['Payout Status','Paid (14 Apr)']].map(([l,v],i)=>`
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <span style="font-size:12px;font-weight:${i===3?900:600};color:${i===3?'var(--earn)':i===4?'var(--green)':'var(--t1)'};">${v}</span>
+          </div>`).join('')}
+          <div style="margin-top:10px;background:var(--orangeL);border-radius:8px;padding:8px;font-size:11px;color:var(--orangeD)">
+            ⚠️ Shift coverage gap: Saturday 12–3PM — 3 riders short in Bukoto
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-4: VEHICLE TRACKING */
+screens.fm4=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm4')}
+  <div class="fm-content">
+    ${fmTopbar('Live Vehicle Tracking','Real-time GPS · All zones active')}
+    <div class="fm-body" style="display:flex;gap:12px">
+      <!-- Map 65% -->
+      <div style="flex:1">
+        <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">
+          <div style="flex:1;height:38px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3)">🔍 Vehicle plate or driver name...</div>
+          <button class="btn blue sm">Search</button>
+          <button class="btn ghost sm">All Vehicles</button>
+        </div>
+        <div class="map-mock" style="height:420px">
+          ${[20,38,56,74].map(t=>`<div class="map-road h" style="top:${t}%"></div>`).join('')}
+          ${[20,40,60,80].map(l=>`<div class="map-road v" style="left:${l}%"></div>`).join('')}
+          <!-- Geofence zones -->
+          <div style="position:absolute;top:10%;left:15%;width:25%;height:30%;border:2px dashed #4CAF50;border-radius:12px;opacity:.5">
+            <div style="font-size:8px;color:#4CAF50;padding:3px 6px;font-weight:700">Warehouse Zone</div>
+          </div>
+          <div style="position:absolute;top:50%;left:55%;width:30%;height:28%;border:2px dashed #2196F3;border-radius:12px;opacity:.5">
+            <div style="font-size:8px;color:#2196F3;padding:3px 6px;font-weight:700">Kampala Central</div>
+          </div>
+          <!-- Route: planned (blue) vs actual (orange) -->
+          <svg style="position:absolute;top:0;left:0;width:100%;height:100%" viewBox="0 0 600 420">
+            <path d="M200 300 Q280 200 380 120" stroke="#2196F3" stroke-width="3" fill="none" opacity=".8"/>
+            <path d="M200 300 Q290 220 375 110" stroke="#FF9800" stroke-width="2.5" fill="none" stroke-dasharray="5,4" opacity=".7"/>
+            <circle cx="375" cy="108" r="6" fill="#FF9800"/>
+          </svg>
+          ${[{t:68,l:30,c:'#4CAF50',i:'🏍️'},{t:20,l:60,c:'#2196F3',i:'🏍️'},{t:40,l:50,c:'#FF9800',i:'🏍️',sel:true},{t:55,l:75,c:'#D32F2F',i:'🚛'},{t:28,l:82,c:'#4CAF50',i:'📦'}].map(({t,l,c,i,sel})=>`
+          <div class="map-pin" style="top:${t}%;left:${l}%;width:${sel?34:26}px;height:${sel?34:26}px;background:${c};font-size:${sel?15:12}px;${sel?'box-shadow:0 0 0 4px rgba(255,152,0,.3)':''}">${i}</div>`).join('')}
+          <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:7px 10px;font-size:9px">
+            <div>── Blue: Planned route</div><div style="color:var(--orange)">── Orange: Actual path</div><div style="margin-top:3px;color:var(--t2)">● Deviation point</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: vehicle detail 32% -->
+      <div style="width:290px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:500px;scrollbar-width:none">
+        <!-- Selected vehicle -->
+        <div class="card" style="padding:13px 14px;border-top:3px solid var(--orange)">
+          <div style="font-size:10px;font-weight:700;color:var(--orange);margin-bottom:8px">SELECTED VEHICLE</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+            <div style="font-size:22px">🏍️</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--t1)">UDN 123K</div>
+              <div style="font-size:10px;color:var(--t2)">Yamaha Delivery Motorcycle</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;background:var(--bg);border-radius:9px;padding:8px">
+            <div style="font-size:20px">🧑</div>
+            <div><div style="font-size:11px;font-weight:700;color:var(--t1)">John Mukasa</div><div style="font-size:9px;color:var(--t2)">⭐ 4.9 · DRV-045</div></div>
+            <div style="margin-left:auto;display:flex;gap:5px">
+              <button class="btn blue sm" style="font-size:10px">📞</button>
+              <button class="btn ghost sm" style="font-size:10px">💬</button>
+            </div>
+          </div>
+          ${[['Trip ID','TRP-2024-00892'],['Order(s)','#OL-5678, #OL-5679'],['Type','🏍️ Last-Mile Delivery'],['Pickup','E-Katale Kampala Central ✓'],['Destination','Plot 23, Kira Rd, Bukoto'],['ETA','8 minutes (on time)'],['Speed','45 km/h (within limit)'],['OTP','4582']].map(([l,v])=>`
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:10px;color:var(--t2)">${l}</span>
+            <span style="font-size:10px;font-weight:600;color:${l==='OTP'?'var(--blue)':l==='ETA'?'var(--green)':'var(--t1)'};" class="${l==='OTP'||l==='Trip ID'?'mono':''}">${v}</span>
+          </div>`).join('')}
+          <div style="margin-top:8px" class="alert-strip orange">⚠️ Vehicle deviated 3 min ago — minor, within tolerance</div>
+        </div>
+        <!-- Trip history today -->
+        <div class="card" style="overflow:hidden">
+          <div class="card-hdr">Today's Trips (UDN 123K)</div>
+          ${[['TRP-881','Warehouse → Bukoto','✅ Done','UGX 3,500'],['TRP-882','Kampala C. → Ntinda','✅ Done','UGX 2,800'],['TRP-892','K. Central → Bukoto','🟠 Active','—']].map(([id,rt,st,earn])=>`
+          <div style="padding:8px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div><div class="mono" style="font-size:9px;color:var(--t2)">${id}</div><div style="font-size:11px">${rt}</div></div>
+            <div style="text-align:right"><div style="font-size:10px">${st}</div><div style="font-size:10px;color:var(--earn);font-weight:700">${earn}</div></div>
+          </div>`).join('')}
+        </div>
+        <!-- Geofence config -->
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title" style="font-size:11px">Alert Configuration</div>
+          ${[['Alert on zone exit','on'],['Idle > 30 minutes','on'],['Speed limit breach','off']].map(([l,st])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t1)">${l}</span>
+            <button class="toggle ${st}"></button>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-5: MAINTENANCE */
+screens.fm5=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm5')}
+  <div class="fm-content">
+    ${fmTopbar('Fleet Maintenance','Fleet Health: 92% · 11/12 vehicles operational','<button class="btn blue sm">+ Schedule Service</button>')}
+    <div class="fm-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px">
+        ${[{l:'Fleet Health',v:'92%',s:'11/12 operational',c:'var(--greenM)'},{l:'Overdue',v:'1',s:'Vehicle needs service now',c:'var(--red)'},{l:'Due This Week',v:'3',s:'Schedule recommended',c:'var(--orange)'},{l:'All Good',v:'8',s:'No action needed',c:'var(--greenM)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:22px;color:${c}">${v}</div>
+          <div class="stat-sub faint">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1">
+          <div class="card" style="overflow:hidden;margin-bottom:12px">
+            <div class="card-hdr">Vehicle Maintenance Status</div>
+            <table class="data-table">
+              <thead><tr><th>Vehicle</th><th>Type</th><th>Driver</th><th>Mileage</th><th>Last Service</th><th>Next Due</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${[{v:'UAJ 789X',t:'🚛',d:'Peter Ochieng',km:'45,200',ls:'38,000km / 12 Mar',nd:'50,000 km',st:'green'},
+                   {v:'UDN 123K',t:'🏍️',d:'John Mukasa',km:'24,500',ls:'22,000km / 28 Feb',nd:'26,000 km',st:'orange'},
+                   {v:'UAK 567G',t:'📦',d:'Mary Atim',km:'31,800',ls:'28,500km / 5 Jan',nd:'30,500 km',st:'red'},
+                   {v:'UDN 456T',t:'🏍️',d:'Grace Apio',km:'18,200',ls:'15,000km / 20 Mar',nd:'20,000 km',st:'green'},
+                   {v:'UAJ 321P',t:'🚛',d:'Samuel Okot',km:'62,100',ls:'60,000km / 1 Apr',nd:'65,000 km',st:'green'}].map(({v,t,d,km,ls,nd,st})=>`
+                <tr>
+                  <td class="mono" style="font-weight:700">${v}</td>
+                  <td>${t}</td>
+                  <td>${d}</td>
+                  <td class="mono">${km} km</td>
+                  <td style="font-size:10px;color:var(--t2)">${ls}</td>
+                  <td style="font-size:11px;font-weight:600">${nd}</td>
+                  <td>${badge(st==='green'?'✓ Good':st==='orange'?'⚠ Soon':'🔴 Overdue',st==='green'?'green':st==='orange'?'orange':'red')}</td>
+                  <td><button class="btn ${st==='red'?'red':'blue'} sm">${st==='red'?'Book Now':'Schedule'}</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <!-- Incident report -->
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Open Incidents</div>
+            ${[{id:'INC-045',v:'UDN 789A',d:'Rider #67',t:'Flat tire',s:'In Repair',st:'orange'},{id:'INC-046',v:'UAK 567G',d:'Mary Atim',t:'Overdue service',s:'Scheduled',st:'red'}].map(({id,v,d,t,s,st})=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+              <div>
+                <div class="mono" style="font-size:9px;color:var(--t2)">${id} · ${v}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--t1)">${t} — ${d}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center">${badge(s,st)}<button class="btn ghost sm">View</button></div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Calendar + add record -->
+        <div style="width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Maintenance Calendar</div>
+            <!-- Simple cal mock -->
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:9px;text-align:center;margin-bottom:8px">
+              ${['M','T','W','T','F','S','S'].map(d=>`<div style="color:var(--t2);padding:3px">${d}</div>`).join('')}
+              ${Array.from({length:30},(_,i)=>{
+                const d=i+1;
+                const hi=[8,14,22].includes(d);
+                return `<div style="padding:4px;border-radius:5px;background:${hi?'var(--blueL)':'transparent'};color:${hi?'var(--blue)':d===15?'var(--white)':'var(--t1)'};${d===15?'background:var(--blue);':''}font-weight:${hi||d===15?700:400}">${d}</div>`;
+              }).join('')}
+            </div>
+            <div style="font-size:10px;color:var(--orangeD);background:var(--orangeL);border-radius:8px;padding:7px 9px">⚠️ 3 vehicles scheduled Apr 22 — capacity check needed</div>
+          </div>
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Log Service Record</div>
+            ${['Vehicle','Service Type','Mileage at Service','Cost (UGX)','Service Provider'].map(l=>`
+            <div style="margin-bottom:7px">
+              <div style="font-size:9px;color:var(--t2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px">${l}</div>
+              <div style="height:32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0 9px;display:flex;align-items:center;font-size:11px;color:var(--t3)">Enter ${l.toLowerCase()}...</div>
+            </div>`).join('')}
+            <button class="btn blue md full">Add Service Record</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-6: FUEL MANAGEMENT */
+screens.fm6=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm6')}
+  <div class="fm-content">
+    ${fmTopbar('Fuel Management','This Month · April 2026')}
+    <div class="fm-body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px">
+        ${[{l:'Total Fuel Cost',v:'UGX 4.5M',s:'This month · All vehicles',c:'var(--blue)'},{l:'Avg Efficiency',v:'8.2 km/L',s:'↑ 3% improvement vs last month',c:'var(--greenM)'},{l:'Anomalies Detected',v:'2',s:'Review flagged vehicles',c:'var(--orange)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:20px;color:${c}">${v}</div>
+          <div class="stat-sub faint">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:12px">
+        <!-- Fuel table -->
+        <div style="flex:1">
+          <div class="alert-strip orange" style="margin-bottom:11px">🤖 AI: Unusual fuel consumption on Truck UAJ-789X this week (+34% above baseline). Possible maintenance issue or anomaly — <button class="btn orange sm" style="margin-left:6px">Investigate</button></div>
+          <div class="card" style="overflow:hidden;margin-bottom:12px">
+            <div class="card-hdr">Per-Vehicle Fuel Tracking (This Month)</div>
+            <table class="data-table">
+              <thead><tr><th>Vehicle</th><th>Type</th><th>Fuel Type</th><th>Consumed (L)</th><th>Distance (km)</th><th>Efficiency</th><th>Cost (UGX)</th><th>Cost/km</th><th>Trend</th></tr></thead>
+              <tbody>
+                ${[{v:'UAJ 789X',t:'🚛',f:'Diesel',ltr:'320',km:'2,800',eff:'8.75',cost:'1,280,000',cpk:'457',tr:'↑',flag:true},
+                   {v:'UAJ 321P',t:'🚛',f:'Diesel',ltr:'295',km:'2,640',eff:'8.95',cost:'1,180,000',cpk:'447',tr:'↑'},
+                   {v:'UAK 567G',t:'📦',f:'Petrol',ltr:'180',km:'1,440',eff:'8.00',cost:'720,000',cpk:'500',tr:'↓'},
+                   {v:'UDN 123K',t:'🏍️',f:'Petrol',ltr:'28',km:'840',eff:'30.0',cost:'112,000',cpk:'133',tr:'↑'},
+                ].map(({v,t,f,ltr,km,eff,cost,cpk,tr,flag})=>`
+                <tr style="background:${flag?'rgba(255,152,0,.08)':''}">
+                  <td class="mono" style="font-weight:700">${v} ${flag?'⚠️':''}</td>
+                  <td>${t}</td>
+                  <td>${f}</td>
+                  <td class="mono">${ltr}</td>
+                  <td class="mono">${km}</td>
+                  <td class="mono" style="font-weight:700">${eff} km/L</td>
+                  <td class="mono">${cost}</td>
+                  <td class="mono">${cpk}</td>
+                  <td style="color:${tr==='↑'?'var(--greenM)':'var(--red)'};font-weight:700">${tr}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <!-- Efficiency chart -->
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Fuel Efficiency Trend (8 weeks)</div>
+            ${barchart([{d:'W1',v:7.8,c:'blue'},{d:'W2',v:8.0,c:'blue'},{d:'W3',v:7.6,c:'orange'},{d:'W4',v:8.1,c:'blue'},{d:'W5',v:8.2,c:'green'},{d:'W6',v:8.4,c:'green'},{d:'W7',v:8.1,c:'green'},{d:'W8',v:8.2,c:'green'}],8.8)}
+            <div style="font-size:9px;color:var(--t2);margin-top:5px;text-align:center">Fleet avg target: 8.5 km/L</div>
+          </div>
+        </div>
+        <!-- Log fuel form -->
+        <div style="width:250px;flex-shrink:0">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Log Fuel Purchase</div>
+            ${[['Vehicle','Select vehicle'],['Odometer (km)','Current reading'],['Liters Purchased','e.g. 45'],['Total Cost (UGX)','e.g. 180,000'],['Fuel Station','Station name/location']].map(([l,ph])=>`
+            <div style="margin-bottom:8px">
+              <div style="font-size:9px;color:var(--t2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px">${l}</div>
+              <div style="height:34px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:11px;color:var(--t3)">${ph}</div>
+            </div>`).join('')}
+            <div style="height:34px;background:var(--orangeL);border:1.5px dashed var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--orangeD);cursor:pointer;margin-bottom:10px">📸 Upload Receipt Photo</div>
+            <button class="btn blue md full">Log Fuel Entry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-7: EARNINGS */
+screens.fm7=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm7')}
+  <div class="fm-content">
+    ${fmTopbar('Fleet Earnings & Commission','April 2026','<button class="btn green sm">💳 Process All Payouts</button>')}
+    <div class="fm-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px">
+        ${[{l:'Total Fleet Revenue',v:'UGX 28.5M',s:'This month',c:'var(--blueM)'},{l:'Platform Commission (10%)',v:'UGX 2.85M',s:'Held',c:'var(--blue)'},{l:'Net Driver Earnings',v:'UGX 25.65M',s:'To be paid out',c:'var(--earn)'},{l:'Pending Payouts',v:'126',s:'Drivers waiting payment',c:'var(--orange)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:16px;color:${c}">${v}</div>
+          <div class="stat-sub faint">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1">
+          <!-- Revenue breakdown -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
+            ${[{t:'🚛 Heavy Trucks (4)',v:'UGX 12M',pct:'42%'},{t:'📦 Box Body (2)',v:'UGX 4.5M',pct:'16%'},{t:'🏍️ Motorcycles (120)',v:'UGX 12M',pct:'42%'}].map(({t,v,pct})=>`
+            <div class="card" style="padding:11px 13px;text-align:center">
+              <div style="font-size:14px;margin-bottom:3px">${t}</div>
+              <div style="font-size:16px;font-weight:900;color:var(--earn)">${v}</div>
+              <div style="font-size:10px;color:var(--t2)">${pct} of fleet revenue</div>
+            </div>`).join('')}
+          </div>
+          <!-- Driver earnings table -->
+          <div class="card" style="overflow:hidden;margin-bottom:12px">
+            <div class="card-hdr">Driver Earnings Table (This Month) <button class="btn green sm">Process Selected</button></div>
+            <table class="data-table">
+              <thead><tr><th>Driver</th><th>Type</th><th>Trips</th><th>Base Pay</th><th>Tips</th><th>Bonus</th><th>Total</th><th>Status</th><th>Payout</th></tr></thead>
+              <tbody>
+                ${[{n:'John Mukasa',t:'🏍️',trips:485,base:'385,000',tips:'45,000',bonus:'25,000',tot:'455,000',st:'Paid'},
+                   {n:'Grace Apio',t:'🏍️',trips:412,base:'326,000',tips:'38,000',bonus:'15,000',tot:'379,000',st:'Paid'},
+                   {n:'Peter Ochieng',t:'🚛',trips:48,base:'960,000',tips:'0',bonus:'50,000',tot:'1,010,000',st:'Pending'},
+                   {n:'David Ssebiri',t:'🏍️',trips:398,base:'315,000',tips:'29,000',bonus:'10,000',tot:'354,000',st:'Pending'},
+                   {n:'Mary Atim',t:'📦',trips:62,base:'620,000',tips:'0',bonus:'30,000',tot:'650,000',st:'Pending'}].map(({n,t,trips,base,tips,bonus,tot,st})=>`
+                <tr>
+                  <td style="font-weight:600">${n}</td>
+                  <td>${t}</td>
+                  <td class="mono">${trips}</td>
+                  <td class="mono">UGX ${base}</td>
+                  <td class="mono" style="color:var(--gold)">UGX ${tips}</td>
+                  <td class="mono" style="color:var(--greenM)">UGX ${bonus}</td>
+                  <td class="mono" style="font-weight:800;color:var(--earn)">UGX ${tot}</td>
+                  <td>${badge(st,st==='Paid'?'green':'orange')}</td>
+                  <td>${st==='Pending'?`<button class="btn green sm">Pay</button>`:'✓'}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Zone analysis -->
+        <div style="width:250px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Revenue by Zone</div>
+            ${[{z:'Kampala Central',pct:35,v:'9.9M'},{z:'Bukoto / Ntinda',pct:22,v:'6.3M'},{z:'Wakiso',pct:18,v:'5.1M'},{z:'Kololo / Kamwokya',pct:15,v:'4.3M'},{z:'Other',pct:10,v:'2.9M'}].map(({z,pct,v})=>`
+            <div style="margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                <span style="font-size:11px;color:var(--t1)">${z}</span>
+                <span style="font-size:11px;font-weight:700;color:var(--blue)">${pct}% · UGX ${v}</span>
+              </div>
+              ${lineprog(pct,'var(--blueM)')}
+            </div>`).join('')}
+          </div>
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Commission Breakdown</div>
+            ${[['Last-Mile (per trip)','UGX 350'],['Box Body (per trip)','UGX 2,500'],['Heavy Truck (per run)','UGX 8,000'],['Monthly Platform Rate','10% of revenue']].map(([l,v])=>`
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:10px;color:var(--t2)">${l}</span>
+              <span style="font-size:11px;font-weight:600;color:var(--t1)">${v}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* FM-8: PERFORMANCE ANALYTICS */
+screens.fm8=()=>`
+<div class="fm-layout">
+  ${fmSidebar('fm8')}
+  <div class="fm-content">
+    ${fmTopbar('Performance Analytics','April 2026 · 30-day view','<button class="btn ghost sm">📥 Download</button><button class="btn blue sm" style="margin-left:6px">📧 Schedule</button>')}
+    <div class="fm-body">
+      <!-- KPI cards -->
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:13px">
+        ${[{l:'On-Time Rate',v:'94.2%',s:'↑ 2.1%',c:'var(--greenM)'},{l:'Avg Delivery',v:'42 min',s:'Last-mile',c:'var(--blueM)'},{l:'Utilization',v:'78%',s:'Vehicle rate',c:'var(--orange)'},{l:'Cost/Delivery',v:'3,200',s:'UGX',c:'var(--blue)'},{l:'Deliveries/Rider',v:'18',s:'Per day avg',c:'var(--green)'},{l:'CSAT',v:'4.7/5',s:'Customer rating',c:'var(--gold)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl" style="font-size:8px">${l}</div>
+          <div class="stat-val" style="font-size:18px;color:${c}">${v}</div>
+          <div class="stat-sub faint">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Delivery Volume by Hour</div>
+          ${barchart([{d:'6A',v:8},{d:'7A',v:22},{d:'8A',v:38},{d:'9A',v:45},{d:'10A',v:42},{d:'11A',v:38},{d:'12P',v:55},{d:'1P',v:60},{d:'2P',v:52},{d:'3P',v:48},{d:'4P',v:56},{d:'5P',v:72},{d:'6P',v:65},{d:'7P',v:42},{d:'8P',v:28}],72)}
+          <div style="font-size:9px;color:var(--orange);text-align:center;margin-top:4px">Peak: 5–6PM Evening rush</div>
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">On-Time Rate Trend (30-day)</div>
+          ${barchart([{d:'W1',v:91,c:'orange'},{d:'W2',v:92,c:'blue'},{d:'W3',v:93,c:'green'},{d:'W4',v:94,c:'green'}],100)}
+          <div style="font-size:9px;color:var(--greenM);text-align:center;margin-top:4px">↑ Improving trend</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <!-- Top performers + bottlenecks -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Top Performing Drivers</div>
+            ${[{n:'John Mukasa',d:'485 trips',r:'4.9',ot:'96%',earn:'UGX 455K'},{n:'Grace Apio',d:'412 trips',r:'4.8',ot:'94%',earn:'UGX 379K'},{n:'Mary Atim',d:'62 runs',r:'4.9',ot:'98%',earn:'UGX 650K'}].map(({n,d,r,ot,earn},i)=>`
+            <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
+              <div style="width:22px;height:22px;border-radius:50%;background:${['var(--gold)','#C0C0C0','#CD7F32'][i]};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0">${i+1}</div>
+              <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${d} · ${ot} on-time</div></div>
+              <div style="text-align:right"><div style="font-size:11px;font-weight:700;color:var(--earn)">${earn}</div><div style="font-size:10px;color:var(--gold)">⭐ ${r}</div></div>
+            </div>`).join('')}
+          </div>
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Bottleneck Analysis</div>
+            ${[['Warehouse pickup wait','12 min avg','Target: < 5 min','red'],['Farm loading time','28 min avg','Target: < 20 min','orange'],['Customer handoff OTP','45 sec avg','Target: < 30 sec','green']].map(([l,v,t,c])=>`
+            <div style="margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:var(--t1)">${l}</span>${badge(v,c)}</div>
+              <div style="font-size:9px;color:var(--t2)">${t}</div>
+              ${lineprog(c==='red'?85:c==='orange'?60:40,`var(--${c})`)}
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- AI insights -->
+        <div style="width:280px;flex-shrink:0">
+          <div class="card" style="padding:13px 14px;border-top:3px solid var(--blueM)">
+            <div style="font-size:12px;font-weight:700;color:var(--blueM);margin-bottom:10px">🤖 AI Fleet Insights</div>
+            ${[{i:'💡',t:'Evening shift gap',d:'Adding 5 riders 5–8PM could reduce delivery times by 15%',a:'Apply'},
+               {i:'⚠️',t:'Rider performance alert',d:'Rider #45 declining — 2.8 rating last week. Recommend check-in.',a:'Contact'},
+               {i:'📈',t:'Zone growth alert',d:'Bukoto order volume +22% MoM. Pre-position 3 extra riders.',a:'Dispatch'},
+               {i:'⛽',t:'Fuel anomaly',d:'Truck UAJ-789X 34% above baseline. Maintenance check advised.',a:'Schedule'},
+               {i:'🏆',t:'Top route',d:'Kampala Central → Bukoto fastest (avg 38 min). Use as benchmark.',a:''}].map(({i,t,d,a})=>`
+            <div style="display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);align-items:flex-start">
+              <span style="font-size:16px;flex-shrink:0">${i}</span>
+              <div style="flex:1"><div style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:2px">${t}</div><div style="font-size:10px;color:var(--t2);line-height:1.4">${d}</div></div>
+              ${a?`<button class="btn blue sm" style="font-size:9px;flex-shrink:0">${a}</button>`:''}
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════════════════════════
+   DRIVER APP SCREENS (Mobile)
+═══════════════════════════════════════════════════════ */
+
+/* DR-1: LOGIN */
+screens.dr1=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:var(--dark)">
+  ${dsb()}
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="background:linear-gradient(160deg,var(--blueD),var(--dark));padding:24px 20px 28px;text-align:center;flex-shrink:0">
+      <div style="font-size:40px;margin-bottom:8px">⚡</div>
+      <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:2px">E-Katale Fleet</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.5)">Driver Portal · Secure Login</div>
+    </div>
+    <div style="background:#F5F7FA;border-radius:24px 24px 0 0;flex:1;padding:20px 20px 16px;overflow-y:auto;scrollbar-width:none">
+      <div style="font-size:16px;font-weight:700;color:var(--t1);margin-bottom:16px">Sign In to Your Shift</div>
+      <div style="margin-bottom:11px">
+        <div style="font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Driver ID or Phone</div>
+        <div style="height:48px;background:#fff;border:1.5px solid var(--blueM);border-radius:12px;padding:0 14px;display:flex;align-items:center;font-size:15px;color:var(--t1)">DRV-045</div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">PIN</div>
+        <div style="height:56px;background:#fff;border:2px solid var(--blueM);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:28px;letter-spacing:6px;color:var(--dark)">● ● ● ●</div>
+      </div>
+      <!-- Numpad -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px">
+        ${[1,2,3,4,5,6,7,8,9,'','0','⌫'].map((k,i)=>`
+        <button style="height:52px;background:${k===''?'transparent':'#fff'};border:${k===''?'none':'1px solid var(--border)'};border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;color:var(--t1);font-family:inherit;visibility:${k===''?'hidden':'visible'}">${k}</button>`).join('')}
+      </div>
+      <button style="width:100%;height:40px;background:var(--blueL);color:var(--blue);border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit">👆 Use Fingerprint</button>
+      <!-- Shift start -->
+      <div style="background:linear-gradient(135deg,var(--blue),var(--blueD));border-radius:14px;padding:13px 14px">
+        <div style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:3px">Good Morning, John! 👋</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px">7AM–3PM Shift · Vehicle: UDN 123K 🏍️</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.7);margin-bottom:10px">Complete pre-shift checklist before starting</div>
+        ${[['Vehicle inspected (tires, lights, brakes)',true],['Fuel level checked',true],['Delivery bag/box secured',false],['Phone charged and mounted',false]].map(([t,d])=>`
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+          <div style="width:20px;height:20px;border-radius:6px;border:2px solid ${d?'#69F0AE':'rgba(255,255,255,.3)'};background:${d?'#69F0AE':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            ${d?'<span style="font-size:11px;color:#1B5E20">✓</span>':''}
+          </div>
+          <span style="font-size:11px;color:rgba(255,255,255,.9)">${t}</span>
+        </div>`).join('')}
+        <button onclick="go('dr2')" style="width:100%;height:44px;background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit">🚀 Start Shift</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* DR-2: JOB QUEUE */
+screens.dr2=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:var(--dark);padding:40px 16px 13px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--blueL);display:flex;align-items:center;justify-content:center;font-size:18px">🧑</div>
+        <div><div style="font-size:13px;font-weight:700;color:#fff">John Mukasa</div><div style="font-size:10px;color:rgba(255,255,255,.5)">DRV-045 · UDN 123K</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="text-align:right"><div style="font-size:11px;color:rgba(255,255,255,.5)">Today</div><div style="font-size:15px;font-weight:900;color:var(--earn)">UGX 18,500</div></div>
+        <button class="toggle on"></button>
+      </div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px;padding-bottom:60px">
+    <!-- Active job -->
+    <div style="background:linear-gradient(135deg,var(--blue),var(--blueD));border-radius:14px;padding:13px 14px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <div style="font-size:11px;color:rgba(255,255,255,.7)">Active Delivery</div>
+        <div style="background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:100px">🟠 Delivering</div>
+      </div>
+      <div style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:2px">📍 E-Katale Kampala Central</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:8px">🏠 Plot 23, Kira Road, Bukoto — Sarah</div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center;margin-bottom:10px">
+        <div style="font-size:10px;color:rgba(255,255,255,.7);margin-bottom:4px">Customer OTP</div>
+        <div style="font-size:32px;font-weight:900;color:#fff;letter-spacing:8px">4582</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button onclick="go('dr3')" style="flex:2;height:42px;background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">🗺️ Navigate</button>
+        <button style="flex:1;height:42px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:11px;font-size:12px;cursor:pointer;font-family:inherit">📞 Call</button>
+      </div>
+    </div>
+    <!-- Up next -->
+    <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Up Next (2 queued)</div>
+    ${[{t:'🏍️ Delivery',from:'Kampala Central',to:'Ntinda, Zone B',earn:'UGX 3,200',tw:'12:30–1:00 PM'},{t:'🏍️ Delivery',from:'Nakawa Branch',to:'Bugolobi Estate',earn:'UGX 2,800',tw:'1:30–2:00 PM'}].map(({t,from,to,earn,tw})=>`
+    <div class="job-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:11px;font-weight:600;color:var(--blue)">${t}</span>
+        <span style="font-size:13px;font-weight:800;color:var(--earn)">${earn}</span>
+      </div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:2px">📍 ${from}</div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:6px">🏁 ${to}</div>
+      <div style="font-size:10px;color:var(--t3)">⏰ ${tw}</div>
+    </div>`).join('')}
+    <!-- New job notification -->
+    <div style="background:linear-gradient(135deg,var(--greenM),var(--green));border-radius:14px;padding:13px 14px;border:2px solid #A5D6A7">
+      <div style="font-size:11px;color:rgba(255,255,255,.8);margin-bottom:5px">🔔 NEW JOB AVAILABLE!</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.9);margin-bottom:2px">📍 E-Katale Kololo Branch</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.9);margin-bottom:8px">🏠 Kololo Hill Drive, Apt 4B</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:14px;font-weight:900;color:#fff">UGX 4,200</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.8)">1.8 km away</div>
+      </div>
+      <div style="background:rgba(0,0,0,.15);border-radius:8px;padding:6px 10px;text-align:center;font-size:11px;color:rgba(255,255,255,.8);margin-bottom:9px">Accept in <span style="font-weight:900;font-size:14px;color:#fff">0:38</span></div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;height:44px;background:#fff;color:var(--green);border:none;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit">✅ Accept</button>
+        <button style="flex:1;height:44px;background:rgba(0,0,0,.15);color:rgba(255,255,255,.8);border:none;border-radius:11px;font-size:14px;cursor:pointer;font-family:inherit">❌ Decline</button>
+      </div>
+    </div>
+  </div>
+  ${driverBnav('dr2')}
+</div>`;
+
+/* DR-3: NAVIGATION */
+screens.dr3=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#E8EFF8">
+  <!-- Nav direction bar -->
+  <div style="background:var(--dark);padding:40px 16px 12px;flex-shrink:0">
+    <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:2px">⬅ Turn left onto Kira Road</div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.7)">
+      <span>In 150m</span><span>ETA: 8 min · 2.1 km</span><span>45 km/h</span>
+    </div>
+  </div>
+  <!-- Map -->
+  <div style="flex:1;position:relative;background:linear-gradient(135deg,#D0DCE8,#E0EAF5);display:flex;align-items:center;justify-content:center;overflow:hidden">
+    ${[30,50,70].map(t=>`<div style="position:absolute;width:100%;height:2px;background:rgba(255,255,255,.5);top:${t}%"></div>`).join('')}
+    ${[25,50,75].map(l=>`<div style="position:absolute;width:2px;height:100%;background:rgba(255,255,255,.5);left:${l}%"></div>`).join('')}
+    <svg style="position:absolute;top:0;left:0;width:100%;height:100%" viewBox="0 0 375 340">
+      <path d="M187 320 Q187 200 220 120 Q240 60 290 30" stroke="#2196F3" stroke-width="5" fill="none" opacity=".9"/>
+    </svg>
+    <div style="position:absolute;bottom:20%;left:50%;transform:translateX(-50%);font-size:28px">🏍️</div>
+    <div style="position:absolute;top:12%;right:22%;font-size:26px">🏠</div>
+    <!-- Traffic alert -->
+    <div style="position:absolute;top:14px;right:14px;background:rgba(255,152,0,.9);border-radius:10px;padding:7px 11px;font-size:10px;font-weight:700;color:#fff">⚠️ Slow traffic ahead</div>
+    <!-- Exit nav -->
+    <div style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);border-radius:10px;padding:7px 11px;font-size:10px;color:#fff;cursor:pointer">✕ Exit Nav</div>
+  </div>
+  <!-- Status cards -->
+  <div style="background:#fff;padding:10px 14px;flex-shrink:0">
+    <!-- Pickup arrived state -->
+    <div style="background:var(--greenL);border-radius:12px;padding:11px 13px;margin-bottom:9px;border:1.5px solid var(--greenM)">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:3px">✅ Arrived at E-Katale Kampala Central</div>
+      <div style="font-size:11px;color:var(--t2);margin-bottom:8px">Show order #OL-7845 at delivery counter</div>
+      <div style="background:var(--blueL);border-radius:9px;padding:8px;text-align:center;margin-bottom:8px">
+        <div style="font-size:10px;color:var(--blue);margin-bottom:2px">Staff Verification OTP</div>
+        <div style="font-size:24px;font-weight:900;color:var(--blue);letter-spacing:6px" class="mono">7294</div>
+      </div>
+      <button style="width:100%;height:42px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">📦 Cargo Collected → Start Delivery</button>
+    </div>
+    <!-- Delivery OTP verify -->
+    <div style="background:var(--blueL);border-radius:12px;padding:10px 13px;border:1.5px solid var(--blueM)">
+      <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px">Ask customer for OTP to complete delivery:</div>
+      <div style="display:flex;gap:7px;margin-bottom:8px">
+        ${['4','5','8','2','',''].map((d,i)=>`<div class="otp-d" style="width:36px;height:44px;font-size:18px;${i>=4?'border-color:var(--border);background:var(--bg);color:var(--t3)':''}">${d||''}</div>`).join('')}
+      </div>
+      <button style="width:100%;height:38px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit" onclick="go('dr4')">✅ Verify & Complete Delivery</button>
+    </div>
+  </div>
+  ${driverBnav('dr3')}
+</div>`;
+
+/* DR-4: EARNINGS */
+screens.dr4=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:linear-gradient(135deg,var(--earn),var(--greenD));padding:40px 16px 18px;flex-shrink:0">
+    <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:3px">Today's Earnings</div>
+    <div style="font-size:38px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px">UGX 42,500</div>
+    <div style="display:flex;gap:14px;margin-bottom:12px">
+      ${[['Base','38,000'],['Tips','3,500'],['Bonus','1,000']].map(([l,v])=>`<div><div style="font-size:9px;color:rgba(255,255,255,.65)">${l}</div><div style="font-size:14px;font-weight:700;color:#fff">UGX ${v}</div></div>`).join('')}
+    </div>
+    <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:9px 12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:11px;color:rgba(255,255,255,.8)">Daily Goal: UGX 50,000</span>
+        <span style="font-size:11px;font-weight:700;color:#fff">85%</span>
+      </div>
+      <div style="height:7px;background:rgba(255,255,255,.2);border-radius:100px;overflow:hidden"><div style="width:85%;height:100%;background:#fff;border-radius:100px"></div></div>
+      <div style="font-size:10px;color:rgba(255,255,255,.7);margin-top:5px">💪 6 more deliveries to reach your goal!</div>
+    </div>
+  </div>
+  <!-- Period tabs -->
+  <div style="background:#fff;display:flex;border-bottom:1px solid var(--border)">
+    ${['Today','This Week','This Month'].map((t,i)=>`<button style="flex:1;padding:10px 6px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid ${i===0?'var(--green)':'transparent'};color:${i===0?'var(--green)':'var(--t2)'};font-size:11px;font-weight:${i===0?700:400};font-family:inherit">${t}</button>`).join('')}
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px;padding-bottom:60px">
+    <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:8px">Today's Deliveries (18)</div>
+    ${[{t:'10:32',from:'Kampala C.',to:'Bukoto',earn:'3,500',tip:'1,000',r:'⭐⭐⭐⭐⭐'},{t:'11:15',from:'Nakawa',to:'Ntinda',earn:'2,800',tip:'0',r:'⭐⭐⭐⭐'},{t:'12:48',from:'Kampala C.',to:'Kololo',earn:'4,200',tip:'2,000',r:'⭐⭐⭐⭐⭐'},{t:'14:05',from:'Bukoto Branch',to:'Kamwokya',earn:'3,100',tip:'0',r:'⭐⭐⭐⭐'}].map(({t,from,to,earn,tip,r})=>`
+    <div style="background:#fff;border-radius:11px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:10px;color:var(--t3)">${t}</div>
+        <div style="font-size:12px;font-weight:600;color:var(--t1)">${from} → ${to}</div>
+        <div style="font-size:10px;color:var(--t2);margin-top:1px">${r} ${tip!=='0'?`🎁 +UGX ${tip} tip`:''}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:15px;font-weight:800;color:var(--earn)">UGX ${earn}</div>
+        <div style="font-size:9px;color:var(--t3)">✅ Paid</div>
+      </div>
+    </div>`).join('')}
+    <!-- Payout info -->
+    <div style="background:var(--blueL);border-radius:12px;padding:12px 13px;margin-top:8px">
+      <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:8px">💳 Payout Information</div>
+      ${[['Next payout','Friday 18 Apr 2026'],['Pending balance','UGX 285,000'],['Method','MTN MoMo · 077XXXXXXX']].map(([l,v])=>`
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(21,101,192,.15)">
+        <span style="font-size:11px;color:var(--t2)">${l}</span>
+        <span style="font-size:11px;font-weight:700;color:var(--blue)">${v}</span>
+      </div>`).join('')}
+      <button style="width:100%;height:38px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit">💸 Request Early Payout</button>
+    </div>
+  </div>
+  ${driverBnav('dr4')}
+</div>`;
+
+/* DR-5: TRIP HISTORY */
+screens.dr5=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:#fff;border-bottom:1px solid var(--border);padding:40px 16px 10px;flex-shrink:0">
+    <div style="font-size:18px;font-weight:800;color:var(--t1);margin-bottom:6px">Trip History</div>
+    <div style="height:38px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3)">📅 Select date range...</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:10px 14px;padding-bottom:60px">
+    ${[{date:'Wednesday, 15 Apr',trips:18,earn:'42,500',ot:'94%',deliveries:[{from:'K. Central',to:'Bukoto',t:'10:32',earn:'3,500',st:'done'},{from:'Nakawa',to:'Ntinda',t:'11:15',earn:'2,800',st:'done'},{from:'K. Central',to:'Kololo',t:'12:48',earn:'4,200',st:'done'}]},
+       {date:'Tuesday, 14 Apr',trips:15,earn:'36,000',ot:'88%',deliveries:[{from:'Warehouse',to:'Bukoto',t:'9:15',earn:'3,100',st:'done'},{from:'K. Central',to:'Kamwokya',t:'10:50',earn:'2,500',st:'cancel'}]}].map(({date,trips,earn,ot,deliveries})=>`
+    <div style="margin-bottom:14px">
+      <div style="background:var(--dark2);border-radius:10px;padding:9px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:12px;font-weight:700;color:#fff">${date}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.6)">${trips} trips · UGX ${earn} · ${ot} OT</div>
+      </div>
+      ${deliveries.map(({from,to,t,earn,st})=>`
+      <div style="background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:6px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:10px;color:var(--t3)">${t}</div>
+          <div style="font-size:12px;font-weight:600;color:var(--t1)">${from} → ${to}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:700;color:${st==='done'?'var(--earn)':'var(--red)'}">UGX ${earn}</div>
+          <div style="font-size:9px">${st==='done'?'✅':'❌'} ${st==='done'?'Completed':'Cancelled'}</div>
+        </div>
+      </div>`).join('')}
+    </div>`).join('')}
+    <!-- Lifetime stats -->
+    <div style="background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:14px;padding:13px 14px">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Lifetime Statistics</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        ${[['Total Trips','1,245',''],[' Total Distance','12,450 km',''],['Total Earned','UGX 3.2M','var(--earn)'],['Avg Rating','⭐ 4.9','var(--gold)']].map(([l,v,c])=>`
+        <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:9px 10px">
+          <div style="font-size:9px;color:rgba(255,255,255,.5);margin-bottom:2px">${l}</div>
+          <div style="font-size:16px;font-weight:900;color:${c||'#fff'}">${v}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+  ${driverBnav('dr5')}
+</div>`;
+
+/* DR-6: VEHICLE REPORT */
+screens.dr6=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:#fff;border-bottom:1px solid var(--border);padding:40px 16px 12px;flex-shrink:0">
+    <div style="font-size:18px;font-weight:800;color:var(--t1)">My Vehicle</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px;padding-bottom:20px">
+    <!-- Vehicle card -->
+    <div style="background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:14px;padding:14px;margin-bottom:12px;display:flex;gap:13px;align-items:center">
+      <div style="font-size:42px">🏍️</div>
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#fff">UDN 123K</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7)">Yamaha DT 175 · Petrol</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7)">Odometer: 24,500 km</div>
+        <div style="margin-top:5px;background:var(--orangeL);color:var(--orangeD);font-size:9px;font-weight:700;padding:3px 9px;border-radius:100px;display:inline-block">Next service: 26,000 km or 22 Apr</div>
+      </div>
+    </div>
+    <!-- Pre-shift checklist -->
+    <div style="background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:12px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Daily Pre-Shift Checklist</div>
+      ${[['Tires condition',true],['Brakes functioning',true],['Lights working',true],['Mirrors intact',false],['Chain condition',false],['Fuel/oil level',true]].map(([l,done])=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:13px;color:var(--t1)">${l}</span>
+        <button class="toggle ${done?'on':'off'}"></button>
+      </div>`).join('')}
+      <button style="width:100%;height:42px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit">✅ Submit Daily Check</button>
+    </div>
+    <!-- Report issue -->
+    <div style="background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:12px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Report Vehicle Problem</div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:10px;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Issue Type</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${['Mechanical','Electrical','Tire','Body Damage','Other'].map((t,i)=>`<button class="chip${i===2?' on':''}">${t}</button>`).join('')}
+        </div>
+      </div>
+      <div style="margin-bottom:8px">
+        <div style="font-size:10px;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Severity</div>
+        <div style="display:flex;gap:6px">
+          ${[['Minor','Can continue','green'],['Major','Need help','orange'],['Critical','Unsafe','red']].map(([l,s,c],i)=>`
+          <div style="flex:1;padding:8px 5px;border-radius:9px;border:1.5px solid ${i===0?'var(--greenM)':'var(--border)'};background:${i===0?'var(--greenL)':'transparent'};text-align:center;cursor:pointer">
+            <div style="font-size:11px;font-weight:700;color:${i===0?'var(--green)':'var(--t2)'}">${l}</div>
+            <div style="font-size:9px;color:var(--t3)">${s}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="height:80px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12px;color:var(--t3);margin-bottom:8px">Describe the issue...</div>
+      <button style="width:100%;height:42px;background:var(--orange);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">📸 Add Photos & Submit Report</button>
+    </div>
+    <!-- Fuel log -->
+    <div style="background:#fff;border-radius:14px;padding:13px 14px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">Log Fuel Purchase ⛽</div>
+      ${[['Odometer Reading','24,500 km'],['Liters Purchased','8 L'],['Total Cost (UGX)','32,000']].map(([l,ph])=>`
+      <div style="margin-bottom:8px">
+        <div style="font-size:10px;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">${l}</div>
+        <div style="height:42px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0 12px;display:flex;align-items:center;font-size:13px;color:var(--t3)">${ph}</div>
+      </div>`).join('')}
+      <button style="width:100%;height:42px;background:var(--blue);color:#fff;border:none;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">📸 Capture Receipt & Submit</button>
+    </div>
+  </div>
+</div>`;
+
+/* DR-7: DRIVER PROFILE */
+screens.dr7=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:linear-gradient(135deg,var(--dark),var(--blueD));padding:40px 16px 18px;flex-shrink:0;text-align:center">
+    <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px">🧑</div>
+    <div style="font-size:18px;font-weight:800;color:#fff">John Mukasa</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6)">DRV-045 · UDN 123K</div>
+    <div style="font-size:13px;color:var(--gold);margin-top:3px">⭐ 4.9 Rating · 1,245 Trips</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px;padding-bottom:60px">
+    ${[{title:'Personal Information',items:[['Full Name','John Mukasa'],['Phone','+256 772 XXX XXX'],['Emergency Contact','Grace (+256 701 XXX)'],['License','DL-UG-2021-00045']]},
+       {title:'App Settings',items:[['Language','Luganda / English'],['Navigation','Google Maps'],['Auto-Accept Jobs','Enabled (3km, UGX 2,500+)'],['Sound Alerts','Vibration + Sound']]},
+       {title:'Performance Goals',items:[['Daily Delivery Target','20 deliveries'],['Daily Earnings Target','UGX 50,000'],['Current Streak','8 days 🔥']]},
+       {title:'Documents',items:[['Driving License','Expires Nov 2026 ✅'],['Vehicle Registration','Expires Mar 2027 ✅'],['Insurance','Expires Jan 2027 ✅']]}].map(({title,items})=>`
+    <div style="margin-bottom:11px">
+      <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;padding:0 2px">${title}</div>
+      <div style="background:#fff;border-radius:13px;overflow:hidden;border:1px solid var(--border)">
+        ${items.map(([l,v],i,a)=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;${i<a.length-1?'border-bottom:1px solid var(--border)':''}">
+          <span style="font-size:13px;color:var(--t2)">${l}</span>
+          <span style="font-size:12px;font-weight:600;color:var(--t1)">${v}</span>
+        </div>`).join('')}
+      </div>
+    </div>`).join('')}
+    <!-- Support -->
+    <div style="background:#fff;border-radius:13px;overflow:hidden;border:1px solid var(--border);margin-bottom:11px">
+      ${[['📞 Contact Fleet Manager',''],['❓ FAQs',''],['🚨 Emergency Assistance','var(--red)']].map(([l,c],i,a)=>`
+      <div onclick="${l.includes('Emergency')?`go('dr8')`:''}" style="padding:13px 14px;${i<a.length-1?'border-bottom:1px solid var(--border)':''}cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;font-weight:${c?700:400};color:${c||'var(--t1)'};">${l}</span>
+        <span style="color:var(--t3)">›</span>
+      </div>`).join('')}
+    </div>
+    <button onclick="go('dr1')" style="width:100%;height:46px;background:var(--redL);color:var(--red);border:none;border-radius:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">End Shift & Log Out</button>
+  </div>
+  ${driverBnav('dr7')}
+</div>`;
+
+/* DR-8: EMERGENCY */
+screens.dr8=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:var(--red);padding:40px 16px 16px;text-align:center;flex-shrink:0">
+    <div style="font-size:44px;margin-bottom:6px">🚨</div>
+    <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:3px">Emergency Assistance</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.8)">Use only in urgent situations</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:14px">
+    <!-- Primary emergency options -->
+    ${[{i:'🚑',l:'Accident — Call Emergency',s:'112 or 999',c:'var(--red)',s2:'redL'},
+       {i:'🔧',l:'Vehicle Breakdown',s:'Request fleet assistance',c:'var(--orange)',s2:'orangeL'},
+       {i:'🛡️',l:'Safety Concern',s:'Alert fleet manager now',c:'var(--blue)',s2:'blueL'},
+       {i:'❌',l:'Unable to Complete',s:'Cancel delivery workflow',c:'var(--dark)',s2:''}].map(({i,l,s,c,s2})=>`
+    <button onclick="${l.includes('Unable')?`go('dr2')`:''}" style="width:100%;padding:14px 15px;background:${s2?`var(--${s2})`:c};border:2px solid ${c};border-radius:14px;margin-bottom:10px;display:flex;align-items:center;gap:13px;cursor:pointer;text-align:left;font-family:inherit">
+      <span style="font-size:28px;flex-shrink:0">${i}</span>
+      <div><div style="font-size:15px;font-weight:800;color:${s2?c:'#fff'}">${l}</div><div style="font-size:11px;color:${s2?'var(--t2)':'rgba(255,255,255,.8)'}">${s}</div></div>
+    </button>`).join('')}
+    <!-- Breakdown flow -->
+    <div style="background:#fff;border-radius:14px;padding:13px 14px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">🔧 Breakdown — What happened?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px">
+        ${['Flat tire','Engine trouble','Out of fuel','Minor accident','Other'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+      </div>
+      <div style="background:var(--greenL);border-radius:10px;padding:9px 12px;margin-bottom:10px;display:flex;gap:8px;align-items:center;border:1px solid var(--greenM)">
+        <span style="font-size:16px">📍</span>
+        <div><div style="font-size:11px;font-weight:700;color:var(--green)">Location Shared Automatically</div><div style="font-size:10px;color:var(--t2)">Kira Road, near Bukoto junction</div></div>
+      </div>
+      <button style="width:100%;height:48px;background:var(--red);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:10px">🆘 Request Assistance Now</button>
+      <!-- Help on way -->
+      <div style="background:var(--blueL);border-radius:12px;padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px">✅ Help is on the way!</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:6px">Fleet manager notified · ETA: <strong>25 minutes</strong></div>
+        <div style="font-size:11px;color:var(--blue)">📱 Stay on this screen. Manager can see your location.</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+/* DR-9: NOTIFICATIONS */
+screens.dr9=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F7FA">
+  <div style="background:#fff;border-bottom:1px solid var(--border);padding:40px 16px 10px;flex-shrink:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <div style="font-size:18px;font-weight:800;color:var(--t1)">Notifications</div>
+      <button style="background:transparent;border:none;cursor:pointer;font-size:12px;color:var(--blue);font-weight:600;font-family:inherit">Mark All Read</button>
+    </div>
+    <div class="chips">
+      ${['All','Jobs','Earnings','Vehicle','System'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:60px">
+    ${[{i:'🔔',t:'New delivery available',s:'Bukoto area · UGX 3,500 · 1.2 km',tm:'2m',u:true,c:'blueL',sc:'dr2'},
+       {i:'📋',t:'Job assigned: 3-order pickup',s:'Pickup from Warehouse at 11:30 AM',tm:'15m',u:true,c:'blueL',sc:'dr2'},
+       {i:'💰',t:'You earned UGX 42,500 today!',s:'18 deliveries completed. Great work!',tm:'1h',c:'greenL',sc:'dr4'},
+       {i:'🎉',t:'Tip received: UGX 1,000',s:'From Sarah K. — Order #OL-7845',tm:'1h',c:'goldL',sc:'dr4'},
+       {i:'🏆',t:'On-time streak bonus!',s:'50 deliveries in a row — UGX 1,000 bonus',tm:'2h',c:'goldL',sc:'dr4'},
+       {i:'✅',t:'Job completed: Order #OL-5678',s:'Delivered to John at Kololo. ⭐ 5.0 rating!',tm:'3h',c:'greenL',sc:'dr5'},
+       {i:'⚠️',t:'Service due in 500 km',s:'UDN 123K — Oil change needed',tm:'4h',c:'orangeL',sc:'dr6'},
+       {i:'📊',t:'Weekly summary ready',s:'126 deliveries · ⭐ 4.9 rating · UGX 285K earned',tm:'1d',c:'blueL',sc:'dr4'}].map(({i,t,s,tm,u,c,sc})=>`
+    <div onclick="go('${sc}')" style="display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:${u?'rgba(33,150,243,.04)':'#fff'};border-bottom:1px solid var(--border);cursor:pointer">
+      <div style="width:38px;height:38px;border-radius:11px;background:var(--${c});display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${i}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--t1);margin-bottom:2px;font-weight:${u?700:500}">${t}</div>
+        <div style="font-size:11px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s}</div>
+        <div style="font-size:9px;color:var(--t3);margin-top:3px">${tm} ago</div>
+      </div>
+      ${u?'<div style="width:8px;height:8px;border-radius:50%;background:var(--blueM);flex-shrink:0;margin-top:4px"></div>':''}
+    </div>`).join('')}
+  </div>
+  ${driverBnav('dr7')}
+</div>`;
+
+/* ─── RENDER ENGINE ─── */
+function render(){
+  const [id,name]=ALL[current];
+  document.getElementById('screen-name').textContent=name;
+  const wrap=document.getElementById('frame-wrap');
+  const isDriver=id.startsWith('dr');
+  if(isDriver){
+    wrap.innerHTML=`
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phone-screen"></div>
+        <div class="phone-btn-r"></div>
+        <div class="phone-btn-l"></div>
+      </div>`;
+    document.getElementById('phone-screen').innerHTML=screens[id]?screens[id]():'<div style="padding:40px;text-align:center;color:#999">Screen: '+id+'</div>';
+  } else {
+    wrap.innerHTML=`
+      <div class="tablet-shell">
+        <div class="tablet-screen" id="tablet-screen"></div>
+      </div>`;
+    document.getElementById('tablet-screen').innerHTML=screens[id]?screens[id]():'<div style="padding:40px;text-align:center;color:#999">Screen: '+id+'</div>';
+  }
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+}
+/* ─── BUILD SIDEBAR ─── */
+const sb_body=document.getElementById('sidebar-body');
+NAV.forEach(({g,s})=>{
+  const lbl=document.createElement('div');lbl.className='nav-group-label';lbl.textContent=g;sb_body.appendChild(lbl);
+  s.forEach(([id,name])=>{
+    const btn=document.createElement('button');btn.className='nav-btn';btn.dataset.id=id;btn.textContent=name;
+    btn.onclick=()=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+    sb_body.appendChild(btn);
+  });
+});
+render();
+</script>
+</body>
+</html>

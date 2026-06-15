@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Katale Admin Control Center · 21-Screen Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1A237E;--indigoL:#E8EAF6;--indigoM:#3949AB;
+  --dark:#263238;--dark2:#37474F;--dark3:#455A64;
+  --blue:#1976D2;--blueL:#E3F2FD;
+  --green:#2E7D32;--greenL:#E8F5E9;--greenM:#4CAF50;
+  --orange:#FF9800;--orangeL:#FFF3E0;--orangeD:#E65100;
+  --red:#D32F2F;--redL:#FFEBEE;
+  --gold:#F9A825;--goldL:#FFF8E1;
+  --purple:#6A1B9A;--purpleL:#F3E5F5;
+  --teal:#00796B;--tealL:#E0F2F1;
+  --bg:#F5F5F5;--white:#FFFFFF;
+  --t1:#212121;--t2:#616161;--t3:#BDBDBD;
+  --border:#E0E0E0;--stripe:#FAFAFA;
+  --sidebar:#1C2833;--sidebar2:#2E3B46;
+  --topbar:#1A237E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#060A0F;height:100vh;display:flex;overflow:hidden;color:var(--t1)}
+button{font-family:inherit;cursor:pointer}
+/* ── SHELL ── */
+#sidebar{width:228px;background:#060A0F;border-right:1px solid #1A2535;display:flex;flex-direction:column;flex-shrink:0;transition:width .22s;overflow:hidden}
+#sidebar.collapsed{width:0}
+#sidebar-header{padding:13px 14px 10px;border-bottom:1px solid #1A2535;flex-shrink:0}
+#sidebar-header h1{font-size:11.5px;font-weight:800;color:#fff;letter-spacing:-.2px}
+#sidebar-header p{font-size:8px;color:#1E3A5F;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+#sidebar-body{flex:1;overflow-y:auto;padding:6px 0;scrollbar-width:none}
+#sidebar-body::-webkit-scrollbar{display:none}
+.nav-group-label{font-size:8px;font-weight:700;color:#1A3050;text-transform:uppercase;letter-spacing:1.5px;padding:9px 14px 3px}
+.nav-btn{width:100%;text-align:left;padding:6px 14px;border:none;background:transparent;color:#3A5878;font-size:10.5px;cursor:pointer;border-left:2px solid transparent;font-weight:400;white-space:nowrap;transition:all .15s;font-family:inherit}
+.nav-btn:hover{color:#7AACDC;background:#1A2535}
+.nav-btn.active{background:#1A2535;color:#90CAF9;border-left-color:#3949AB;font-weight:700}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#toolbar{height:42px;background:#060A0F;border-bottom:1px solid #1A2535;display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+#toolbar-toggle{border:none;background:#1A2535;color:#fff;border-radius:7px;width:27px;height:27px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+#toolbar-title{font-size:11px;color:#3A5878;flex:1}
+#toolbar-title span{color:#90CAF9;font-weight:700}
+.tb-btn{border:none;border-radius:7px;padding:4px 10px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit}
+#btn-prev{background:#1A2535;color:#fff}
+#btn-next{background:var(--indigo);color:#fff}
+#canvas{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:14px;background:radial-gradient(ellipse at center,#0D1520 0%,#050810 100%)}
+/* ── DESKTOP FRAME ── */
+.desk-shell{width:1100px;min-height:680px;background:#F5F5F5;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px #1A2535;position:relative;flex-shrink:0;display:flex;flex-direction:column}
+/* ── PHONE FRAME ── */
+.phone-shell{width:375px;background:#080C10;border-radius:44px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 0 1px #1A2535;position:relative;flex-shrink:0}
+.phone-screen{width:100%;height:720px;border-radius:36px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.phone-notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:90px;height:20px;background:#080C10;border-radius:12px;z-index:30;pointer-events:none}
+/* ── ADMIN LAYOUT ── */
+.admin-layout{display:flex;height:100%;flex:1;overflow:hidden}
+.admin-sidebar{width:200px;background:var(--sidebar);display:flex;flex-direction:column;flex-shrink:0}
+.admin-sidebar-top{padding:11px 14px;background:var(--topbar);flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.1)}
+.admin-brand{font-size:11px;font-weight:800;color:#fff;letter-spacing:-.2px}
+.admin-brand-sub{font-size:8px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-top:1px}
+.admin-nav-group{font-size:8px;font-weight:700;color:#3A5878;text-transform:uppercase;letter-spacing:1.2px;padding:8px 14px 3px}
+.admin-nav-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;color:#5A8AAA;font-size:11px;border-left:2px solid transparent;transition:all .12s}
+.admin-nav-item:hover{background:var(--sidebar2);color:#90CAF9}
+.admin-nav-item.on{background:rgba(57,73,171,.2);color:#90CAF9;border-left-color:#5C6BC0;font-weight:600}
+.admin-nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.admin-content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+/* ── ADMIN TOP BAR ── */
+.admin-topbar{height:44px;background:var(--topbar);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0}
+.admin-topbar-search{flex:1;height:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:11px;color:rgba(255,255,255,.5)}
+.admin-body{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px;background:var(--bg)}
+.admin-body::-webkit-scrollbar{display:none}
+/* ── COMPONENTS ── */
+.stat-card{background:var(--white);border-radius:10px;padding:11px 13px;border:1px solid var(--border)}
+.stat-val{font-size:22px;font-weight:900;color:var(--t1);line-height:1;margin-bottom:2px}
+.stat-lbl{font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.stat-sub{font-size:10px;margin-top:3px}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px}
+.badge.green{background:var(--greenL);color:var(--green)}
+.badge.orange{background:var(--orangeL);color:var(--orangeD)}
+.badge.red{background:var(--redL);color:var(--red)}
+.badge.blue{background:var(--blueL);color:var(--blue)}
+.badge.indigo{background:var(--indigoL);color:var(--indigo)}
+.badge.gold{background:var(--goldL);color:#7B5E00}
+.badge.purple{background:var(--purpleL);color:var(--purple)}
+.badge.teal{background:var(--tealL);color:var(--teal)}
+.badge.gray{background:#F5F5F5;color:var(--t2)}
+.card{background:var(--white);border-radius:10px;border:1px solid var(--border)}
+.card-hdr{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--t1)}
+.btn{border:none;border-radius:8px;font-family:inherit;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--indigo);color:#fff}
+.btn.success{background:var(--green);color:#fff}
+.btn.danger{background:var(--red);color:#fff}
+.btn.warning{background:var(--orange);color:#fff}
+.btn.ghost{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.sm{padding:4px 10px;font-size:10px}
+.btn.md{padding:7px 14px;font-size:12px}
+.btn.lg{padding:10px 20px;font-size:13px}
+.btn.full{width:100%}
+.data-table{width:100%;border-collapse:collapse;font-size:11px}
+.data-table th{text-align:left;padding:8px 10px;background:#F8FAFC;color:var(--t2);font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+.data-table td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--t1)}
+.data-table tr:nth-child(even) td{background:var(--stripe)}
+.data-table tr:hover td{background:#EEF2F7}
+.alert-strip{border-radius:9px;padding:9px 12px;display:flex;gap:9px;align-items:flex-start;font-size:11px;margin-bottom:7px}
+.alert-strip.red{background:var(--redL);border:1px solid rgba(211,47,47,.2)}
+.alert-strip.orange{background:var(--orangeL);border:1px solid rgba(255,152,0,.2)}
+.alert-strip.blue{background:var(--blueL);border:1px solid rgba(25,118,210,.2)}
+.alert-strip.green{background:var(--greenL);border:1px solid rgba(46,125,50,.2)}
+.lineprog{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:4px 0}
+.lineprog-fill{height:100%;border-radius:3px}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block;margin-right:3px}
+.sdot.g{background:var(--greenM)}.sdot.o{background:var(--orange)}.sdot.r{background:var(--red)}.sdot.b{background:var(--blue)}.sdot.gy{background:var(--t3)}
+.mono{font-family:'DM Mono',monospace}
+.section-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:9px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 11px;border-radius:100px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t2);font-family:inherit}
+.chip.on{background:var(--indigoL);border-color:var(--indigo);color:var(--indigo);font-weight:700}
+.input-field{height:34px;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:12px;color:var(--t3)}
+.toggle{width:38px;height:22px;border-radius:100px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--green)}.toggle.off{background:var(--t3)}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;transition:left .2s}
+.toggle.on::after{left:19px}.toggle.off::after{left:3px}
+.barchart{display:flex;align-items:flex-end;gap:3px;height:48px}
+.bc-col{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bc-bar{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.bc-lbl{font-size:7px;color:var(--t3)}
+.watermark{position:absolute;bottom:8px;right:12px;font-size:9px;color:var(--border);pointer-events:none;font-weight:500}
+.prod-env{position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>E-Katale Admin Center</h1>
+    <p>GASTER AI · 21 Screens</p>
+  </div>
+  <div id="sidebar-body"></div>
+</div>
+<div id="main">
+  <div id="toolbar">
+    <button id="toolbar-toggle" onclick="toggleSidebar()">☰</button>
+    <div id="toolbar-title">Screen → <span id="screen-name">ADM-1 Command Dashboard</span></div>
+    <button class="tb-btn" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+    <button class="tb-btn" id="btn-next" onclick="navigate(1)">Next →</button>
+  </div>
+  <div id="canvas"><div id="frame-wrap"></div></div>
+</div>
+<script>
+const NAV=[
+  {g:'Command Center',s:[['adm1','ADM-1 Command Dashboard'],['adm2','ADM-2 Analytics Workspace']]},
+  {g:'User Management',s:[['adm3','ADM-3 User Directory'],['adm4','ADM-4 KYC Verification'],['adm5','ADM-5 User Detail']]},
+  {g:'Financial Controls',s:[['adm6','ADM-6 Financial Dashboard'],['adm7','ADM-7 Commission Config'],['adm8','ADM-8 Payout Management'],['adm9','ADM-9 Tax & Reporting']]},
+  {g:'Fraud & Security',s:[['adm10','ADM-10 Fraud Detection'],['adm11','ADM-11 Audit Log']]},
+  {g:'Content Management',s:[['adm12','ADM-12 Product Catalogue'],['adm13','ADM-13 Promotions'],['adm14','ADM-14 Review Moderation']]},
+  {g:'Dispute Resolution',s:[['adm15','ADM-15 Dispute Center']]},
+  {g:'System Configuration',s:[['adm16','ADM-16 RBAC & Permissions'],['adm17','ADM-17 System Config'],['adm18','ADM-18 Backup & Recovery']]},
+  {g:'Mobile Admin',s:[['admm1','ADM-M1 Mobile Dashboard'],['admm2','ADM-M2 Mobile Approvals'],['admm3','ADM-M3 Mobile Alerts']]},
+];
+const ALL=NAV.flatMap(g=>g.s);
+let current=0;
+const go=id=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+const navigate=d=>{current=Math.max(0,Math.min(ALL.length-1,current+d));render();};
+const toggleSidebar=()=>document.getElementById('sidebar').classList.toggle('collapsed');
+
+/* ── ATOMS ── */
+const badge=(t,c)=>`<span class="badge ${c}">${t}</span>`;
+const lineprog=(pct,c='var(--indigo)')=>`<div class="lineprog"><div class="lineprog-fill" style="width:${pct}%;background:${c}"></div></div>`;
+const barchart=(data,mx)=>`<div class="barchart">${data.map(({d,v,c})=>`<div class="bc-col"><div class="bc-bar" style="height:${Math.round(v/mx*100)}%;background:${c||'var(--indigoM)'}"></div><div class="bc-lbl">${d}</div></div>`).join('')}</div>`;
+
+/* ── ADMIN SIDEBAR (left panel inside each desktop screen) ── */
+function adminSidebar(active){
+  const groups=[
+    {g:'Command',items:[['🎯','Dashboard','adm1'],['📊','Analytics','adm2']]},
+    {g:'Users',items:[['👥','Users','adm3'],['✅','KYC Queue','adm4'],['👤','User Detail','adm5']]},
+    {g:'Finance',items:[['💰','Financials','adm6'],['⚙️','Commissions','adm7'],['💸','Payouts','adm8'],['🧾','Tax','adm9']]},
+    {g:'Security',items:[['🛡️','Fraud','adm10'],['📋','Audit Log','adm11']]},
+    {g:'Content',items:[['📦','Catalogue','adm12'],['📢','Marketing','adm13'],['⭐','Reviews','adm14']]},
+    {g:'Operations',items:[['⚖️','Disputes','adm15']]},
+    {g:'System',items:[['🔐','RBAC','adm16'],['⚙️','Config','adm17'],['💾','Backup','adm18']]},
+  ];
+  return `<div class="admin-sidebar">
+    <div class="admin-sidebar-top">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:26px;height:26px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px">⚡</div>
+        <div><div class="admin-brand">E-Katale Admin</div><div class="admin-brand-sub">GASTER AI Control</div></div>
+      </div>
+    </div>
+    ${groups.map(({g,items})=>`
+    <div class="admin-nav-group">${g}</div>
+    ${items.map(([ic,lb,id])=>`<div class="admin-nav-item${active===id?' on':''}" onclick="go('${id}')"><span class="admin-nav-icon">${ic}</span>${lb}</div>`).join('')}`).join('')}
+    <div style="margin-top:auto;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(57,73,171,.3);display:flex;align-items:center;justify-content:center;font-size:14px">👨‍💻</div>
+        <div><div style="font-size:10px;font-weight:700;color:#fff">Moses Opio</div><div style="font-size:8px;color:#3A5878">Super Admin</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── ADMIN TOP BAR ── */
+function adminTopbar(title,sub){
+  return `<div class="admin-topbar">
+    <div class="admin-topbar-search">🔍 <span>Search users, transactions, orders, vehicles...</span></div>
+    <div style="font-size:9px;color:rgba(255,255,255,.5);white-space:nowrap">🕐 EAT 10:41:23</div>
+    <div style="display:flex;gap:5px">
+      <div style="background:rgba(211,47,47,.8);border-radius:100px;padding:2px 8px;font-size:9px;font-weight:700;color:#fff">🔴 3 Critical</div>
+      <div style="background:rgba(255,152,0,.7);border-radius:100px;padding:2px 8px;font-size:9px;font-weight:700;color:#fff">🟡 7 Warn</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div style="background:rgba(76,175,80,.2);border-radius:100px;padding:2px 8px;font-size:9px;color:#69F0AE;font-weight:600">🟢 All Systems</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer">👨‍💻</div>
+    </div>
+  </div>`;
+}
+
+const screens={};
+
+/* ═══════════════════════════════════
+   ADM-1: COMMAND DASHBOARD
+═══════════════════════════════════ */
+screens.adm1=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm1')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="prod-env"></div>
+    <div class="admin-body">
+      <!-- Metric rows -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
+        ${[{l:'System Uptime',v:'99.97%',s:'Last 30 days',c:'var(--greenM)'},{l:'API Response',v:'124ms',s:'Average latency',c:'var(--blue)'},{l:'Active Users (Live)',v:'1,247',s:'↑ 8% vs 1hr ago',c:'var(--indigo)'},{l:'Database Load',v:'42%',s:'Capacity used',c:'var(--orange)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:18px;color:${c}">${v}</div>
+          <div class="stat-sub" style="color:var(--t2)">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
+        ${[{l:"Today's GMV",v:'UGX 85.4M',s:'↑ 12% vs yesterday',c:'var(--green)'},{l:'Transactions Today',v:'1,845',s:'↑ 12% vs yesterday',c:'var(--blue)'},{l:'Escrow Balance',v:'UGX 32M',s:'Current holds',c:'var(--indigo)'},{l:'Payment Success',v:'98.2%',s:'All gateways',c:'var(--greenM)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:16px;color:${c}">${v}</div>
+          <div class="stat-sub" style="color:var(--t2)">${s}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+        ${[{l:'Active Vehicles',v:'87/126',s:'12 Heavy · 8 Box · 67 Moto',c:'var(--orange)'},{l:'Orders In Delivery',v:'245',s:'In progress now',c:'var(--blue)'},{l:'Pending KYC',v:'12',s:'Awaiting review',c:'var(--gold)'},{l:'Open Disputes',v:'3',s:'2 Critical',c:'var(--red)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:18px;color:${c}">${v}</div>
+          <div class="stat-sub" style="color:var(--t2)">${s}</div>
+        </div>`).join('')}
+      </div>
+      <!-- Main 3-col grid -->
+      <div style="display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px">
+        <!-- Live Activity Feed -->
+        <div class="card" style="overflow:hidden">
+          <div class="card-hdr">Live Platform Activity
+            <div style="display:flex;gap:4px">${['All','Txns','Users','Security'].map((t,i)=>`<button class="chip${i===0?' on':''}" style="font-size:9px;padding:2px 8px">${t}</button>`).join('')}</div>
+          </div>
+          <div style="overflow-y:auto;max-height:280px;scrollbar-width:none">
+            ${[
+              {i:'💰',t:'Order #OL-7890: UGX 45,000 received','s':'escrow hold','c':'green'},
+              {i:'👤',t:'New farmer: Amina N. Mukono','s':'pending KYC','c':'orange'},
+              {i:'🚚',t:'Truck TRK-003 at Kampala WH','s':'arrived','c':'blue'},
+              {i:'🔒',t:'Failed login: USR-4567 (3rd attempt)','s':'security','c':'red'},
+              {i:'⭐',t:'New 5★ review: Kampala Central','s':'approved','c':'green'},
+              {i:'💰',t:'Order #OL-7891: UGX 28,500','s':'processing','c':'blue'},
+              {i:'👤',t:'SME verified: Nakato Foods Ltd','s':'KYC approved','c':'green'},
+              {i:'⚠️',t:'Low stock: 12 items below threshold','s':'inventory alert','c':'orange'},
+            ].map(({i,t,s,c})=>`
+            <div style="display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);cursor:pointer;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:8px;background:${c==='green'?'var(--greenL)':c==='red'?'var(--redL)':c==='orange'?'var(--orangeL)':'var(--blueL)'};display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${i}</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:11px;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t}</div>
+                <div style="font-size:9px;color:var(--t2)">${s}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Map + Alerts -->
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="background:linear-gradient(135deg,#D0DCE8,#E0EAF5);border-radius:10px;height:160px;position:relative;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center">
+            ${[30,55,75].map(t=>`<div style="position:absolute;width:100%;height:1px;background:rgba(255,255,255,.5);top:${t}%"></div>`).join('')}
+            ${[20,40,60,80].map(l=>`<div style="position:absolute;width:1px;height:100%;background:rgba(255,255,255,.5);left:${l}%"></div>`).join('')}
+            ${[{t:20,l:20,c:'#4CAF50',i:'🏍️'},{t:35,l:50,c:'#2196F3',i:'🚛'},{t:60,l:30,c:'#FF9800',i:'🏍️'},{t:45,l:70,c:'#D32F2F',i:'🏍️'},{t:70,l:55,c:'#4CAF50',i:'📦'}].map(({t,l,c,i})=>`
+            <div style="position:absolute;top:${t}%;left:${l}%;width:24px;height:24px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center;font-size:11px">${i}</div>`).join('')}
+            <div style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,.9);border-radius:7px;padding:5px 8px;font-size:8px;font-weight:600;color:var(--t1)">87 active vehicles</div>
+          </div>
+          <div style="flex:1">
+            ${[{c:'red',i:'🚨',t:'Vehicle UDN-123K overdue 45 min — driver unresponsive',a:'Investigate'},{c:'orange',i:'⚠️',t:'Kampala Warehouse — 12 items below stock threshold',a:'View'},{c:'red',i:'🔒',t:'Fraud: 3 suspect txns same IP in Jinja',a:'Block'}].map(({c,i,t,a})=>`
+            <div class="alert-strip ${c}" style="justify-content:space-between">
+              <div style="display:flex;gap:7px;flex:1"><span>${i}</span><span style="font-size:11px">${t}</span></div>
+              <button class="btn ${c==='red'?'danger':'warning'} sm" onclick="go('${c==='red'&&t.includes('Fraud')?'adm10':'adm15'}')">${a}</button>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Quick Actions -->
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="card" style="padding:12px 13px">
+            <div class="section-title">Quick Actions</div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              ${[['✅','Approve Users','adm4','3 pending','orange'],['⚖️','Review Disputes','adm15','3 open','red'],['💸','Process Payouts','adm8','UGX 198M pending','blue'],['⚙️','System Config','adm17','','gray'],['📊','Full Analytics','adm2','','gray'],['📥','Daily Report','adm2','','gray']].map(([i,l,s,badge_text,bc])=>`
+              <button onclick="go('${s}')" style="width:100%;padding:8px 11px;background:var(--bg);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;font-family:inherit">
+                <span style="font-size:16px">${i}</span>
+                <span style="font-size:12px;font-weight:600;color:var(--t1);flex:1">${l}</span>
+                ${badge_text?`<span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;background:${bc==='orange'?'var(--orangeL)':bc==='red'?'var(--redL)':'var(--blueL)'};color:${bc==='orange'?'var(--orangeD)':bc==='red'?'var(--red)':'var(--blue)'}">${badge_text}</span>`:''}
+              </button>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- System status bar -->
+      <div style="background:var(--white);border-radius:10px;padding:10px 14px;margin-top:10px;border:1px solid var(--border);display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px">System Status:</div>
+        ${[['MTN MoMo','g'],['Airtel','g'],['M-Pesa','o'],['Banks','g'],['Weather API','g'],['SMS GW','o'],['AWS','g'],['GCP','g']].map(([n,s])=>`
+        <div style="display:flex;align-items:center;gap:4px"><div class="sdot ${s}"></div><span style="font-size:10px;color:var(--t2)">${n}</span></div>`).join('')}
+        <div style="margin-left:auto;font-size:9px;color:var(--t2)">Last backup: 15 min ago ✅ · Next maintenance: Sun 2AM</div>
+      </div>
+    </div>
+    <div class="watermark">Super Admin: Moses Opio · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-2: ANALYTICS WORKSPACE
+═══════════════════════════════════ */
+screens.adm2=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm2')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div><div style="font-size:16px;font-weight:800;color:var(--t1)">Analytics Workspace</div><div style="font-size:11px;color:var(--t2)">Customizable drag-and-drop analytics</div></div>
+        <div style="display:flex;gap:7px"><button class="btn primary md">+ Create Dashboard</button><button class="btn ghost md">Load Saved</button><button class="btn dark md">Schedule Report</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:10px">
+        <!-- Revenue waterfall -->
+        <div class="card" style="padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--t1)">Revenue Waterfall — April 2026</div>
+            <select style="font-size:10px;border:1px solid var(--border);border-radius:6px;padding:2px 7px;color:var(--t2);font-family:inherit">
+              <option>This Month</option><option>Last Month</option><option>Q1 2026</option>
+            </select>
+          </div>
+          ${barchart([{d:'Consumer',v:85,c:'var(--indigoM)'},{d:'SME',v:62,c:'var(--blue)'},{d:'Warehouse',v:45,c:'var(--teal)'},{d:'Platform Fee',v:28,c:'var(--green)'},{d:'Net Rev.',v:18,c:'var(--greenM)'}],90)}
+          <div style="display:flex;gap:12px;margin-top:8px;font-size:9px;color:var(--t2)">
+            ${[['Consumer Sales','UGX 2.1B','var(--indigoM)'],['SME Revenue','UGX 1.4B','var(--blue)'],['Platform Commission','UGX 85.7M','var(--green)']].map(([l,v,c])=>`
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:2px;background:${c}"></div><div><div>${l}</div><div style="font-weight:700;color:var(--t1)">${v}</div></div></div>`).join('')}
+          </div>
+        </div>
+        <!-- User Funnel -->
+        <div class="card" style="padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">User Funnel</div>
+          ${[{l:'Registered',v:248450,pct:100},{l:'Verified',v:185200,pct:74.5},{l:'First Purchase',v:82400,pct:33.2},{l:'Repeat Buyer',v:45800,pct:18.4},{l:'Power User',v:12300,pct:4.9}].map(({l,v,pct})=>`
+          <div style="margin-bottom:7px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
+              <span style="color:var(--t1)">${l}</span>
+              <span style="font-weight:700;color:var(--indigo)">${v.toLocaleString()} (${pct}%)</span>
+            </div>
+            ${lineprog(pct,'var(--indigoM)')}
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <!-- AI Model Accuracy -->
+        <div class="card" style="padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">🤖 AI Model Performance</div>
+          ${[{l:'Crop Diagnosis',v:87.3,target:85,c:'var(--greenM)'},{l:'Demand Forecast Error',v:8.2,target:10,c:'var(--blue)',lower:true},{l:'Dynamic Pricing Uplift',v:4.7,target:3,c:'var(--green)'},{l:'Fraud Detection Precision',v:94.1,target:90,c:'var(--greenM)'}].map(({l,v,target,c,lower})=>`
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
+              <span>${l}</span>
+              <span style="font-weight:700;color:${lower?(v<target?'var(--greenM)':'var(--orange)'):v>=target?'var(--greenM)':'var(--orange)'}">${v}${lower?'% err':l.includes('Uplift')?'%':l.includes('Diag')||l.includes('Prec')?'%':''} ${lower?'±':''}</span>
+            </div>
+            ${lineprog(lower?100-v:v,'var(--greenM)')}
+            <div style="font-size:8px;color:var(--t3)">Target: ${lower?'<':'≥'}${target}%</div>
+          </div>`).join('')}
+        </div>
+        <!-- Geographic heatmap mock -->
+        <div class="card" style="padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:8px">Geographic Density</div>
+          <div style="background:linear-gradient(135deg,#E8F0F8,#D0DCE8);border-radius:9px;height:160px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+            ${[{t:25,l:30,r:35,c:'rgba(26,35,126,.7)'},{t:40,l:50,r:25,c:'rgba(26,35,126,.5)'},{t:60,l:25,r:20,c:'rgba(26,35,126,.35)'},{t:30,l:70,r:18,c:'rgba(26,35,126,.3)'}].map(({t,l,r,c})=>`
+            <div style="position:absolute;top:${t}%;left:${l}%;width:${r}px;height:${r}px;border-radius:50%;background:${c}"></div>`).join('')}
+            <div style="position:absolute;top:22%;left:27%;font-size:8px;font-weight:700;color:#fff;white-space:nowrap">Kampala (45%)</div>
+            <div style="position:absolute;top:38%;left:47%;font-size:7px;color:#1A237E;font-weight:600;white-space:nowrap">Wakiso (22%)</div>
+          </div>
+          <div style="display:flex;gap:7px;margin-top:8px">
+            ${['Order Volume','Revenue','User Density'].map((t,i)=>`<button class="chip${i===0?' on':''}" style="font-size:9px;padding:2px 8px">${t}</button>`).join('')}
+          </div>
+        </div>
+        <!-- Live counters -->
+        <div class="card" style="padding:12px 14px">
+          <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:12px">Live Counters — Today</div>
+          ${[{l:"Today's Orders",v:'1,845',delta:'+12%',c:'var(--indigo)'},{l:'Active Shoppers',v:'1,247',delta:'live',c:'var(--blue)'},{l:'Kg of Produce Moved',v:'18,420 kg',delta:'accumulating',c:'var(--green)'},{l:'Deliveries Completed',v:'245',delta:'+8%',c:'var(--greenM)'}].map(({l,v,delta,c})=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="font-size:9px;color:var(--t2)">${l}</div>
+              <div style="font-size:18px;font-weight:900;color:${c};line-height:1.2">${v}</div>
+            </div>
+            <div style="font-size:9px;background:var(--greenL);color:var(--green);padding:2px 8px;border-radius:100px;font-weight:700">${delta}</div>
+          </div>`).join('')}
+          <div style="margin-top:10px;display:flex;gap:6px">
+            <button class="btn primary sm">📄 Export PDF</button>
+            <button class="btn ghost sm">📧 Schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Super Admin: Moses Opio · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-3: USER DIRECTORY
+═══════════════════════════════════ */
+screens.adm3=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm3')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div><div style="font-size:16px;font-weight:800;color:var(--t1)">User Management Directory</div><div style="font-size:11px;color:var(--t2)">248,450 total users across all roles</div></div>
+        <div style="display:flex;gap:6px"><button class="btn primary md" onclick="go('adm4')">+ Verify Users</button><button class="btn dark md">📥 Export</button></div>
+      </div>
+      <!-- Role distribution bar -->
+      <div class="card" style="padding:10px 14px;margin-bottom:10px">
+        <div style="font-size:10px;font-weight:700;color:var(--t2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">User Distribution by Role</div>
+        <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-bottom:6px">
+          ${[['Farmers','74.5%','var(--greenM)'],['Consumers','20.9%','var(--blue)'],['SMEs','3.3%','var(--orange)'],['Staff','0.7%','var(--purple)'],['Transport','0.5%','var(--teal)'],['Other','0.1%','var(--t3)']].map(([n,pct,c])=>`
+          <div style="width:${pct};background:${c}" title="${n}: ${pct}"></div>`).join('')}
+        </div>
+        <div style="display:flex;gap:12px;font-size:9px">
+          ${[['Farmers','185,000','var(--greenM)'],['Consumers','52,000','var(--blue)'],['SMEs','8,200','var(--orange)'],['Glossary Staff','1,800','var(--purple)'],['Transport','1,200','var(--teal)'],['Admins','100','var(--t3)']].map(([n,v,c])=>`
+          <div style="display:flex;align-items:center;gap:4px"><div style="width:8px;height:8px;border-radius:2px;background:${c}"></div><span style="color:var(--t2)">${n}: <strong style="color:var(--t1)">${v}</strong></span></div>`).join('')}
+        </div>
+      </div>
+      <!-- Search & filters -->
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px;height:36px;background:var(--white);border:1px solid var(--border);border-radius:9px;padding:0 12px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--t3)">🔍 Search by name, phone, ID, NIN...</div>
+        <div class="chips">
+          ${['All Roles','Farmers','Consumers','SMEs','Glossaries','Transport','Pending KYC'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}
+        </div>
+        <button class="btn ghost md">⚙ Advanced Filters</button>
+      </div>
+      <!-- User table -->
+      <div class="card" style="overflow:hidden">
+        <div style="overflow-x:auto;scrollbar-width:none">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:30px"><input type="checkbox" style="cursor:pointer"></th>
+                <th>User ID</th><th>Name</th><th>Role</th><th>Phone</th><th>Location</th><th>Status</th><th>KYC Level</th><th>Joined</th><th>Last Active</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${[{id:'USR-4521',n:'Amina Nakamya',role:'Farmer',phone:'+256 772 XXX',loc:'Mukono',st:'pending',kyc:'Unverified',joined:'12 Apr',active:'2h ago'},
+                 {id:'USR-4519',n:'John Mukasa',role:'Transport',phone:'+256 701 XXX',loc:'Kampala',st:'active',kyc:'Full ✅',joined:'8 Jan',active:'Now'},
+                 {id:'USR-4518',n:'Nakato Foods Ltd',role:'SME',phone:'+256 752 XXX',loc:'Wakiso',st:'active',kyc:'Full ✅',joined:'15 Feb',active:'1d ago'},
+                 {id:'USR-4516',n:'Grace Apio',role:'Consumer',phone:'+256 775 XXX',loc:'Kololo',st:'active',kyc:'Basic ✓',joined:'3 Mar',active:'4h ago'},
+                 {id:'USR-4514',n:'E-Katale Nakawa',role:'Glossary',phone:'+256 782 XXX',loc:'Nakawa',st:'active',kyc:'Full ✅',joined:'1 Jan',active:'30m ago'},
+                 {id:'USR-4510',n:'David Ssebiri',role:'Farmer',phone:'+256 703 XXX',loc:'Jinja',st:'suspended',kyc:'Basic ✓',joined:'22 Mar',active:'2d ago'},
+              ].map(({id,n,role,phone,loc,st,kyc,joined,active})=>`
+              <tr>
+                <td><input type="checkbox" style="cursor:pointer"></td>
+                <td class="mono" style="font-size:10px;color:var(--t2)">${id}</td>
+                <td style="font-weight:600">${n}</td>
+                <td>${badge(role,role==='Farmer'?'green':role==='SME'?'orange':role==='Transport'?'teal':role==='Consumer'?'blue':role==='Glossary'?'purple':'gray')}</td>
+                <td class="mono" style="font-size:10px">${phone}</td>
+                <td style="font-size:11px">${loc}</td>
+                <td>${badge(st==='active'?'🟢 Active':st==='pending'?'🟡 Pending':'🔴 Suspended',st==='active'?'green':st==='pending'?'orange':'red')}</td>
+                <td style="font-size:11px">${kyc}</td>
+                <td style="font-size:11px;color:var(--t2)">${joined}</td>
+                <td style="font-size:10px;color:var(--t2)">${active}</td>
+                <td><div style="display:flex;gap:4px"><button class="btn primary sm" onclick="go('adm5')">View</button><button class="btn ghost sm">Edit</button></div></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:9px 13px;display:flex;justify-content:space-between;align-items:center;background:var(--stripe);border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--t2)">Showing 1-6 of 248,450 users</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost sm">Verify Selected</button>
+            <button class="btn warning sm">Suspend</button>
+            <button class="btn dark sm">📤 Export</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Compliance Officer view · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-4: KYC VERIFICATION
+═══════════════════════════════════ */
+screens.adm4=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm4')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body" style="padding:12px">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">KYC Verification Queue</div>
+        <div style="display:flex;gap:5px">${badge('12 Pending','orange')}${badge('45 Approved Today','green')}${badge('3 Rejected','red')}</div>
+        <button class="btn primary sm" style="margin-left:auto">🤖 Batch AI Approve (8 ready)</button>
+      </div>
+      <div style="display:flex;gap:10px;height:560px">
+        <!-- Left queue -->
+        <div class="card" style="width:260px;flex-shrink:0;overflow:hidden;display:flex;flex-direction:column">
+          <div class="card-hdr">Pending Queue
+            <select style="font-size:9px;border:1px solid var(--border);border-radius:5px;padding:1px 5px;font-family:inherit"><option>Oldest First</option></select>
+          </div>
+          <div style="overflow-y:auto;flex:1;scrollbar-width:none">
+            ${[{n:'Amina Nakamya',role:'Farmer',t:'4 hours ago',docs:'NID, Selfie'},{n:'Nakato Foods Ltd',role:'SME',t:'6 hours ago',docs:'NID, Business Reg, License',pri:true},{n:'Peter Ochieng',role:'Transport',t:'8 hours ago',docs:'NID, License'},{n:'Grace Farm Coop',role:'Farmer',t:'1 day ago',docs:'NID, Coop Certificate',pri:true},{n:'Mary Atim',role:'Consumer',t:'2 days ago',docs:'NID, Selfie'}].map(({n,role,t,docs,pri},i)=>`
+            <div onclick="this.style.background='var(--indigoL)'" style="padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;background:${i===0?'var(--indigoL)':''};">
+              ${pri?`<div style="font-size:8px;color:var(--orange);font-weight:700;margin-bottom:2px">⚡ PRIORITY</div>`:''}
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+                <div style="font-size:12px;font-weight:700;color:var(--t1)">${n}</div>
+                ${badge(role,role==='SME'?'orange':role==='Farmer'?'green':role==='Transport'?'teal':'blue')}
+              </div>
+              <div style="font-size:9px;color:var(--t2)">${docs}</div>
+              <div style="font-size:9px;color:var(--t3);margin-top:2px">⏰ ${t}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Right workspace -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+            <div class="card" style="padding:11px 13px">
+              <div class="section-title" style="font-size:11px">Amina Nakamya — Farmer KYC</div>
+              ${[['Full Name','Amina Rose Nakamya'],['Phone','+256 772 XXX XXX'],['NIN','CF123456789ABC'],['Location','Mukono District'],['Submitted','12 Apr 2026, 9:42 AM']].map(([l,v])=>`
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+                <span style="font-size:10px;color:var(--t2)">${l}</span>
+                <span style="font-size:10px;font-weight:600;color:var(--t1)">${v}</span>
+              </div>`).join('')}
+            </div>
+            <div class="card" style="padding:11px 13px">
+              <div class="section-title" style="font-size:11px">Fraud Check Results</div>
+              ${[['Duplicate NIN check','✅ No duplicate found','green'],['Sanctions list check','✅ Not on list','green'],['Device fingerprint','⚠️ Phone in 2 accounts','orange'],['Photo match (AI)','✅ 91% confidence match','green']].map(([l,v,c])=>`
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+                <span style="font-size:10px;color:var(--t2)">${l}</span>
+                <span style="font-size:10px;font-weight:600;color:${c==='green'?'var(--green)':'var(--orange)'}">${v}</span>
+              </div>`).join('')}
+            </div>
+          </div>
+          <!-- Document viewer -->
+          <div class="card" style="flex:1;overflow:hidden">
+            <div class="card-hdr">Document Review
+              <div style="display:flex;gap:5px">${['NID Front','NID Back','Selfie + ID'].map((t,i)=>`<button class="chip${i===0?' on':''}" style="font-size:9px;padding:2px 8px">${t}</button>`).join('')}</div>
+            </div>
+            <div style="display:flex;gap:12px;padding:12px;height:calc(100% - 42px)">
+              <div style="flex:1;background:var(--bg);border-radius:9px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);position:relative">
+                <div style="text-align:center"><div style="font-size:40px;margin-bottom:4px">🪪</div><div style="font-size:11px;color:var(--t2)">National ID — Front</div><div style="font-size:10px;color:var(--t3)">Image placeholder</div></div>
+                <div style="position:absolute;bottom:8px;right:8px;display:flex;gap:4px"><button class="btn dark sm">🔍 Zoom</button><button class="btn dark sm">🔄</button></div>
+              </div>
+              <div style="width:200px;flex-shrink:0">
+                <div style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:8px">OCR Extracted Data</div>
+                ${[['Name on ID','Amina R. Nakamya','✅'],['ID Number','CF123456789ABC','✅'],['Date of Birth','1992-03-15','✅'],['Expiry','2028-03-14','✅']].map(([l,v,ok])=>`
+                <div style="padding:5px 0;border-bottom:1px solid var(--border)">
+                  <div style="font-size:9px;color:var(--t2)">${l}</div>
+                  <div style="display:flex;justify-content:space-between"><span style="font-size:10px;font-weight:600">${v}</span><span style="font-size:10px">${ok}</span></div>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>
+          <!-- Checklist + Decision -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+            <div class="card" style="padding:11px 13px">
+              <div class="section-title" style="font-size:11px">Verification Checklist</div>
+              ${[['Document clear and legible',true],['Name matches registration',true],['ID not expired',true],['Photo matches selfie',true],['No duplicate detected',false]].map(([t,done])=>`
+              <div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid var(--border)">
+                <div style="width:16px;height:16px;border-radius:4px;border:1.5px solid ${done?'var(--green)':'var(--border)'};background:${done?'var(--greenL)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  ${done?'<span style="font-size:9px;color:var(--green)">✓</span>':''}
+                </div>
+                <span style="font-size:10px;color:${done?'var(--t1)':'var(--t2)'}">${t}</span>
+              </div>`).join('')}
+            </div>
+            <div class="card" style="padding:11px 13px">
+              <div class="section-title" style="font-size:11px">Decision</div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <button class="btn success md full" style="font-size:12px">✅ Approve Full KYC</button>
+                <button class="btn warning md full" style="font-size:12px">🟡 Approve Basic Only</button>
+                <button class="btn danger md full" style="font-size:12px">❌ Reject</button>
+              </div>
+              <div style="margin-top:8px">
+                <div class="input-field" style="height:28px;font-size:10px;color:var(--t3)">Rejection reason (if applicable)...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Compliance Officer · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-5: USER DETAIL
+═══════════════════════════════════ */
+screens.adm5=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm5')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+        <button class="btn ghost sm" onclick="go('adm3')">← Back to Directory</button>
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">John Mukasa — USR-4519</div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn ghost md">Edit</button><button class="btn danger md">Suspend</button><button class="btn dark md">View as User</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:12px">
+        <!-- Profile card -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:14px;text-align:center">
+            <div style="width:60px;height:60px;border-radius:50%;background:var(--indigoL);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px">🧑</div>
+            <div style="font-size:15px;font-weight:800;color:var(--t1)">John Mukasa</div>
+            <div style="font-size:11px;color:var(--t2);margin-bottom:8px">USR-4519 · Transport Driver</div>
+            <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
+              ${badge('🟢 Active','green')}${badge('Full KYC ✅','green')}${badge('Transport','teal')}
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px">
+              ${[['Total Trips','1,245'],['Total GMV','UGX 3.2M'],['Disputes','1'],['Rating','⭐ 4.9']].map(([l,v])=>`
+              <div style="background:var(--bg);border-radius:8px;padding:7px"><div style="font-size:9px;color:var(--t2)">${l}</div><div style="font-size:13px;font-weight:700;color:var(--t1)">${v}</div></div>`).join('')}
+            </div>
+          </div>
+          <div class="card" style="padding:12px 14px">
+            <div class="section-title" style="font-size:11px">Quick Info</div>
+            ${[['Phone','+256 772 XXX XXX'],['Location','Kampala'],['Joined','8 January 2026'],['Last Active','Just now'],['Device','Samsung Galaxy A54'],['2FA','Enabled ✅']].map(([l,v])=>`
+            <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:10px;color:var(--t2)">${l}</span>
+              <span style="font-size:10px;font-weight:600;color:var(--t1)">${v}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Tabbed detail -->
+        <div class="card" style="overflow:hidden">
+          <div style="display:flex;border-bottom:1px solid var(--border)">
+            ${['Activity','Transactions','Orders','Communications','Documents','Security'].map((t,i)=>`
+            <button style="padding:10px 14px;border:none;background:transparent;cursor:pointer;font-size:11px;color:${i===0?'var(--indigo)':'var(--t2)'};border-bottom:2px solid ${i===0?'var(--indigo)':'transparent'};font-weight:${i===0?700:400};font-family:inherit">${t}</button>`).join('')}
+          </div>
+          <div style="padding:12px 14px;overflow-y:auto;max-height:460px;scrollbar-width:none">
+            <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px">Activity Timeline</div>
+            ${[{i:'🏍️',t:'Delivery completed: Order #OL-7845 → Bukoto',s:'UGX 3,500 earned',tm:'10:32 AM · IP: 197.x.x.x'},
+               {i:'📱',t:'Login from Samsung Galaxy A54','s':'Kampala, Uganda',tm:'7:02 AM · New device'},
+               {i:'💰',t:'Payout received: UGX 285,000','s':'MTN MoMo 077XXXXXXX',tm:'Yesterday, 11PM'},
+               {i:'⭐',t:'Customer rating received: 5★','s':'From Sarah K.',tm:'Yesterday, 4:15 PM'},
+               {i:'📋',t:'Vehicle inspection submitted','s':'UDN 123K — All OK',tm:'Yesterday, 7:01 AM'},
+            ].map(({i,t,s,tm})=>`
+            <div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);align-items:flex-start">
+              <div style="width:30px;height:30px;border-radius:9px;background:var(--indigoL);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${i}</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600;color:var(--t1)">${t}</div>
+                <div style="font-size:10px;color:var(--t2)">${s}</div>
+                <div style="font-size:9px;color:var(--t3);margin-top:2px">${tm}</div>
+              </div>
+            </div>`).join('')}
+            <div style="margin-top:10px"><button class="btn ghost sm">📥 Export Activity Log</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Compliance Officer · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-6: FINANCIAL DASHBOARD
+═══════════════════════════════════ */
+screens.adm6=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm6')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Financial Command Center</div>
+        <div style="display:flex;gap:6px">
+          ${['Today','This Week','This Month'].map((t,i)=>`<button class="chip${i===2?' on':''}">${t}</button>`).join('')}
+          <button class="btn primary md">📥 Export to Accounting</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px">
+        ${[{l:'Total GMV',v:'UGX 2.45B',c:'var(--indigo)'},{l:'Commission Earned',v:'UGX 85.7M',c:'var(--green)'},{l:'Escrow Balance',v:'UGX 320M',c:'var(--blue)'},{l:'Wallet Balances',v:'UGX 145M',c:'var(--teal)'},{l:'Pending Payouts',v:'UGX 198M',c:'var(--orange)'},{l:'Refunds',v:'UGX 1.2M',c:'var(--red)'}].map(({l,v,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:14px;color:${c}">${v}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:10px">
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title">Revenue Breakdown (Monthly)</div>
+          ${barchart([{d:'Farmer',v:5,c:'var(--greenM)'},{d:'B2B',v:3,c:'var(--teal)'},{d:'B2C',v:1.5,c:'var(--blue)'},{d:'Transport',v:7,c:'var(--orange)'},{d:'Subscriptions',v:4,c:'var(--purple)'},{d:'Data',v:2,c:'var(--indigo)'},{d:'FX',v:2.5,c:'var(--gold)'}],8)}
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            ${[['Farmer Supply (5%)','UGX 34M'],['B2B Trade (2-5%)','UGX 12M'],['B2C (1.5%)','UGX 18M'],['Transport (5-10%)','UGX 21M']].map(([l,v])=>`
+            <div style="font-size:9px;color:var(--t2)">${l}: <strong style="color:var(--t1)">${v}</strong></div>`).join('')}
+          </div>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title">Payment Gateway Health</div>
+          ${[{g:'MTN Mobile Money',s:98.5,v:'UGX 1.2B',ms:'45ms',c:'var(--greenM)'},{g:'Airtel Money',s:97.2,v:'UGX 620M',ms:'52ms',c:'var(--greenM)'},{g:'M-Pesa',s:99.1,v:'UGX 280M',ms:'38ms',c:'var(--greenM)'},{g:'Bank Transfer',s:95.8,v:'UGX 350M',ms:'1.2s',c:'var(--orange)'}].map(({g,s,v,ms,c})=>`
+          <div style="margin-bottom:9px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
+              <span style="font-weight:600">${g}</span>
+              <div style="display:flex;gap:7px">
+                <span style="color:${c};font-weight:700">${s}%</span>
+                <span style="color:var(--t3)">${ms}</span>
+                <span style="color:var(--t2)">${v}</span>
+              </div>
+            </div>
+            ${lineprog(s,c)}
+          </div>`).join('')}
+        </div>
+      </div>
+      <!-- Escrow monitor -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title">Escrow Monitor</div>
+          ${[['0-24 hours','UGX 185M','298 holds','var(--greenM)'],['24-48 hours','UGX 105M','142 holds','var(--orange)'],['48-72 hours','UGX 28M','47 holds','var(--orangeD)'],['> 72 hours ⚠️','UGX 2M','3 holds','var(--red)']].map(([l,v,cnt,c])=>`
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:10px;color:var(--t2)">${l}</span>
+            <div style="text-align:right">
+              <div style="font-size:11px;font-weight:700;color:${c}">${v}</div>
+              <div style="font-size:9px;color:var(--t3)">${cnt}</div>
+            </div>
+          </div>`).join('')}
+          <button class="btn danger sm" style="margin-top:9px;width:100%">🔍 Investigate >72h Holds</button>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title">Quick Financial Actions</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${[['💸','Process Mass Payout','adm8','UGX 198M pending'],['📊','Commission Report','adm7',''],['🧾','Tax Summary','adm9',''],['📥','Export Financials','adm9','CSV/PDF']].map(([i,l,s,note])=>`
+            <button onclick="go('${s}')" style="width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit">
+              <span style="font-size:16px">${i}</span>
+              <span style="font-size:12px;font-weight:600;color:var(--t1);flex:1">${l}</span>
+              ${note?`<span style="font-size:9px;color:var(--t2)">${note}</span>`:''}
+            </button>`).join('')}
+          </div>
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <div class="section-title">Tax Liability Summary</div>
+          ${[['VAT Collected (18%)','UGX 18.4M'],['WHT on Commission (6%)','UGX 5.1M'],['Total Tax Liability','UGX 23.5M'],['Remitted to URA','UGX 20.2M'],['Outstanding','UGX 3.3M']].map(([l,v],i)=>`
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:10px;color:var(--t2)">${l}</span>
+            <span style="font-size:11px;font-weight:${i>=3?700:600};color:${i===4?'var(--orange)':i===3?'var(--green)':'var(--t1)'}">${v}</span>
+          </div>`).join('')}
+          <button class="btn primary sm" style="margin-top:9px;width:100%" onclick="go('adm9')">Generate Tax Report</button>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">CFO View · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-7: COMMISSION CONFIG
+═══════════════════════════════════ */
+screens.adm7=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm7')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="background:var(--orangeL);border:1px solid rgba(255,152,0,.3);border-radius:9px;padding:9px 13px;display:flex;gap:8px;align-items:center;margin-bottom:12px">
+        <span style="font-size:16px">⚠️</span>
+        <span style="font-size:12px;color:var(--orangeD)"><strong>Critical:</strong> Changes to commission rates affect all active transactions. CFO approval required.</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">
+            <div style="font-size:14px;font-weight:700;color:var(--t1)">Commission Structure</div>
+            <button class="btn primary md">+ Add Rate</button>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <table class="data-table">
+              <thead><tr><th>Transaction Type</th><th>Current Rate</th><th>Applied To</th><th>Eff. Date</th><th>Modified By</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${[{t:'Farmer Supply Aggregation',r:'5%',a:'Farmgate value',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'Warehouse → SME/Glossary',r:'2%',a:'Wholesale value',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'SME/Glossary → Consumer',r:'1.5%',a:'Retail value',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'Transport — Farm Pickup',r:'10%',a:'Logistics fee',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'Transport — Last-Mile',r:'5-10%',a:'Delivery fee',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'SME Monthly Subscription',r:'USD 10-50',a:'Per SME/mo',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'AI Advisory Subscription',r:'USD 2-10',a:'Per user/mo',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                   {t:'Financial Services',r:'2-5%',a:'Transaction value',d:'1 Jan 2026',m:'Moses Opio',st:'active'},
+                ].map(({t,r,a,d,m,st})=>`
+                <tr>
+                  <td style="font-weight:600">${t}</td>
+                  <td class="mono" style="font-weight:700;color:var(--indigo)">${r}</td>
+                  <td style="font-size:10px;color:var(--t2)">${a}</td>
+                  <td style="font-size:10px;color:var(--t2)">${d}</td>
+                  <td style="font-size:10px;color:var(--t2)">${m}</td>
+                  <td>${badge('Active','green')}</td>
+                  <td><button class="btn ghost sm">Edit</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <!-- Simulation tool -->
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">💡 Commission Simulator</div>
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;color:var(--t2);margin-bottom:4px">Transaction Type</div>
+              <div class="input-field">B2C Consumer Sales ▾</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Current Rate</div><div class="input-field mono" style="background:var(--bg)">1.5%</div></div>
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Proposed Rate</div><div class="input-field">2.0%</div></div>
+            </div>
+            <div style="background:var(--greenL);border-radius:9px;padding:10px 12px;margin-bottom:10px">
+              <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:3px">Projected Revenue Impact</div>
+              <div style="font-size:18px;font-weight:900;color:var(--green)">+UGX 12,500,000</div>
+              <div style="font-size:10px;color:var(--t2)">Per month based on last 90 days</div>
+            </div>
+            <button class="btn primary md full">Submit for CFO Approval</button>
+          </div>
+          <!-- Change log -->
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Change History</div>
+            ${[{d:'1 Jan 2026',t:'B2C: 1.2% → 1.5%',m:'Moses Opio',status:'Approved'},
+               {d:'1 Oct 2025',t:'Transport: 8% → 10%',m:'Jane Otim',status:'Approved'},
+            ].map(({d,t,m,status})=>`
+            <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+              <div style="font-size:11px;font-weight:600;color:var(--t1)">${t}</div>
+              <div style="font-size:9px;color:var(--t2)">${d} · ${m} · ${badge(status,'green')}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">CFO View · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-8: PAYOUT MANAGEMENT
+═══════════════════════════════════ */
+screens.adm8=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm8')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Payout Management</div>
+        <div style="display:flex;gap:6px"><button class="btn success lg">💸 Process All Selected</button><button class="btn ghost md">📅 Schedule</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+        ${[{l:'Farmers Pending',v:'UGX 125M',s:'1,245 payouts',c:'var(--greenM)'},{l:'SMEs / Glossaries',v:'UGX 45M',s:'230 payouts',c:'var(--blue)'},{l:'Transport / Drivers',v:'UGX 28M',s:'87 payouts',c:'var(--teal)'},{l:'Total Pending',v:'UGX 198M',s:'1,562 payouts',c:'var(--orange)'}].map(({l,v,s,c})=>`
+        <div class="stat-card" style="border-top:3px solid ${c}">
+          <div class="stat-lbl">${l}</div>
+          <div class="stat-val" style="font-size:16px;color:${c}">${v}</div>
+          <div class="stat-sub" style="color:var(--t2)">${s}</div>
+        </div>`).join('')}
+      </div>
+      <!-- Filter row -->
+      <div style="display:flex;gap:7px;margin-bottom:9px">
+        <div class="chips">${['All','Farmers','SMEs','Transport','Ready','Processing','Failed'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}</div>
+        <button class="btn ghost sm" style="margin-left:auto">⚙ Filter</button>
+      </div>
+      <div class="card" style="overflow:hidden;margin-bottom:12px">
+        <table class="data-table">
+          <thead><tr><th><input type="checkbox"></th><th>Payee</th><th>Role</th><th>Amount</th><th>Method</th><th>Destination</th><th>Payout Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[{n:'Amina Nakamya',r:'Farmer',amt:'UGX 284,500',m:'MTN MoMo',dest:'077XXXXXXX',d:'18 Apr',st:'ready'},
+               {n:'Nakato Foods Ltd',r:'SME',amt:'UGX 1,245,000',m:'Bank Transfer',dest:'Stanbic XXXX',d:'18 Apr',st:'ready'},
+               {n:'John Mukasa',r:'Transport',amt:'UGX 455,000',m:'MTN MoMo',dest:'077XXXXXXX',d:'18 Apr',st:'processing'},
+               {n:'Grace Farm Coop',r:'Farmer',amt:'UGX 892,000',m:'Airtel Money',dest:'075XXXXXXX',d:'18 Apr',st:'failed'},
+               {n:'E-Katale Nakawa',r:'Glossary',amt:'UGX 2,100,000',m:'Bank Transfer',dest:'DFCU XXXX',d:'18 Apr',st:'ready'},
+            ].map(({n,r,amt,m,dest,d,st})=>`
+            <tr>
+              <td><input type="checkbox"></td>
+              <td style="font-weight:600">${n}</td>
+              <td>${badge(r,r==='Farmer'?'green':r==='SME'?'orange':r==='Transport'?'teal':r==='Glossary'?'purple':'blue')}</td>
+              <td class="mono" style="font-weight:700">${amt}</td>
+              <td style="font-size:11px">${m}</td>
+              <td class="mono" style="font-size:10px;color:var(--t2)">${dest}</td>
+              <td style="font-size:11px;color:var(--t2)">${d}</td>
+              <td>${badge(st==='ready'?'Ready':'st'==='processing'?'Processing':st==='failed'?'Failed':st,st==='ready'?'green':st==='processing'?'blue':'red')}</td>
+              <td><div style="display:flex;gap:4px">
+                <button class="btn ${st==='failed'?'danger':'success'} sm">${st==='failed'?'Retry':'Pay'}</button>
+                ${st==='failed'?`<button class="btn ghost sm">Edit</button>`:''}
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="background:var(--redL);border:1px solid rgba(211,47,47,.2);margin:10px 13px;border-radius:9px;padding:9px 12px">
+          <div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:4px">⚠️ 1 Failed Payout</div>
+          <div style="font-size:10px;color:var(--t2)">Grace Farm Coop — Invalid Airtel Money account. <button class="btn danger sm" style="margin-left:8px">Contact & Retry</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">CFO · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-9: TAX REPORTING
+═══════════════════════════════════ */
+screens.adm9=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm9')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="font-size:16px;font-weight:800;color:var(--t1);margin-bottom:12px">Tax Compliance Center — Uganda 🇺🇬</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px">
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Tax Configuration</div>
+          ${[{t:'VAT (Value Added Tax)',r:'18%',st:'Active'},{t:'Withholding Tax on Commission',r:'6%',st:'Active'},{t:'Digital Services Tax',r:'N/A',st:'Monitoring'},{t:'Local Service Tax',r:'Variable',st:'Active'}].map(({t,r,st})=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+            <div><div style="font-size:12px;color:var(--t1)">${t}</div></div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <div class="mono" style="font-size:12px;font-weight:700;color:var(--indigo)">${r}</div>
+              ${badge(st,st==='Active'?'green':'orange')}
+            </div>
+          </div>`).join('')}
+          <button class="btn ghost sm" style="margin-top:10px;width:100%">Edit Tax Rules</button>
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Tax Collected — April 2026</div>
+          ${[{l:'VAT Collected',v:'UGX 18,450,000',c:'var(--green)'},{l:'WHT Deducted',v:'UGX 5,145,000',c:'var(--blue)'},{l:'Total Tax Liability',v:'UGX 23,595,000',c:'var(--indigo)'},{l:'Paid to URA',v:'UGX 20,200,000',c:'var(--green)'},{l:'Outstanding Balance',v:'UGX 3,395,000',c:'var(--orange)'}].map(({l,v,c})=>`
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <span style="font-size:12px;font-weight:700;color:${c}">${v}</span>
+          </div>`).join('')}
+          <div style="background:var(--orangeL);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:10px;color:var(--orangeD)">⚠️ Outstanding UGX 3.4M due by 30 April 2026</div>
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Report Generator</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px">
+            ${['Monthly VAT Return','Withholding Tax Schedule','Annual Tax Summary','Transaction Tax Breakdown','EFRIS Invoice Report'].map((t,i)=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--t1)">${t}</span>
+              <button class="btn primary sm">Generate</button>
+            </div>`).join('')}
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost md" style="flex:1">📥 Download All</button>
+            <button class="btn dark md" style="flex:1">📧 Send to Accountant</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">CFO View · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-10: FRAUD DETECTION
+═══════════════════════════════════ */
+screens.adm10=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm10')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Fraud & Risk Command Center</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="background:var(--orangeL);border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--orange)">🟡 Platform Risk: Moderate (62/100)</div>
+          <button class="btn primary md">⚙ Rule Engine</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px">
+        <!-- Alerts feed -->
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div class="section-title">Real-Time Fraud Alerts</div>
+          ${[{sev:'red',i:'🔴',t:'Account takeover suspected','s':'User USR-4567 — 5 failed logins, 3 devices in 1 hour',a:'Investigate'},
+             {sev:'red',i:'🔴',t:'Payment anomaly detected','s':'12 transactions of UGX 50,000 each from same IP in Jinja',a:'Block IP'},
+             {sev:'orange',i:'🟡',t:'Unusual listing pattern','s':'Farmer FRM-123 posted 50 listings in 10 minutes',a:'Review'},
+             {sev:'orange',i:'🟡',t:'Review manipulation suspected','s':'15 × 5★ reviews for Glossary GLS-005 in 1 hour',a:'Flag'},
+             {sev:'green',i:'🟢',t:'New device login — high-value SME','s':'Nakato Foods logged in from new device — Wakiso',a:'Monitor'},
+          ].map(({sev,i,t,s,a})=>`
+          <div class="alert-strip ${sev==='red'?'red':sev==='orange'?'orange':'green'}" style="justify-content:space-between">
+            <div style="display:flex;gap:8px;flex:1"><span style="font-size:14px;flex-shrink:0">${i}</span><div><div style="font-size:12px;font-weight:700;color:var(--t1)">${t}</div><div style="font-size:10px;color:var(--t2)">${s}</div></div></div>
+            <div style="display:flex;gap:5px;flex-shrink:0;margin-top:2px">
+              <button class="btn ${sev==='red'?'danger':'warning'} sm">${a}</button>
+              <button class="btn ghost sm">Dismiss</button>
+            </div>
+          </div>`).join('')}
+          <!-- Rule engine -->
+          <div class="card" style="padding:12px 14px">
+            <div class="section-title">Fraud Rule Builder</div>
+            <div style="background:var(--bg);border-radius:9px;padding:10px;font-size:11px;color:var(--t1);font-family:'DM Mono',monospace;margin-bottom:9px;border:1px solid var(--border)">
+              <div style="color:var(--t3);font-size:9px;margin-bottom:5px">Current active rule — FRD-RULE-045</div>
+              <div><span style="color:var(--indigo)">IF</span> transactions_per_hour > 10</div>
+              <div><span style="color:var(--indigo)">AND</span> avg_amount &lt; UGX 10,000</div>
+              <div><span style="color:var(--indigo)">THEN</span> <span style="color:var(--orange)">flag_suspicious</span></div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn ghost sm">+ Add Condition</button>
+              <button class="btn primary sm">Test Rule</button>
+              <button class="btn success sm">Save & Activate</button>
+            </div>
+          </div>
+        </div>
+        <!-- Analytics widgets -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:12px 14px">
+            <div class="section-title">Fraud by Type (30-day)</div>
+            ${[{t:'Payment Fraud',v:42,pct:'42%',c:'var(--red)'},{t:'Identity Fraud',v:28,pct:'28%',c:'var(--orange)'},{t:'Review Manipulation',v:18,pct:'18%',c:'var(--gold)'},{t:'Promo Abuse',v:12,pct:'12%',c:'var(--blue)'}].map(({t,v,pct,c})=>`
+            <div style="margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px">
+                <span>${t}</span><span style="font-weight:700;color:${c}">${pct}</span>
+              </div>
+              ${lineprog(v,c)}
+            </div>`).join('')}
+          </div>
+          <div class="card" style="padding:12px 14px">
+            <div class="section-title">Investigation Workspace</div>
+            <div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:8px">Case: Payment Anomaly — Same IP Jinja</div>
+            ${[['Suspect IP','197.xxx.xxx.45'],['Accounts affected','3 separate users'],['Total suspicious amount','UGX 600,000'],['Device fingerprint','Android, shared'],['Location','Jinja, Uganda']].map(([l,v])=>`
+            <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:10px;color:var(--t2)">${l}</span>
+              <span style="font-size:10px;font-weight:600;color:var(--t1)" class="mono">${v}</span>
+            </div>`).join('')}
+            <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+              <button class="btn danger sm">🔒 Freeze Accounts</button>
+              <button class="btn warning sm">Hold Funds</button>
+              <button class="btn ghost sm">Request KYC</button>
+              <button class="btn dark sm">Report to Authorities</button>
+            </div>
+          </div>
+          <div class="card" style="padding:12px 14px">
+            <div class="section-title">Top Flagged This Week</div>
+            ${[{i:'USR-4567',r:'5 flags','c':'red'},{i:'IP: 197.x.x.45',r:'3 flags','c':'red'},{i:'Device: DEV-8912',r:'2 flags','c':'orange'}].map(({i,r,c})=>`
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+              <span class="mono" style="font-size:11px">${i}</span>
+              ${badge(r,c)}
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Security Officer · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-11: AUDIT LOG
+═══════════════════════════════════ */
+screens.adm11=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm11')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <div style="font-size:16px;font-weight:800;color:var(--t1)">Audit Trail</div>
+          <div style="font-size:11px;color:var(--t2)">Every action · Every admin · Every timestamp · Immutable</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost md">📥 Export Report</button>
+          <button class="btn primary md">📋 Compliance Report</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="height:32px;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:11px;color:var(--t3);flex:1;min-width:200px">🔍 Search audit entries...</div>
+        ${['Date Range','Admin User','Action Type','Affected Resource','IP Address'].map(l=>`<div class="input-field" style="font-size:10px;width:130px">${l} ▾</div>`).join('')}
+      </div>
+      <div style="background:var(--greenL);border:1px solid rgba(46,125,50,.2);border-radius:9px;padding:8px 13px;display:flex;gap:8px;align-items:center;margin-bottom:10px">
+        <span>🔒</span>
+        <span style="font-size:11px;color:var(--green)">Audit log is tamper-proof — stored on immutable ledger. Retention: 7 years (Uganda regulatory requirement). Last archive: 15 April 2026.</span>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <table class="data-table">
+          <thead><tr><th>Timestamp</th><th>Admin</th><th>Category</th><th>Action</th><th>Resource</th><th>IP Address</th><th>Change</th></tr></thead>
+          <tbody>
+            ${[{ts:'2026-04-15 10:41:32.847',a:'Moses Opio (ADM-001)',cat:'Financial',act:'Changed B2C commission rate',res:'COMMISSION-B2C',ip:'197.x.x.12',ch:'1.5% → 2.0%'},
+               {ts:'2026-04-15 10:38:11.203',a:'Grace Otim (ADM-003)',cat:'User Management',act:'Approved KYC for Amina Nakamya',res:'USR-4521',ip:'197.x.x.14',ch:'Unverified → Full KYC'},
+               {ts:'2026-04-15 10:35:44.918',a:'Moses Opio (ADM-001)',cat:'Security',act:'Blocked IP address for fraud',res:'IP: 197.xxx.45',ip:'197.x.x.12',ch:'Status: Blocked'},
+               {ts:'2026-04-15 10:28:03.551',a:'Jane Akello (ADM-007)',cat:'Content',act:'Activated flash sale promotion',res:'PROMO-2026-045',ip:'197.x.x.20',ch:'Status: Draft → Active'},
+               {ts:'2026-04-15 10:15:28.004',a:'Moses Opio (ADM-001)',cat:'Configuration',act:'Modified escrow hold period',res:'SYS-CONFIG',ip:'197.x.x.12',ch:'24h → 48h'},
+            ].map(({ts,a,cat,act,res,ip,ch})=>`
+            <tr>
+              <td class="mono" style="font-size:9px;color:var(--t2);white-space:nowrap">${ts}</td>
+              <td style="font-size:11px;font-weight:600">${a}</td>
+              <td>${badge(cat,cat==='Financial'?'green':cat==='Security'?'red':cat==='User Management'?'blue':cat==='Configuration'?'orange':'purple')}</td>
+              <td style="font-size:11px">${act}</td>
+              <td class="mono" style="font-size:10px;color:var(--t2)">${res}</td>
+              <td class="mono" style="font-size:10px;color:var(--t2)">${ip}</td>
+              <td style="font-size:10px;color:var(--indigo);font-weight:600">${ch}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="padding:8px 13px;background:var(--stripe);border-top:1px solid var(--border);font-size:10px;color:var(--t2)">
+          Showing 1-5 of 248,450 audit entries · All entries cryptographically signed
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Compliance Officer · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-12: PRODUCT CATALOGUE CMS
+═══════════════════════════════════ */
+screens.adm12=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm12')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body" style="padding:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Product Catalogue Management</div>
+        <div style="display:flex;gap:6px"><button class="btn primary md">+ Add Product</button><button class="btn dark md">📥 Bulk Import</button></div>
+      </div>
+      <div style="display:flex;gap:10px;height:560px">
+        <!-- Category tree -->
+        <div class="card" style="width:200px;flex-shrink:0;overflow:hidden">
+          <div class="card-hdr">Categories <button class="btn primary sm">+ Add</button></div>
+          <div style="overflow-y:auto;flex:1;scrollbar-width:none">
+            ${[{n:'Fresh Produce',sub:['Vegetables','Fruits','Herbs'],cnt:1240},{n:'Grains & Flours',sub:['Maize','Rice','Beans'],cnt:380},{n:'Processed Foods',sub:['Oils','Sauces','Snacks'],cnt:520},{n:'Dairy & Eggs',sub:['Milk','Eggs','Cheese'],cnt:145},{n:'Beverages',sub:['Juices','Water','Sodas'],cnt:210}].map(({n,sub,cnt},i)=>`
+            <div style="border-bottom:1px solid var(--border)">
+              <div style="padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:${i===0?'var(--indigoL)':''}">
+                <span style="font-size:12px;font-weight:600;color:${i===0?'var(--indigo)':'var(--t1)'}">${n}</span>
+                <span style="font-size:9px;color:var(--t3)">${cnt}</span>
+              </div>
+              ${i===0?sub.map(s=>`<div style="padding:5px 12px 5px 22px;font-size:11px;color:var(--t2);cursor:pointer;border-bottom:1px solid var(--border)">↳ ${s}</div>`).join(''):''}
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Product table -->
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;gap:7px">
+            <div style="flex:1;height:32px;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t3)">🔍 Search products by name, SKU...</div>
+            <div class="chips">${['All','Active','Inactive','Flagged'].map((t,i)=>`<button class="chip${i===0?' on':''}">${t}</button>`).join('')}</div>
+          </div>
+          <div class="card" style="overflow:hidden;flex:1">
+            <table class="data-table" style="font-size:11px">
+              <thead><tr><th>Photo</th><th>Product Name</th><th>SKU</th><th>Category</th><th>Base Price</th><th>Status</th><th>Listed By</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${[{e:'🥬',n:'E-Katale Sukuma Wiki — 500g',sku:'EK-VEG-001',cat:'Vegetables',p:'UGX 2,500',st:'active',by:'Warehouse'},
+                   {e:'🍅',n:'Fresh Tomatoes — 500g',sku:'EK-VEG-012',cat:'Vegetables',p:'UGX 1,800',st:'active',by:'Warehouse'},
+                   {e:'🌽',n:'E-Katale Maize Flour — 1kg',sku:'EK-GRN-001',cat:'Grains',p:'UGX 3,200',st:'active',by:'Warehouse'},
+                   {e:'🥛',n:'Dairy Fresh Milk — 500ml',sku:'EK-DAI-004',cat:'Dairy',p:'UGX 4,500',st:'active',by:'SME'},
+                   {e:'🧅',n:'Red Onions — 1kg',sku:'EK-VEG-008',cat:'Vegetables',p:'UGX 2,200',st:'flagged',by:'Farmer'},
+                ].map(({e,n,sku,cat,p,st,by})=>`
+                <tr>
+                  <td><div style="width:30px;height:30px;background:var(--greenL);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px">${e}</div></td>
+                  <td style="font-weight:600">${n}</td>
+                  <td class="mono" style="font-size:9px;color:var(--t2)">${sku}</td>
+                  <td>${badge(cat,'green')}</td>
+                  <td class="mono" style="font-weight:700">${p}</td>
+                  <td>${badge(st==='active'?'Active':st==='flagged'?'⚠️ Flagged':'Inactive',st==='active'?'green':st==='flagged'?'orange':'gray')}</td>
+                  <td style="font-size:11px;color:var(--t2)">${by}</td>
+                  <td><div style="display:flex;gap:4px"><button class="btn primary sm">Edit</button><button class="btn ghost sm">Deactivate</button></div></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Content Manager · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-13: PROMOTIONS CMS
+═══════════════════════════════════ */
+screens.adm13=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm13')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Marketing & Promotions</div>
+        <button class="btn primary lg">+ Create Promotion</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="overflow:hidden">
+            <div class="card-hdr">Active Promotions (6)</div>
+            ${[{n:'End-of-Day Flash Sale',t:'Flash Sale',d:'40% off',u:'1,245 used',st:'active',exp:'Daily 6PM'},
+               {n:'New User Welcome Bonus',t:'Fixed Amount',d:'UGX 5,000 off',u:'892 used',st:'active',exp:'Ongoing'},
+               {n:'Maize Flour Bundle',t:'Bundle Offer',d:'Buy 2 get 1',u:'234 used',st:'active',exp:'20 Apr'},
+               {n:'Weekend Free Delivery',t:'Free Delivery',d:'Orders >UGX 50K',u:'3,421 used',st:'active',exp:'Weekends'},
+            ].map(({n,t,d,u,st,exp})=>`
+            <div style="padding:10px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--t1)">${n}</div>
+                <div style="font-size:10px;color:var(--t2);display:flex;gap:8px;margin-top:2px">${badge(t,'blue')} <span>${d}</span> <span>· ${u}</span> <span>· Expires: ${exp}</span></div>
+              </div>
+              <div style="display:flex;gap:5px">${badge('Active','green')}<button class="btn ghost sm">Edit</button><button class="btn danger sm">Pause</button></div>
+            </div>`).join('')}
+          </div>
+          <!-- Promotion builder -->
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Promotion Builder</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Type</div><div class="input-field">Flash Sale ▾</div></div>
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Target Audience</div><div class="input-field">All Users ▾</div></div>
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Discount Value</div><div class="input-field">40% off ▾</div></div>
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Validity</div><div class="input-field">18 Apr – 20 Apr ▾</div></div>
+            </div>
+            <div style="margin-bottom:8px"><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Promo Code</div><div style="display:flex;gap:6px"><div class="input-field" style="flex:1">EKAT40</div><button class="btn primary sm">Generate</button></div></div>
+            <div style="display:flex;gap:6px">
+              <button class="btn success md" style="flex:1">Activate Promotion</button>
+              <button class="btn ghost md" style="flex:1">Preview in App</button>
+            </div>
+          </div>
+        </div>
+        <!-- Push notification + banner -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Push Notification Campaign</div>
+            <div style="margin-bottom:8px"><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Message</div><div style="height:60px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:11px;color:var(--t3)">⚡ Flash Sale! Fresh produce up to 40% OFF. Order now...</div></div>
+            <div style="margin-bottom:8px"><div style="font-size:10px;color:var(--t2);margin-bottom:4px">Target Segment</div><div class="input-field" style="height:30px;font-size:11px">All Active Users (52,000) ▾</div></div>
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              <div style="flex:1"><div style="font-size:10px;color:var(--t2);margin-bottom:3px">Send Time</div><div class="input-field" style="height:30px;font-size:11px">Schedule ▾</div></div>
+              <div style="flex:1"><div style="font-size:10px;color:var(--t2);margin-bottom:3px">Frequency</div><div class="input-field" style="height:30px;font-size:11px">Once only ▾</div></div>
+            </div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:10px;color:var(--t2)">
+              Estimated reach: <strong style="color:var(--indigo)">52,000 users</strong> · Avg open rate: 34% · Expected conversions: ~1,200
+            </div>
+            <button class="btn primary md full">📱 Send Notification</button>
+          </div>
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">In-App Banner Management</div>
+            <div style="background:var(--bg);border-radius:9px;height:70px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);margin-bottom:8px;font-size:11px;color:var(--t3)">📸 Upload Banner Image (800×200px)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:3px">Position</div><div class="input-field" style="height:30px;font-size:11px">Home Top ▾</div></div>
+              <div><div style="font-size:10px;color:var(--t2);margin-bottom:3px">A/B Test</div><div class="input-field" style="height:30px;font-size:11px">Disabled ▾</div></div>
+            </div>
+            <button class="btn success sm" style="margin-top:8px;width:100%">Publish Banner</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Content Manager · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-14: REVIEW MODERATION
+═══════════════════════════════════ */
+screens.adm14=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm14')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Review Moderation</div>
+        <div style="display:flex;gap:6px">${badge('18 Pending','orange')}${badge('5 Flagged','red')}<button class="btn primary md">Batch Approve</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${[{n:'Sarah Nakamya',prod:'Sukuma Wiki 500g',stars:'⭐⭐⭐⭐⭐',txt:'"Very fresh, kids loved it. Will order again!"',vp:true,ai:'Likely genuine (94%)',ai_c:'green'},
+           {n:'Anonymous User',prod:'E-Katale Nakawa',stars:'⭐',txt:'"Terrible service. Seller is a fraud! Do not buy!"',vp:false,ai:'Possible competitor attack (78%)',ai_c:'red'},
+           {n:'Patrick Olara',prod:'Maize Flour 1kg',stars:'⭐⭐⭐⭐',txt:'"Good quality, delivery was slightly late but fine."',vp:true,ai:'Likely genuine (89%)',ai_c:'green'},
+           {n:'New User #1',prod:'E-Katale Kampala',stars:'⭐⭐⭐⭐⭐',txt:'"Amazing shop great service perfect 10/10!"',vp:false,ai:'Possible manipulation (45%)',ai_c:'orange'}
+        ].map(({n,prod,stars,txt,vp,ai,ai_c})=>`
+        <div class="card" style="padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <div><div style="font-size:12px;font-weight:700;color:var(--t1)">${n}</div><div style="font-size:10px;color:var(--t2)">${prod}</div></div>
+            <div style="font-size:14px">${stars}</div>
+          </div>
+          <div style="font-size:12px;color:var(--t1);margin-bottom:8px;font-style:italic">${txt}</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+            ${badge(vp?'✅ Verified Purchase':'⚠️ Unverified',vp?'green':'orange')}
+            ${badge(ai,ai_c)}
+          </div>
+          <div style="display:flex;gap:5px">
+            <button class="btn success sm">✅ Approve</button>
+            <button class="btn danger sm">❌ Reject</button>
+            <button class="btn warning sm">🚩 Flag</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="watermark">Content Manager · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-15: DISPUTE CENTER
+═══════════════════════════════════ */
+screens.adm15=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm15')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body" style="padding:12px">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:var(--t1)">Dispute Resolution Center</div>
+        <div style="display:flex;gap:5px">${badge('3 Open','red')}${badge('45 Resolved This Month','green')}${badge('Avg: 4.2h resolution','blue')}</div>
+      </div>
+      <div style="display:flex;gap:10px;height:560px">
+        <!-- Dispute queue -->
+        <div class="card" style="width:280px;flex-shrink:0;overflow:hidden;display:flex;flex-direction:column">
+          <div style="display:flex;border-bottom:1px solid var(--border)">
+            ${['Open (3)','In Progress','Escalated','Resolved'].map((t,i)=>`<button style="flex:1;padding:8px 4px;border:none;background:transparent;cursor:pointer;font-size:9px;border-bottom:2px solid ${i===0?'var(--red)':'transparent'};color:${i===0?'var(--red)':'var(--t2)'};font-weight:${i===0?700:400};font-family:inherit">${t}</button>`).join('')}
+          </div>
+          <div style="overflow-y:auto;flex:1;scrollbar-width:none">
+            ${[{id:'DSP-0089',fby:'Sarah N. (Buyer)',against:'E-Katale Kampala',issue:'Order not delivered',sev:'High',t:'2 hours ago'},
+               {id:'DSP-0088',fby:'John M. (SME)',against:'Transport Driver',issue:'Damaged goods in transit',sev:'Medium',t:'5 hours ago'},
+               {id:'DSP-0087',fby:'Amina N. (Farmer)',against:'Warehouse',issue:'Incorrect weight measurement',sev:'Low',t:'1 day ago'},
+            ].map(({id,fby,against,issue,sev,t},i)=>`
+            <div style="padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;background:${i===0?'var(--indigoL)':''}">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                <span class="mono" style="font-size:9px;color:var(--t2)">${id}</span>
+                ${badge(sev,sev==='High'?'red':sev==='Medium'?'orange':'blue')}
+              </div>
+              <div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:2px">${issue}</div>
+              <div style="font-size:9px;color:var(--t2)">${fby} vs. ${against}</div>
+              <div style="font-size:9px;color:var(--t3);margin-top:2px">⏰ ${t}</div>
+              <button class="btn primary sm" style="margin-top:6px;width:100%">Take Case</button>
+            </div>`).join('')}
+          </div>
+        </div>
+        <!-- Workspace -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden">
+          <div class="card" style="padding:12px 14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:var(--t1)">DSP-0089 — Order Not Delivered</div>
+                <div style="font-size:10px;color:var(--t2);margin-top:2px">Filed 2 hours ago · Sarah Nakamya vs. E-Katale Kampala Central</div>
+              </div>
+              <div style="display:flex;gap:5px">
+                <button class="btn ghost sm">📞 Contact Buyer</button>
+                <button class="btn ghost sm">📞 Contact Seller</button>
+                <button class="btn ghost sm">📞 Contact Driver</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;flex:1;overflow:hidden">
+            <!-- Evidence & timeline -->
+            <div style="flex:1;display:flex;flex-direction:column;gap:9px;overflow-y:auto;scrollbar-width:none">
+              <div class="card" style="padding:12px 14px">
+                <div class="section-title" style="font-size:11px">Order Timeline</div>
+                ${[{t:'2:15 PM','e':'Order placed by Sarah (#OL-7845)','c':'green'},
+                   {t:'2:18 PM','e':'E-Katale Kampala accepted order','c':'green'},
+                   {t:'2:32 PM','e':'Order packed and ready','c':'green'},
+                   {t:'2:45 PM','e':'Rider John assigned','c':'green'},
+                   {t:'3:30 PM','e':'Rider marked delivered — OTP not confirmed','c':'orange'},
+                   {t:'3:45 PM','e':'Customer reports non-delivery','c':'red'},
+                ].map(({t,e,c})=>`
+                <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">
+                  <div class="mono" style="font-size:9px;color:var(--t3);flex-shrink:0;width:45px">${t}</div>
+                  <div style="font-size:11px;color:${c==='red'?'var(--red)':c==='orange'?'var(--orange)':'var(--t1)'}">${e}</div>
+                </div>`).join('')}
+              </div>
+              <div class="card" style="padding:12px 14px">
+                <div class="section-title" style="font-size:11px">Evidence</div>
+                <div style="display:flex;gap:8px">
+                  ${[['📸','Delivery photo','By Rider — suspicious'],['📋','Chat logs','Buyer-Rider communication']].map(([i,l,s])=>`
+                  <div style="flex:1;background:var(--bg);border-radius:9px;padding:10px;text-align:center;border:1px solid var(--border);cursor:pointer">
+                    <div style="font-size:22px;margin-bottom:4px">${i}</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--t1)">${l}</div>
+                    <div style="font-size:9px;color:var(--t2)">${s}</div>
+                  </div>`).join('')}
+                </div>
+              </div>
+            </div>
+            <!-- Actions panel -->
+            <div style="width:230px;flex-shrink:0;display:flex;flex-direction:column;gap:9px">
+              <div class="card" style="padding:12px 14px">
+                <div class="section-title" style="font-size:11px">Admin Actions</div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  ${[['💰 Issue Full Refund','danger'],['💰 Issue Partial Refund','warning'],['✅ Release Escrow to Seller','ghost'],['🎁 Issue Voucher/Credits','ghost'],['❌ Cancel Order','danger']].map(([l,c])=>`
+                  <button class="btn ${c} sm full">${l}</button>`).join('')}
+                </div>
+              </div>
+              <div class="card" style="padding:12px 14px">
+                <div class="section-title" style="font-size:11px">Resolution Decision</div>
+                <div style="margin-bottom:7px"><div style="font-size:9px;color:var(--t2);margin-bottom:3px">Decision in favor of</div><div style="display:flex;gap:5px">${['Buyer','Seller','Split'].map((t,i)=>`<button class="chip${i===0?' on':''}" style="font-size:9px;flex:1">${t}</button>`).join('')}</div></div>
+                <div style="margin-bottom:7px"><div style="font-size:9px;color:var(--t2);margin-bottom:3px">Resolution Summary</div><div style="height:60px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px;font-size:10px;color:var(--t3)">Rider marked delivered without OTP verification. Refund issued to buyer...</div></div>
+                <button class="btn primary md full">✅ Resolve Case</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Support Lead · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-16: RBAC
+═══════════════════════════════════ */
+screens.adm16=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm16')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div><div style="font-size:16px;font-weight:800;color:var(--t1)">Access Control & Permissions</div><div style="font-size:11px;color:var(--t2)">Role-based access management for all GASTER AI staff</div></div>
+        <div style="display:flex;gap:6px"><button class="btn primary md">+ Add Admin</button><button class="btn ghost md">Clone Role</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:12px">
+        <!-- Roles -->
+        <div>
+          <div class="card" style="overflow:hidden;margin-bottom:10px">
+            <div class="card-hdr">Admin Roles</div>
+            ${[{r:'Super Admin',u:2,desc:'Full platform control'},{r:'Operations Manager',u:3,desc:'Day-to-day ops'},{r:'CFO / Finance Officer',u:2,desc:'Financial systems'},{r:'Compliance Officer',u:2,desc:'KYC & regulatory'},{r:'Support Lead',u:4,desc:'Disputes & CS'},{r:'Content Manager',u:3,desc:'CMS & marketing'},{r:'AI / Data Analyst',u:2,desc:'Analytics & models'},{r:'Security Officer',u:1,desc:'Fraud & security'}].map(({r,u,desc},i)=>`
+            <div style="padding:9px 13px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:${i===0?'var(--indigoL)':''}">
+              <div><div style="font-size:12px;font-weight:700;color:${i===0?'var(--indigo)':'var(--t1)'}">${r}</div><div style="font-size:9px;color:var(--t2)">${desc} · ${u} user${u>1?'s':''}</div></div>
+              <button class="btn ghost sm">Edit</button>
+            </div>`).join('')}
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div class="card-hdr">Admin Users</div>
+            ${[{n:'Moses Opio',e:'moses@gaster.ai',r:'Super Admin',last:'Now'},
+               {n:'Grace Otim',e:'grace@gaster.ai',r:'Compliance Officer',last:'1h ago'},
+               {n:'Jane Akello',e:'jane@gaster.ai',r:'Content Manager',last:'30m ago'},
+            ].map(({n,e,r,last})=>`
+            <div style="padding:8px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <div><div style="font-size:11px;font-weight:700;color:var(--t1)">${n}</div><div style="font-size:9px;color:var(--t2)">${e}</div></div>
+              <div style="text-align:right"><div style="font-size:10px;color:var(--t2)">${r}</div><div style="font-size:9px;color:var(--t3)">${last}</div></div>
+            </div>`).join('')}
+            <div style="padding:8px 13px"><button class="btn primary sm">+ Add Admin User</button></div>
+          </div>
+        </div>
+        <!-- Permission matrix -->
+        <div class="card" style="overflow:hidden">
+          <div class="card-hdr">Permission Matrix — Super Admin</div>
+          <div style="overflow-y:auto;max-height:520px;scrollbar-width:none">
+            ${[{cat:'User Management',perms:[['View Users',1],['Edit Users',1],['Approve KYC',1],['Suspend Users',1],['Delete Users',1]]},
+               {cat:'Financial',perms:[['View Transactions',1],['Process Payouts',1],['Modify Commissions',1],['View Tax Reports',1],['Export Financials',1]]},
+               {cat:'Operations',perms:[['View Logistics',1],['Dispatch Vehicles',1],['Manage Inventory',1],['View Orders',1]]},
+               {cat:'Content',perms:[['Edit Products',1],['Manage Promotions',1],['Moderate Reviews',1],['Send Notifications',1]]},
+               {cat:'Security',perms:[['View Audit Logs',1],['Manage Roles',1],['Configure Fraud Rules',1],['View Security Alerts',1]]},
+               {cat:'System',perms:[['System Health',1],['Configure Integrations',1],['API Keys',1],['Manage Backups',1]]},
+            ].map(({cat,perms})=>`
+            <div style="padding:10px 13px;border-bottom:1px solid var(--border)">
+              <div style="font-size:10px;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">${cat}</div>
+              ${perms.map(([p,allowed])=>`
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0">
+                <span style="font-size:11px;color:var(--t1)">${p}</span>
+                <button class="toggle ${allowed?'on':'off'}"></button>
+              </div>`).join('')}
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Super Admin Only · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-17: SYSTEM CONFIG
+═══════════════════════════════════ */
+screens.adm17=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm17')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="background:var(--redL);border:1px solid rgba(211,47,47,.25);border-radius:9px;padding:9px 13px;display:flex;gap:8px;align-items:center;margin-bottom:12px">
+        <span style="font-size:16px">⚠️</span>
+        <span style="font-size:12px;color:var(--red)"><strong>Critical system settings.</strong> Changes may affect all platform operations. All changes are audited and require 2FA confirmation.</span>
+      </div>
+      <div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:12px">
+        ${['General','Transactions','Security','Notifications','API & Integrations'].map((t,i)=>`<button style="padding:8px 16px;border:none;background:transparent;cursor:pointer;font-size:12px;color:${i===0?'var(--indigo)':'var(--t2)'};border-bottom:2px solid ${i===0?'var(--indigo)':'transparent'};font-weight:${i===0?700:400};font-family:inherit">${t}</button>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">General Settings</div>
+          ${[{l:'Platform Name',v:'E-Katale',edit:true},{l:'Default Currency',v:'UGX',edit:true},{l:'Timezone',v:'Africa/Kampala (EAT)',edit:false},{l:'Default Language',v:'English',edit:true},{l:'Active Countries',v:'Uganda (Phase 1)',edit:true}].map(({l,v,edit})=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <div style="display:flex;gap:5px;align-items:center">
+              <span style="font-size:11px;font-weight:600;color:var(--t1)">${v}</span>
+              ${edit?`<button class="btn ghost sm" style="font-size:9px">Edit</button>`:''}
+            </div>
+          </div>`).join('')}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0">
+            <div><div style="font-size:11px;font-weight:700;color:var(--t1)">Maintenance Mode</div><div style="font-size:9px;color:var(--t2)">Disables all user-facing operations</div></div>
+            <button class="toggle off"></button>
+          </div>
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Transaction Settings</div>
+          ${[{l:'Minimum Order Value',v:'UGX 5,000'},{l:'Maximum Order Value',v:'UGX 5,000,000'},{l:'Escrow Hold Period',v:'24 hours'},{l:'Auto-Refund Period',v:'72 hours'},{l:'Standard Delivery SLA',v:'90 minutes'},{l:'Express Delivery SLA',v:'45 minutes'}].map(({l,v})=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <div style="display:flex;gap:5px;align-items:center">
+              <span class="mono" style="font-size:11px;font-weight:700;color:var(--indigo)">${v}</span>
+              <button class="btn ghost sm" style="font-size:9px">Edit</button>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div class="card" style="padding:13px 14px">
+          <div class="section-title">Security Settings</div>
+          ${[{l:'Min Password Length',v:'10 chars'},{l:'OTP Expiry',v:'10 minutes'},{l:'Failed Login Lockout',v:'5 attempts'},{l:'Lockout Duration',v:'30 minutes'},{l:'Session Timeout',v:'2 hours'},{l:'Admin 2FA',v:'Enforced ✅'}].map(({l,v})=>`
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:11px;color:var(--t2)">${l}</span>
+            <span class="mono" style="font-size:11px;font-weight:700;color:${v.includes('✅')?'var(--green)':'var(--t1)'}">${v}</span>
+          </div>`).join('')}
+          <div style="background:var(--blueL);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:10px;color:var(--blue)">🔒 All security changes require 2FA confirmation from a second Super Admin</div>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="card" style="padding:13px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div class="section-title" style="margin-bottom:0">API & Integrations</div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Integration</th><th>API Key</th><th>Status</th><th>Last Used</th><th>Rate Limit</th><th>Action</th></tr></thead>
+            <tbody>
+              ${[{n:'MTN MoMo API',k:'mtn_***_XXXXX',st:'active',l:'2 min ago',r:'500/min'},
+                 {n:'Google Maps API',k:'gmp_***_XXXXX',st:'active',l:'30 sec ago',r:'1000/min'},
+                 {n:'SMS Gateway (Africa\'s Talking)',k:'at_***_XXXXX',st:'active',l:'5 min ago',r:'100/min'},
+                 {n:'M-Pesa Daraja API',k:'mpesa_***_XXX',st:'active',l:'1 min ago',r:'300/min'},
+              ].map(({n,k,st,l,r})=>`
+              <tr>
+                <td style="font-weight:600">${n}</td>
+                <td class="mono" style="font-size:10px;color:var(--t2)">${k} <button class="btn ghost sm" style="font-size:9px">Reveal</button></td>
+                <td>${badge('Active','green')}</td>
+                <td style="font-size:10px;color:var(--t2)">${l}</td>
+                <td class="mono" style="font-size:10px">${r}</td>
+                <td><button class="btn ghost sm">Rotate Key</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Super Admin Only · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   ADM-18: BACKUP & RECOVERY
+═══════════════════════════════════ */
+screens.adm18=()=>`
+<div class="admin-layout">
+  ${adminSidebar('adm18')}
+  <div class="admin-content">
+    ${adminTopbar()}
+    <div class="admin-body">
+      <div style="font-size:16px;font-weight:800;color:var(--t1);margin-bottom:12px">Backup & Disaster Recovery</div>
+      <div style="background:var(--greenL);border:1px solid rgba(46,125,50,.2);border-radius:9px;padding:10px 14px;display:flex;gap:10px;align-items:center;margin-bottom:12px">
+        <span style="font-size:18px">✅</span>
+        <span style="font-size:12px;color:var(--green);font-weight:600">Last full backup: 15 April 2026, 03:00 AM EAT — Successful · Stored on AWS Cape Town + GCP Belgium</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Backup Schedule</div>
+            ${[{t:'Full Backup','f':'Daily at 3:00 AM EAT','l':'15 Apr 03:00 ✅','ret':'30 days rolling'},
+               {t:'Incremental Backup','f':'Every 6 hours','l':'15 Apr 06:00 ✅','ret':'30 days rolling'},
+               {t:'Transaction Log','f':'Every 15 minutes','l':'15 Apr 10:30 ✅','ret':'7 days'},
+               {t:'Geo-redundant Sync','f':'Real-time','l':'15 Apr 10:41 ✅','ret':'Continuous'},
+            ].map(({t,f,l,ret})=>`
+            <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+              <div><div style="font-size:11px;font-weight:700;color:var(--t1)">${t}</div><div style="font-size:9px;color:var(--t2)">${f} · Retention: ${ret}</div></div>
+              <div style="font-size:10px;color:var(--green);font-weight:600">${l}</div>
+            </div>`).join('')}
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div class="card-hdr">Backup History (Last 7 days)</div>
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Type</th><th>Size</th><th>Status</th><th>Location</th><th>Verified</th></tr></thead>
+              <tbody>
+                ${[{d:'15 Apr 03:00',t:'Full',sz:'124 GB',st:'Success',loc:'AWS+GCP',v:'✅'},
+                   {d:'14 Apr 03:00',t:'Full',sz:'122 GB',st:'Success',loc:'AWS+GCP',v:'✅'},
+                   {d:'15 Apr 09:00',t:'Incremental',sz:'2.1 GB',st:'Success',loc:'AWS',v:'✅'},
+                   {d:'14 Apr 18:00',t:'Incremental',sz:'1.8 GB',st:'Warning',loc:'AWS',v:'⚠️'},
+                ].map(({d,t,sz,st,loc,v})=>`
+                <tr>
+                  <td class="mono" style="font-size:10px">${d}</td>
+                  <td>${badge(t,t==='Full'?'blue':'green')}</td>
+                  <td class="mono" style="font-size:10px">${sz}</td>
+                  <td>${badge(st,st==='Success'?'green':'orange')}</td>
+                  <td style="font-size:10px;color:var(--t2)">${loc}</td>
+                  <td style="text-align:center">${v}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Manual Backup</div>
+            <button class="btn primary lg full" style="margin-bottom:9px">▶ Run Manual Backup Now</button>
+            <div style="font-size:10px;color:var(--t2)">Estimated time: 45-90 minutes. System remains fully operational during backup.</div>
+          </div>
+          <div class="card" style="padding:13px 14px;border:2px solid var(--red)">
+            <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:6px">⚠️ Restore Operations — HIGH RISK</div>
+            <div style="font-size:10px;color:var(--t2);margin-bottom:10px">This will overwrite current data. Multi-step confirmation required from 2 Super Admins.</div>
+            <button class="btn danger md full" style="margin-bottom:6px">Initiate Restore (Dry Run)</button>
+            <button class="btn danger md full" style="opacity:.6">Initiate Full Restore</button>
+          </div>
+          <div class="card" style="padding:13px 14px">
+            <div class="section-title">Disaster Recovery Plan</div>
+            ${[{l:'RTO (Recovery Time Obj.)',v:'4 hours'},{l:'RPO (Recovery Point Obj.)',v:'15 minutes'},{l:'Primary Region',v:'AWS Cape Town'},{l:'Failover Region',v:'GCP Belgium'},{l:'DR Test Last Run',v:'1 March 2026 ✅'}].map(([l,v])=>l&&v?`
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:10px;color:var(--t2)">${l}</span>
+              <span style="font-size:11px;font-weight:700;color:var(--t1)">${v}</span>
+            </div>`:'').join('')}
+            <button class="btn danger lg full" style="margin-top:10px;opacity:.7">🚨 Initiate DR Protocol</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">Super Admin Only · PRODUCTION</div>
+  </div>
+</div>`;
+
+/* ═══════════════════════════════════
+   MOBILE SCREENS
+═══════════════════════════════════ */
+screens.admm1=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:var(--bg)">
+  <div style="background:var(--topbar);padding:36px 16px 14px;flex-shrink:0">
+    <div class="phone-notch"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div><div style="font-size:13px;font-weight:800;color:#fff">E-Katale Admin</div><div style="font-size:9px;color:rgba(255,255,255,.5)">GASTER AI · Super Admin</div></div>
+      <div style="background:rgba(76,175,80,.2);border-radius:100px;padding:3px 10px;font-size:9px;color:#69F0AE;font-weight:700">🟢 All Systems OK</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${[{l:"GMV Today",v:"UGX 85.4M",c:'#90CAF9'},{l:"Active Users",v:"1,247",c:'#A5D6A7'},{l:"Pending KYC",v:"12",c:'#FFCC02'},{l:"Open Disputes",v:"3",c:'#EF9A9A'}].map(({l,v,c})=>`
+      <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:9px 10px">
+        <div style="font-size:8px;color:rgba(255,255,255,.5);margin-bottom:2px">${l}</div>
+        <div style="font-size:17px;font-weight:900;color:${c}">${v}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px">
+    <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px">Critical Alerts</div>
+    ${[{c:'red',i:'🔴',t:'Account takeover: USR-4567',a:'Investigate'},{c:'orange',i:'🟡',t:'12 KYC users pending review',a:'Review'}].map(({c,i,t,a})=>`
+    <div class="alert-strip ${c}" style="margin-bottom:7px;justify-content:space-between">
+      <div style="display:flex;gap:7px;flex:1"><span>${i}</span><span style="font-size:11px">${t}</span></div>
+      <button class="btn ${c==='red'?'danger':'warning'} sm">${a}</button>
+    </div>`).join('')}
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+      ${[['✅','Approve Users (3)','adm4','orange'],['⚖️','Review Disputes (3)','adm15','red'],['📊','System Status','adm1','blue'],['💸','Process Payouts','adm8','green']].map(([i,l,s,c])=>`
+      <button onclick="go('${s}')" style="width:100%;padding:13px 14px;background:var(--white);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;gap:11px;cursor:pointer;font-family:inherit">
+        <span style="font-size:22px">${i}</span>
+        <span style="font-size:14px;font-weight:700;color:var(--t1);flex:1">${l}</span>
+        <span style="color:var(--t3)">›</span>
+      </button>`).join('')}
+    </div>
+  </div>
+</div>`;
+
+screens.admm2=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:var(--bg)">
+  <div style="background:var(--topbar);padding:36px 16px 14px;flex-shrink:0">
+    <div class="phone-notch"></div>
+    <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:3px">KYC Approvals</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6)">12 pending · Swipe to approve or reject</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px">
+    <div style="background:var(--white);border-radius:16px;padding:16px;border:1px solid var(--border);margin-bottom:12px;position:relative">
+      <div style="text-align:center;font-size:40px;margin-bottom:10px">👩‍🌾</div>
+      <div style="text-align:center;font-size:16px;font-weight:800;color:var(--t1);margin-bottom:3px">Amina Nakamya</div>
+      <div style="text-align:center;margin-bottom:12px;display:flex;justify-content:center;gap:6px">${badge('Farmer','green')}${badge('Submitted 4h ago','orange')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
+        ${[['NID Front','🪪'],['NID Back','🪪'],['Selfie','🤳']].map(([l,i])=>`
+        <div style="background:var(--bg);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--border)">
+          <div style="font-size:22px;margin-bottom:3px">${i}</div>
+          <div style="font-size:10px;color:var(--t2)">${l}</div>
+        </div>`).join('')}
+      </div>
+      <div style="background:var(--greenL);border-radius:10px;padding:8px 11px;margin-bottom:12px;font-size:10px;color:var(--green)">✅ Fraud check: No duplicate · Selfie match 91%</div>
+      <div style="display:flex;gap:10px">
+        <button class="btn danger lg" style="flex:1;font-size:16px">❌ Reject</button>
+        <button class="btn success lg" style="flex:1;font-size:16px">✅ Approve</button>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--t3);margin-bottom:12px">← Swipe left to reject · Swipe right to approve →</div>
+    <div style="display:flex;justify-content:center;gap:6px">
+      ${[...Array(12)].map((_,i)=>`<div style="width:${i===0?16:6}px;height:6px;border-radius:3px;background:${i===0?'var(--indigo)':'var(--border)'}"></div>`).join('')}
+    </div>
+    <div style="margin-top:12px"><button class="btn primary md full">📦 Batch Mode (8 AI-ready)</button></div>
+  </div>
+</div>`;
+
+screens.admm3=()=>`
+<div style="height:100%;display:flex;flex-direction:column;background:var(--bg)">
+  <div style="background:var(--red);padding:36px 16px 14px;flex-shrink:0">
+    <div class="phone-notch"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:15px;font-weight:800;color:#fff">🚨 Critical Alert</div><div style="font-size:10px;color:rgba(255,255,255,.7)">Incident #INC-2026-0892</div></div>
+      <div style="background:rgba(255,255,255,.2);border-radius:100px;padding:3px 10px;font-size:9px;color:#fff;font-weight:700">CRITICAL</div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;scrollbar-width:none;padding:12px 14px">
+    <div style="background:var(--white);border-radius:14px;padding:14px;border:2px solid var(--red);margin-bottom:12px">
+      <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:6px">Payment Anomaly Detected</div>
+      <div style="font-size:12px;color:var(--t1);margin-bottom:10px;line-height:1.5">12 transactions of UGX 50,000 each from same IP (197.xxx.45) in Jinja. Potential coordinated fraud ring detected.</div>
+      ${[['Severity','Critical 🔴'],['Affected Users','3 accounts'],['Total Suspicious','UGX 600,000'],['IP Location','Jinja, Uganda'],['Detected','2 min ago']].map(([l,v])=>`
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:11px;color:var(--t2)">${l}</span>
+        <span style="font-size:11px;font-weight:700;color:var(--t1)">${v}</span>
+      </div>`).join('')}
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Quick Response</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn danger lg full" style="font-size:14px">🔒 Freeze Affected Accounts</button>
+      <button class="btn warning lg full" style="font-size:14px">📞 Call On-Call Engineer</button>
+      <button class="btn dark lg full" style="font-size:14px">✅ Acknowledge Alert</button>
+      <button class="btn ghost lg full" style="font-size:14px">📋 View Full Incident</button>
+    </div>
+    <div style="margin-top:12px;background:var(--white);border-radius:12px;padding:12px;border:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:8px">Incident Timeline</div>
+      ${[{t:'10:39 AM',e:'Anomaly detected by AI fraud system'},{t:'10:40 AM',e:'Alert escalated to Security Officer'},{t:'10:41 AM',e:'Push notification sent to on-call admin'}].map(({t,e})=>`
+      <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">
+        <span class="mono" style="font-size:9px;color:var(--t3);flex-shrink:0">${t}</span>
+        <span style="font-size:11px;color:var(--t1)">${e}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>`;
+
+/* ─── RENDER ENGINE ─── */
+function render(){
+  const [id,name]=ALL[current];
+  document.getElementById('screen-name').textContent=name;
+  const wrap=document.getElementById('frame-wrap');
+  const isMobile=id.startsWith('admm');
+  if(isMobile){
+    wrap.innerHTML=`<div class="phone-shell"><div class="phone-screen" id="content-area"></div></div>`;
+  } else {
+    wrap.innerHTML=`<div class="desk-shell" id="content-area"></div>`;
+  }
+  const area=document.getElementById('content-area');
+  area.innerHTML=screens[id]?screens[id]():`<div style="padding:40px;text-align:center;color:#999">Screen: ${id}</div>`;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+}
+
+/* ─── BUILD SIDEBAR ─── */
+const sb_body=document.getElementById('sidebar-body');
+NAV.forEach(({g,s})=>{
+  const lbl=document.createElement('div');lbl.className='nav-group-label';lbl.textContent=g;sb_body.appendChild(lbl);
+  s.forEach(([id,name])=>{
+    const btn=document.createElement('button');btn.className='nav-btn';btn.dataset.id=id;btn.textContent=name;
+    btn.onclick=()=>{const i=ALL.findIndex(s=>s[0]===id);if(i>=0){current=i;render();}};
+    sb_body.appendChild(btn);
+  });
+});
+render();
+</script>
+</body>
+</html>
